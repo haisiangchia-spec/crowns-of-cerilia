@@ -1,89 +1,453 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "rules": [
     {
       "id": "rule.1",
       "category": "Design",
       "name": "Rules authority",
       "effect": "Agreed architecture is distinct from provisional numerical values. This registry is a working design, not a complete playable ruleset. New releases supersede earlier drafts.",
-      "status": "working"
+      "status": "working",
+      "chapter": "creation"
     },
     {
       "id": "rule.2",
       "category": "Character",
       "name": "Attributes",
       "effect": "STR, DEX, CON, INT, APP and BLD. CON is physical and mental durability. No secondary attributes. Ordinary innate ratings cannot be trained; age, virtues, flaws and conditions modify them.",
-      "status": "working"
+      "status": "working",
+      "chapter": "creation"
     },
     {
       "id": "rule.3",
       "category": "Character",
       "name": "Skill ceilings",
       "effect": "Effective skill is the lesser of learned skill and highest eligible contextual attribute + 5. Alternative attributes are OR pathways; explicit talent prerequisites may use AND. Temporary check bonuses do not change tactical values.",
-      "status": "working"
+      "status": "working",
+      "chapter": "creation"
     },
     {
       "id": "rule.4",
       "category": "Character",
       "name": "DP economy",
       "effect": "C(L)=floor(L(L+1)/10). Ordinary attribute cost C(L)-C(6); skill and initial BLD cost C(L). Skill improvement costs the difference. Foundation allowance 100 and age budgets provisional; older characters cannot buy innate aptitude using lifetime DP.",
-      "status": "working"
+      "status": "working",
+      "chapter": "creation"
     },
     {
       "id": "rule.5",
       "category": "Character",
       "name": "Talents",
       "effect": "Learned and blood talents cost DP during play. Virtues and flaws cost or grant DP at creation only; later GM narrative awards or consequences have no DP transaction. Contextual aptitude virtues affect only specified ceilings. Identical tactical rules do not stack unless explicitly allowed.",
-      "status": "working"
+      "status": "working",
+      "chapter": "talents"
     },
     {
       "id": "rule.6",
       "category": "Bloodline",
       "name": "Divine inheritance",
       "effect": "BLD shares creation budget; no ordinary growth cap after creation. Bloodtheft and investiture can change BLD; no ordinary DP advancement. Blood powers are supernatural talents, purchased individually with DP, restricted by derivation and BLD. Draft tiers: Minor 1/5 DP, Major 10/10 DP, Great 20/20 DP. Only Great may directly confer tactical rules.",
-      "status": "working"
+      "status": "working",
+      "chapter": "blood"
     },
     {
       "id": "rule.7",
       "category": "Domain",
       "name": "Regency",
       "effect": "Monthly RP collected = min(BLD, eligible domain income). Draft reserve cap 5 × BLD. Original seasonal costs require recalibration. Law, guild, temple, source and province holdings remain central.",
-      "status": "working"
+      "status": "working",
+      "chapter": "realm"
     },
     {
       "id": "rule.8",
       "category": "Combat",
       "name": "Tactical baseline",
       "effect": "MESBG 2024 edition plus current official errata; reskin existing profiles, wargear and rules first. Points for comparison only. Fight and Shoot derive from skills; Strength from Athletics; Defence from species and gear; heroic characteristics from talents. Courage and Intelligence conversion remain unresolved.",
-      "status": "working"
+      "status": "working",
+      "chapter": "combat"
     },
     {
       "id": "rule.9",
       "category": "Magic",
       "name": "Three scales",
       "effect": "Personal magic uses MESBG power ceiling for magicians, priests and wizards. Greater rituals require preparation and appropriate power; realm magic uses holdings, ley lines and regency. No direct conversion of RP or ley-line power into tactical Will.",
-      "status": "working"
+      "status": "working",
+      "chapter": "magic"
     },
     {
       "id": "rule.10",
       "category": "Time",
       "name": "Seasonal and dynastic play",
       "effect": "Three monthly rounds per season; annual reckoning for ageing and family. Regents, companions and retainers share underlying character system. Training rate remains under calibration; 4–6 DP per dedicated season is a candidate, not adopted.",
-      "status": "working"
+      "status": "working",
+      "chapter": "troupe"
     },
     {
       "id": "rule.11",
       "category": "Development",
       "name": "Reverse conversion",
       "effect": "Derive minimum skill and talent packages from verified MESBG reference profiles; calculate attribute requirements, DP, age and rarity. Full profile audit and simulation remain pending.",
-      "status": "working"
+      "status": "working",
+      "chapter": "profiles"
     },
     {
       "id": "rule.12",
       "category": "Setting",
       "name": "Anuire first",
       "effect": "Gondor, Dol Amroth, Arnor and Rohan form human military reference pool. Realm-specific recruitment rather than unnecessary new tactical rules.",
+      "status": "working",
+      "chapter": "domains"
+    },
+    {
+      "id": "chapter.generation",
+      "chapter": "generation",
+      "category": "Chapter guide",
+      "name": "Shared generation engine",
+      "effect": "Blooded protagonists, retainers and grogs use the same six attributes, skill costs and talent framework. Blooded allocate initial BLD from the shared foundation budget. Retainers use age and career history. Grogs may use compact tactical templates, with a full record generated when promoted. Exact budgets and templates await calibration.",
       "status": "working"
+    },
+    {
+      "id": "chapter.magic",
+      "chapter": "magic",
+      "category": "Chapter guide",
+      "name": "Magic eligibility and learning",
+      "effect": "Distinguish unblooded magicians, true wizards and divine casters. Personal spells use limited MESBG-scale effects; greater and realm magic require separate eligibility. Spell acquisition, repertoire and DP prices pending.",
+      "status": "draft"
+    },
+    {
+      "id": "chapter.equipment",
+      "chapter": "equipment",
+      "category": "Chapter guide",
+      "name": "Equipment catalogue",
+      "effect": "Weapons, armour, shields, mounts, tools and exceptional items. Reskin existing MESBG wargear for tactical effects; retain separate economic prices. Full equipment catalogue and costs pending.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.profiles",
+      "chapter": "profiles",
+      "category": "Chapter guide",
+      "name": "Derived profile",
+      "effect": "Calculate tactical characteristics from effective skills, learned talents, species and equipment. No separately trainable tactical statistics. Verify named MESBG benchmarks against current edition and errata before locking conversions.",
+      "status": "working"
+    },
+    {
+      "id": "chapter.combat",
+      "chapter": "combat",
+      "category": "Chapter guide",
+      "name": "Tactical encounter procedure",
+      "effect": "Use current MESBG movement, priority, shooting, fight, morale, heroic actions and terrain rules as reference; document original adaptation and any RPG-specific exceptions. Full resolution specification pending.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.personal-magic",
+      "chapter": "personal-magic",
+      "category": "Chapter guide",
+      "name": "Personal spellcasting",
+      "effect": "Arcane and divine personal magic are limited to the tactical spell scale. Skill and talents govern spell access and Will; full casting and resistance mapping pending.",
+      "status": "draft"
+    },
+    {
+      "id": "chapter.roleplay",
+      "chapter": "roleplay",
+      "category": "Chapter guide",
+      "name": "D20 roleplaying resolution",
+      "effect": "Pendragon-inspired roll-under skills, paired Traits and Passions. Define opposed checks, criticals, difficulty, assistance, social and exploration outcomes. Exact procedures pending.",
+      "status": "draft"
+    },
+    {
+      "id": "chapter.armies",
+      "chapter": "armies",
+      "category": "Chapter guide",
+      "name": "Strategic warfare",
+      "effect": "Army units and campaign movement are distinct from individual MESBG models. Use Birthright strategic warfare as reference; resolve large battles abstractly, with optional tactical flashpoints. Unit conversion and resolution pending.",
+      "status": "draft"
+    },
+    {
+      "id": "chapter.war-magic",
+      "chapter": "war-magic",
+      "category": "Chapter guide",
+      "name": "Prepared battlefield rituals",
+      "effect": "Army-level magic uses preparation, ritual eligibility and appropriate external resources; effects may alter strategic outcomes or scenario setup. No unrestricted tactical Will from ley lines. Full spell list pending.",
+      "status": "draft"
+    },
+    {
+      "id": "chapter.realm",
+      "chapter": "realm",
+      "category": "Chapter guide",
+      "name": "Domain actions",
+      "effect": "Preserve province, law, guild, temple and source holdings, action costs, delegation and regency. Relevant character skills inform resolution; automatic actions remain automatic where appropriate. Exact action rules pending.",
+      "status": "draft"
+    },
+    {
+      "id": "chapter.realm-magic",
+      "chapter": "realm-magic",
+      "category": "Chapter guide",
+      "name": "Realm spells and ley lines",
+      "effect": "True arcane and divine realm magic operates via eligible holdings, resources and regency; ley lines support source networks. Spell costs, casting and countermeasures pending.",
+      "status": "draft"
+    },
+    {
+      "id": "chapter.troupe",
+      "chapter": "troupe",
+      "category": "Chapter guide",
+      "name": "Characters and institutional time",
+      "effect": "Regents, companions and grogs share a campaign calendar. Three monthly rounds per season; institutional actions and personal commitments are distinct. Delegation does not grant unlimited actions.",
+      "status": "working"
+    },
+    {
+      "id": "chapter.events",
+      "chapter": "events",
+      "category": "Chapter guide",
+      "name": "Random realm events",
+      "effect": "Adapt Birthright event tables for political, economic, religious, military and supernatural events. Frequency, triggers and consequences pending.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.recovery",
+      "chapter": "recovery",
+      "category": "Chapter guide",
+      "name": "Recovery and consequences",
+      "effect": "Track injuries, illness, fatigue and narrative flaws across encounters and seasons. Medical care and magical healing use appropriate scales. Recovery rates pending.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.progression",
+      "chapter": "progression",
+      "category": "Chapter guide",
+      "name": "Lifetime development",
+      "effect": "Use common nonlinear DP cost formula, age-based NPC budgets, training and experience. Ordinary innate attributes cannot be trained; maturation and ageing constrain effective skills. Virtues and flaws gained narratively have no DP transaction. Seasonal rate and ageing schedule pending calibration.",
+      "status": "working"
+    },
+    {
+      "id": "chapter.relationships",
+      "chapter": "relationships",
+      "category": "Chapter guide",
+      "name": "Dynasties and social ties",
+      "effect": "Track family, marriage, succession, loyalty, rivalry, oaths and Passions. GM/player visibility and mechanics pending.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.map",
+      "chapter": "map",
+      "category": "Chapter guide",
+      "name": "Geographic reference",
+      "effect": "Anuire province map with stable province IDs, adjacency and linked domain records. No map data imported yet.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.domains",
+      "chapter": "domains",
+      "category": "Chapter guide",
+      "name": "Anuirean domain conversion",
+      "effect": "Convert canonical provinces, holdings, regents, armies and economic data; cite source and date for each record. No full domain dataset yet.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.people",
+      "chapter": "people",
+      "category": "Chapter guide",
+      "name": "Character conversion",
+      "effect": "Convert canonical regents and NPCs into the shared DP system with age, background, bloodline, relationships and tactical profiles as appropriate.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.creatures",
+      "chapter": "creatures",
+      "category": "Chapter guide",
+      "name": "Bestiary conversion",
+      "effect": "Use suitable MESBG creature profiles and Birthright lore; preserve species baseline and supernatural abilities. Full bestiary pending.",
+      "status": "pending"
+    },
+    {
+      "id": "chapter.awnsheghlien",
+      "chapter": "awnsheghlien",
+      "category": "Chapter guide",
+      "name": "Awnsheghlien and exceptional beings",
+      "effect": "Convert canonical individuals with distinct blood powers, transformations, domains and tactical/strategic scales. Do not equate high BLD automatically with enormous tactical power.",
+      "status": "pending"
+    },
+    {
+      "id": "action.rule-province",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Rule Province",
+      "effect": "Stewardship / Administration",
+      "status": "draft"
+    },
+    {
+      "id": "action.rule-law",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Rule Law",
+      "effect": "Law / Administration",
+      "status": "draft"
+    },
+    {
+      "id": "action.rule-guild",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Rule Guild",
+      "effect": "Commerce / Administration",
+      "status": "draft"
+    },
+    {
+      "id": "action.rule-temple",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Rule Temple",
+      "effect": "Theology / Administration",
+      "status": "draft"
+    },
+    {
+      "id": "action.rule-source",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Rule Source",
+      "effect": "Mebhaighl Lore",
+      "status": "draft"
+    },
+    {
+      "id": "action.create-holding",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Create Holding",
+      "effect": "Corresponding holding skill",
+      "status": "draft"
+    },
+    {
+      "id": "action.contest-holding",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Contest Holding",
+      "effect": "Corresponding holding skill / Intrigue",
+      "status": "draft"
+    },
+    {
+      "id": "action.create-or-contest-trade-route",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Create or Contest Trade Route",
+      "effect": "Commerce / Diplomacy",
+      "status": "draft"
+    },
+    {
+      "id": "action.diplomacy",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Diplomacy",
+      "effect": "Diplomacy",
+      "status": "draft"
+    },
+    {
+      "id": "action.agitate",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Agitate",
+      "effect": "Orate / Intrigue",
+      "status": "draft"
+    },
+    {
+      "id": "action.decree",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Decree",
+      "effect": "Law / Statecraft",
+      "status": "draft"
+    },
+    {
+      "id": "action.espionage",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Espionage",
+      "effect": "Espionage",
+      "status": "draft"
+    },
+    {
+      "id": "action.build",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Build",
+      "effect": "Engineering",
+      "status": "draft"
+    },
+    {
+      "id": "action.fortify",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Fortify",
+      "effect": "Engineering / Siegecraft",
+      "status": "draft"
+    },
+    {
+      "id": "action.finance",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Finance",
+      "effect": "Finance / Commerce",
+      "status": "draft"
+    },
+    {
+      "id": "action.muster",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Muster",
+      "effect": "Leadership / Logistics",
+      "status": "draft"
+    },
+    {
+      "id": "action.train-troops",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Train Troops",
+      "effect": "Drill",
+      "status": "draft"
+    },
+    {
+      "id": "action.strategic-campaign",
+      "chapter": "armies",
+      "category": "Action skill mapping",
+      "name": "Strategic Campaign",
+      "effect": "Strategy",
+      "status": "draft"
+    },
+    {
+      "id": "action.field-battle",
+      "chapter": "armies",
+      "category": "Action skill mapping",
+      "name": "Field Battle",
+      "effect": "Battle",
+      "status": "draft"
+    },
+    {
+      "id": "action.establish-ley-line",
+      "chapter": "realm-magic",
+      "category": "Action skill mapping",
+      "name": "Establish Ley Line",
+      "effect": "Ley Line Craft",
+      "status": "draft"
+    },
+    {
+      "id": "action.realm-spell",
+      "chapter": "realm-magic",
+      "category": "Action skill mapping",
+      "name": "Realm Spell",
+      "effect": "Realm Magic",
+      "status": "draft"
+    },
+    {
+      "id": "action.investiture",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Investiture",
+      "effect": "Investiture",
+      "status": "draft"
+    },
+    {
+      "id": "action.research",
+      "chapter": "realm",
+      "category": "Action skill mapping",
+      "name": "Research",
+      "effect": "Scholarship or relevant professional skill",
+      "status": "draft"
     }
   ],
   "skills": [
@@ -95,7 +459,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.axe",
@@ -105,7 +470,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.bludgeon",
@@ -115,7 +481,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.dagger",
@@ -124,7 +491,8 @@
       "attributes": [
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.spear",
@@ -134,7 +502,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.polearm",
@@ -144,7 +513,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.great-weapon",
@@ -153,7 +523,8 @@
       "attributes": [
         "STR"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.lance",
@@ -163,7 +534,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.brawling",
@@ -173,7 +545,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.bow",
@@ -183,7 +556,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.crossbow",
@@ -193,7 +567,8 @@
         "DEX",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.throwing",
@@ -203,7 +578,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.shield",
@@ -213,7 +589,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.riding",
@@ -222,7 +599,8 @@
       "attributes": [
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.siege-engines",
@@ -231,7 +609,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.battle",
@@ -240,7 +619,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.athletics",
@@ -250,7 +630,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.endurance",
@@ -259,7 +640,8 @@
       "attributes": [
         "CON"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.discipline",
@@ -268,7 +650,8 @@
       "attributes": [
         "CON"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.awareness",
@@ -277,7 +660,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.stealth",
@@ -286,7 +670,8 @@
       "attributes": [
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.hunting",
@@ -296,7 +681,8 @@
         "INT",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.survival",
@@ -306,7 +692,8 @@
         "INT",
         "CON"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.navigation",
@@ -315,7 +702,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.animal-handling",
@@ -325,7 +713,8 @@
         "APP",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.swimming",
@@ -335,7 +724,8 @@
         "STR",
         "CON"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.boating",
@@ -345,7 +735,8 @@
         "STR",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.seamanship",
@@ -355,7 +746,8 @@
         "INT",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.first-aid",
@@ -365,7 +757,8 @@
         "INT",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.medicine",
@@ -374,7 +767,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.legerdemain",
@@ -383,7 +777,8 @@
       "attributes": [
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.courtesy",
@@ -393,7 +788,8 @@
         "APP",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.diplomacy",
@@ -403,7 +799,8 @@
         "APP",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.orate",
@@ -412,7 +809,8 @@
       "attributes": [
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.intrigue",
@@ -422,7 +820,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.deception",
@@ -432,7 +831,8 @@
         "APP",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.intimidation",
@@ -442,7 +842,8 @@
         "STR",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.folk-ken",
@@ -452,7 +853,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.leadership",
@@ -462,7 +864,8 @@
         "APP",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.romance",
@@ -471,7 +874,8 @@
       "attributes": [
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.fashion",
@@ -481,7 +885,8 @@
         "APP",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.recognise",
@@ -490,7 +895,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.folk-lore",
@@ -499,7 +905,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.performance",
@@ -509,7 +916,8 @@
         "APP",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.composition",
@@ -518,7 +926,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.gaming",
@@ -528,7 +937,8 @@
         "INT",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.administration",
@@ -538,7 +948,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.stewardship",
@@ -547,7 +958,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.law",
@@ -556,7 +968,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.commerce",
@@ -566,7 +979,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.finance",
@@ -575,7 +989,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.statecraft",
@@ -585,7 +1000,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.espionage",
@@ -595,7 +1011,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.engineering",
@@ -605,7 +1022,8 @@
         "INT",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.logistics",
@@ -614,7 +1032,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.strategy",
@@ -623,7 +1042,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.siegecraft",
@@ -632,7 +1052,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.drill",
@@ -642,7 +1063,8 @@
         "APP",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.history",
@@ -651,7 +1073,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.heraldry",
@@ -660,7 +1083,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.area-lore",
@@ -669,7 +1093,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.language",
@@ -679,7 +1104,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.literacy",
@@ -688,7 +1114,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.scholarship",
@@ -697,7 +1124,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.natural-lore",
@@ -706,7 +1134,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.theology",
@@ -715,7 +1144,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.arcane-lore",
@@ -724,7 +1154,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.bloodline-lore",
@@ -733,7 +1164,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.shadow-lore",
@@ -742,7 +1174,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.teaching",
@@ -752,7 +1185,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.craft",
@@ -762,7 +1196,8 @@
         "DEX",
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.profession",
@@ -773,7 +1208,8 @@
         "DEX",
         "CON"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.arcane-magic",
@@ -782,7 +1218,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.divine-magic",
@@ -791,7 +1228,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.ritual-magic",
@@ -801,7 +1239,8 @@
         "INT",
         "CON"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.realm-magic",
@@ -810,7 +1249,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.mebhaighl-lore",
@@ -819,7 +1259,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.ley-line-craft",
@@ -828,7 +1269,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.enchantment",
@@ -838,7 +1280,8 @@
         "INT",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.alchemy",
@@ -848,7 +1291,8 @@
         "INT",
         "DEX"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.divination",
@@ -857,7 +1301,8 @@
       "attributes": [
         "INT"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     },
     {
       "id": "skill.investiture",
@@ -867,7 +1312,8 @@
         "INT",
         "APP"
       ],
-      "status": "draft"
+      "status": "draft",
+      "chapter": "skills"
     }
   ],
   "talents": [
@@ -878,7 +1324,8 @@
       "prerequisite": "Weapon 16",
       "effect": "Attacks 2",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.supreme-martial-mastery",
@@ -887,7 +1334,8 @@
       "prerequisite": "Weapon 21; Martial Mastery",
       "effect": "Attacks 3",
       "dp": 10,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.defensive-fighter",
@@ -896,7 +1344,8 @@
       "prerequisite": "Shield or Weapon 18",
       "effect": "Heroic Defence",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.precision-fighter",
@@ -905,7 +1354,8 @@
       "prerequisite": "Weapon 18; DEX 14",
       "effect": "Heroic Strike",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.powerful-fighter",
@@ -914,7 +1364,8 @@
       "prerequisite": "Weapon 18; STR 15",
       "effect": "Heroic Strength",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heavy-weapon-master",
@@ -923,7 +1374,8 @@
       "prerequisite": "Great Weapon 18; STR 16",
       "effect": "Burly",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.crushing-strikes",
@@ -932,7 +1384,8 @@
       "prerequisite": "Weapon 22; STR 18",
       "effect": "Mighty Blow",
       "dp": 15,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.opportunistic-fighter",
@@ -941,7 +1394,8 @@
       "prerequisite": "Dagger or Stealth 18",
       "effect": "Backstabbers",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.specialist-hunter",
@@ -950,7 +1404,8 @@
       "prerequisite": "Weapon 20; relevant experience",
       "effect": "Ancient Enemies (X)",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.coordinated-volley",
@@ -959,7 +1414,8 @@
       "prerequisite": "Bow or Crossbow 16",
       "effect": "Heroic Accuracy",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.rapid-shot",
@@ -968,7 +1424,8 @@
       "prerequisite": "Bow 20",
       "effect": "Expert Shot",
       "dp": 10,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.precision-shot",
@@ -977,7 +1434,8 @@
       "prerequisite": "Bow or Crossbow 20; DEX 16",
       "effect": "Sharpshooter",
       "dp": 10,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.expert-horseman",
@@ -986,7 +1444,8 @@
       "prerequisite": "Riding 16",
       "effect": "Expert Rider",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.bonded-steed",
@@ -995,7 +1454,8 @@
       "prerequisite": "Riding 18; Animal Handling 16",
       "effect": "Horse Lord",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.shieldwall-training",
@@ -1004,7 +1464,8 @@
       "prerequisite": "Shield 10; Drill 12",
       "effect": "Shieldwall",
       "dp": 2,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.sworn-guard",
@@ -1013,7 +1474,8 @@
       "prerequisite": "Drill 12; oath",
       "effect": "Bodyguard",
       "dp": 3,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.personal-protector",
@@ -1022,7 +1484,8 @@
       "prerequisite": "Protective commitment",
       "effect": "Sworn Protector",
       "dp": 3,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.forced-march",
@@ -1031,7 +1494,8 @@
       "prerequisite": "Leadership 16",
       "effect": "Heroic March",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.battlefield-awareness",
@@ -1040,7 +1504,8 @@
       "prerequisite": "Battle 18",
       "effect": "Master of Battle (6+)",
       "dp": 8,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-tactician",
@@ -1049,7 +1514,8 @@
       "prerequisite": "Battle 21; Battlefield Awareness",
       "effect": "Master of Battle (5+)",
       "dp": 12,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.legendary-tactician",
@@ -1058,7 +1524,8 @@
       "prerequisite": "Battle 25; Master Tactician",
       "effect": "Master of Battle (4+)",
       "dp": 18,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.woodland-scout",
@@ -1067,7 +1534,8 @@
       "prerequisite": "Survival 16; forest experience",
       "effect": "Woodland Creature",
       "dp": 3,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.mountain-scout",
@@ -1076,7 +1544,8 @@
       "prerequisite": "Survival 16; mountain experience",
       "effect": "Mountain Dweller",
       "dp": 3,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-infiltrator",
@@ -1085,7 +1554,8 @@
       "prerequisite": "Stealth 20",
       "effect": "Stalk Unseen",
       "dp": 8,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.fleet-of-foot",
@@ -1094,7 +1564,8 @@
       "prerequisite": "Athletics 20",
       "effect": "Swift Movement",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heroic-initiative-i",
@@ -1103,7 +1574,8 @@
       "prerequisite": "Weapon or Battle 14",
       "effect": "Might 1",
       "dp": 3,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heroic-initiative-ii",
@@ -1112,7 +1584,8 @@
       "prerequisite": "Weapon or Battle 16; previous tier",
       "effect": "Might 2",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heroic-initiative-iii",
@@ -1121,7 +1594,8 @@
       "prerequisite": "Weapon or Battle 20; previous tier",
       "effect": "Might 3",
       "dp": 8,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heroic-resilience",
@@ -1130,7 +1604,8 @@
       "prerequisite": "Endurance 16",
       "effect": "Wounds 2",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.greater-resilience",
@@ -1139,7 +1614,8 @@
       "prerequisite": "Endurance 22; Heroic Resilience",
       "effect": "Wounds 3",
       "dp": 10,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.determination-i",
@@ -1148,7 +1624,8 @@
       "prerequisite": "Discipline 12",
       "effect": "Will 1",
       "dp": 3,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.determination-ii",
@@ -1157,7 +1634,8 @@
       "prerequisite": "Discipline 17; previous tier",
       "effect": "Will 2",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.determination-iii",
@@ -1166,7 +1644,8 @@
       "prerequisite": "Discipline 21; previous tier",
       "effect": "Will 3",
       "dp": 8,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heroic-fortune-i",
@@ -1175,7 +1654,8 @@
       "prerequisite": "Heroic experience",
       "effect": "Fate 1",
       "dp": 3,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heroic-fortune-ii",
@@ -1184,7 +1664,8 @@
       "prerequisite": "Exceptional experience; previous tier",
       "effect": "Fate 2",
       "dp": 5,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.heroic-fortune-iii",
@@ -1193,7 +1674,8 @@
       "prerequisite": "Legendary experience; previous tier",
       "effect": "Fate 3",
       "dp": 8,
-      "status": "draft"
+      "status": "draft",
+      "chapter": "talents"
     },
     {
       "id": "talent.affinity-(skill)",
@@ -1202,7 +1684,8 @@
       "effect": "+2 contextual attribute for skill ceiling",
       "dp": 3,
       "status": "draft",
-      "prerequisite": "None specified"
+      "prerequisite": "None specified",
+      "chapter": "talents"
     },
     {
       "id": "talent.puissant-(skill)",
@@ -1211,7 +1694,8 @@
       "effect": "+2 RPG check only",
       "dp": 3,
       "status": "draft",
-      "prerequisite": "None specified"
+      "prerequisite": "None specified",
+      "chapter": "talents"
     },
     {
       "id": "talent.legendary-affinity",
@@ -1220,7 +1704,8 @@
       "effect": "+3 contextual aptitude",
       "dp": 6,
       "status": "draft",
-      "prerequisite": "None specified"
+      "prerequisite": "None specified",
+      "chapter": "talents"
     },
     {
       "id": "talent.great-attribute",
@@ -1229,7 +1714,8 @@
       "effect": "+1 ordinary attribute",
       "dp": 6,
       "status": "draft",
-      "prerequisite": "None specified"
+      "prerequisite": "None specified",
+      "chapter": "talents"
     },
     {
       "id": "talent.deficient-aptitude",
@@ -1238,7 +1724,8 @@
       "effect": "−2 contextual aptitude",
       "dp": -3,
       "status": "draft",
-      "prerequisite": "None specified"
+      "prerequisite": "None specified",
+      "chapter": "talents"
     },
     {
       "id": "talent.weak-attribute",
@@ -1247,7 +1734,8 @@
       "effect": "−1 ordinary attribute",
       "dp": -6,
       "status": "draft",
-      "prerequisite": "None specified"
+      "prerequisite": "None specified",
+      "chapter": "talents"
     },
     {
       "id": "talent.specialist-(activity)",
@@ -1256,7 +1744,8 @@
       "effect": "+2 narrow RPG check",
       "dp": 3,
       "status": "draft",
-      "prerequisite": "None specified"
+      "prerequisite": "None specified",
+      "chapter": "talents"
     },
     {
       "id": "talent.apt-student",
@@ -1265,7 +1754,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.book-learner",
@@ -1274,7 +1764,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.free-study",
@@ -1283,7 +1774,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.good-teacher",
@@ -1292,7 +1784,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.educated",
@@ -1301,7 +1794,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.privileged-upbringing",
@@ -1310,7 +1804,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.keen-senses",
@@ -1319,7 +1814,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.clear-thinker",
@@ -1328,7 +1824,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.common-sense",
@@ -1337,7 +1834,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.light-sleeper",
@@ -1346,7 +1844,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.rapid-recovery",
@@ -1355,7 +1854,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.enduring-constitution",
@@ -1364,7 +1864,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.strong-willed",
@@ -1373,7 +1874,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.long-lived",
@@ -1382,7 +1884,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.inspirational",
@@ -1391,7 +1894,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.animal-companion",
@@ -1400,7 +1904,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.social-contacts",
@@ -1409,7 +1914,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.famous-family",
@@ -1418,7 +1924,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.patron",
@@ -1427,7 +1934,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.heirloom",
@@ -1436,7 +1944,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.destiny",
@@ -1445,7 +1954,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.poor-eyesight",
@@ -1454,7 +1964,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.poor-hearing",
@@ -1463,7 +1974,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.lame",
@@ -1472,7 +1984,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.weak-arm",
@@ -1481,7 +1994,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.frail",
@@ -1490,7 +2004,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.poor-concentration",
@@ -1499,7 +2014,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.poor-memory",
@@ -1508,7 +2024,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.slow-learner",
@@ -1517,7 +2034,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.inexperienced",
@@ -1526,7 +2044,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.socially-awkward",
@@ -1535,7 +2054,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.infamous",
@@ -1544,7 +2064,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.enemy",
@@ -1553,7 +2074,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.dark-secret",
@@ -1562,7 +2084,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.debt",
@@ -1571,7 +2094,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.dependant",
@@ -1580,7 +2104,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.oathbound",
@@ -1589,7 +2114,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.feud",
@@ -1598,7 +2124,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.disputed-heir",
@@ -1607,7 +2134,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.exile",
@@ -1616,7 +2144,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.outlaw",
@@ -1625,7 +2154,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.curse",
@@ -1634,7 +2164,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.magical-restriction",
@@ -1643,7 +2174,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.supernatural-susceptibility",
@@ -1652,7 +2184,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.experienced-steward",
@@ -1661,7 +2194,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-administrator",
@@ -1670,7 +2204,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.eminent-jurist",
@@ -1679,7 +2214,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.trusted-envoy",
@@ -1688,7 +2224,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-diplomat",
@@ -1697,7 +2234,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.merchant-network",
@@ -1706,7 +2244,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-financier",
@@ -1715,7 +2254,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-spymaster",
@@ -1724,7 +2264,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-builder",
@@ -1733,7 +2274,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.quartermaster",
@@ -1742,7 +2284,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-strategist",
@@ -1751,7 +2294,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.drillmaster",
@@ -1760,7 +2304,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.renowned-tutor",
@@ -1769,7 +2314,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-physician",
@@ -1778,7 +2324,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-craftsman",
@@ -1787,7 +2334,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-scholar",
@@ -1796,7 +2344,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.cautious-caster",
@@ -1805,7 +2354,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.subtle-casting",
@@ -1814,7 +2364,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.concentrated-casting",
@@ -1823,7 +2374,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.mastered-spell",
@@ -1832,7 +2384,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.expanded-reserves",
@@ -1841,7 +2394,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.greater-reserves",
@@ -1850,7 +2404,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-caster",
@@ -1859,7 +2414,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.legendary-caster",
@@ -1868,7 +2424,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.ritual-specialist",
@@ -1877,7 +2434,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-ritualist",
@@ -1886,7 +2444,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.source-master",
@@ -1895,7 +2454,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.ley-line-master",
@@ -1904,7 +2464,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.realm-spell-mastery",
@@ -1913,7 +2474,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-enchanter",
@@ -1922,7 +2484,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     },
     {
       "id": "talent.master-diviner",
@@ -1931,7 +2494,8 @@
       "prerequisite": "Pending detailed conversion",
       "effect": "Candidate from design discussion; exact effect not locked",
       "dp": null,
-      "status": "pending"
+      "status": "pending",
+      "chapter": "talents"
     }
   ],
   "blood": [
@@ -1942,7 +2506,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.alter-appearance",
@@ -1951,7 +2516,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.animal-affinity",
@@ -1962,7 +2528,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.battlewise",
@@ -1971,7 +2538,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.blood-history",
@@ -1980,7 +2548,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.bloodmark",
@@ -1989,7 +2558,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.character-reading",
@@ -1998,7 +2568,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.courage",
@@ -2009,7 +2580,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.detect-lie",
@@ -2018,7 +2590,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.detect-illusion",
@@ -2027,7 +2600,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.direction-sense",
@@ -2036,7 +2610,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.divine-aura",
@@ -2046,7 +2621,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.divine-wrath",
@@ -2055,7 +2631,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.elemental-control",
@@ -2064,7 +2641,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.enhanced-sense",
@@ -2074,7 +2652,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.fear",
@@ -2083,7 +2662,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.healing",
@@ -2094,7 +2674,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.heightened-ability",
@@ -2103,7 +2684,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.iron-will",
@@ -2112,7 +2694,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.persuasion",
@@ -2121,7 +2704,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.poison-sense",
@@ -2130,7 +2714,8 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.protection-from-evil",
@@ -2139,7 +2724,8 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.regeneration",
@@ -2148,7 +2734,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.resistance",
@@ -2159,7 +2746,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.shadow-form",
@@ -2168,7 +2756,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.touch-of-decay",
@@ -2177,7 +2766,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.travel",
@@ -2186,7 +2776,8 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.unreadable-thoughts",
@@ -2195,98 +2786,112 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat."
+      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "chapter": "blood"
     },
     {
       "id": "blood.mebhaighl-sense",
       "name": "Mebhaighl Sense",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.long-life",
       "name": "Long Life",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.forest-walk",
       "name": "Forest Walk",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.sea-song",
       "name": "Sea Song",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.light-of-reason",
       "name": "Light of Reason",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.detect-life",
       "name": "Detect Life",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.charm-aura",
       "name": "Charm Aura",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.berserker’s-blood",
       "name": "Berserker’s Blood",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.invulnerability",
       "name": "Invulnerability",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.major-regeneration",
       "name": "Major Regeneration",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.major-resistance",
       "name": "Major Resistance",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.bloodtrait",
       "name": "Bloodtrait",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     },
     {
       "id": "blood.home-hearkening",
       "name": "Home Hearkening",
       "tiers": [],
       "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending."
+      "effect": "Expanded source candidate; tier and derivation audit pending.",
+      "chapter": "blood"
     }
   ],
   "profiles": [
@@ -2299,7 +2904,8 @@
       "S": 3,
       "A": 1,
       "W": 1,
-      "status": "unverified reference"
+      "status": "unverified reference",
+      "chapter": "profiles"
     },
     {
       "id": "profile.captain",
@@ -2310,7 +2916,8 @@
       "S": 4,
       "A": 2,
       "W": 2,
-      "status": "unverified reference"
+      "status": "unverified reference",
+      "chapter": "profiles"
     },
     {
       "id": "profile.commander",
@@ -2321,7 +2928,140 @@
       "S": 4,
       "A": 3,
       "W": 2,
-      "status": "unverified reference"
+      "status": "unverified reference",
+      "chapter": "profiles"
+    }
+  ],
+  "parts": [
+    {
+      "id": "characters",
+      "name": "I. Characters",
+      "chapters": [
+        {
+          "id": "creation",
+          "name": "Character creation"
+        },
+        {
+          "id": "generation",
+          "name": "Blooded, retainers and grogs"
+        },
+        {
+          "id": "skills",
+          "name": "Skills"
+        },
+        {
+          "id": "talents",
+          "name": "Talents, Virtues and Flaws"
+        },
+        {
+          "id": "blood",
+          "name": "Bloodline and blood powers"
+        },
+        {
+          "id": "magic",
+          "name": "Magic and spell acquisition"
+        },
+        {
+          "id": "equipment",
+          "name": "Equipment"
+        }
+      ]
+    },
+    {
+      "id": "tactical",
+      "name": "II. Tactical play",
+      "chapters": [
+        {
+          "id": "profiles",
+          "name": "MESBG tactical profiles"
+        },
+        {
+          "id": "combat",
+          "name": "Combat rules"
+        },
+        {
+          "id": "personal-magic",
+          "name": "Tactical magic"
+        },
+        {
+          "id": "roleplay",
+          "name": "Non-combat roleplaying"
+        }
+      ]
+    },
+    {
+      "id": "strategic",
+      "name": "III. Strategic play",
+      "chapters": [
+        {
+          "id": "armies",
+          "name": "Armies and large-scale battles"
+        },
+        {
+          "id": "war-magic",
+          "name": "Army-level magic"
+        },
+        {
+          "id": "realm",
+          "name": "Realm actions"
+        },
+        {
+          "id": "realm-magic",
+          "name": "Realm spells"
+        }
+      ]
+    },
+    {
+      "id": "campaign",
+      "name": "IV. Campaign play",
+      "chapters": [
+        {
+          "id": "troupe",
+          "name": "Troupe and turn management"
+        },
+        {
+          "id": "events",
+          "name": "Random realm events"
+        },
+        {
+          "id": "recovery",
+          "name": "Recovery"
+        },
+        {
+          "id": "progression",
+          "name": "Progression, ageing and succession"
+        },
+        {
+          "id": "relationships",
+          "name": "Court and social relationships"
+        }
+      ]
+    },
+    {
+      "id": "anuire",
+      "name": "V. Anuire",
+      "chapters": [
+        {
+          "id": "map",
+          "name": "Map of Anuire"
+        },
+        {
+          "id": "domains",
+          "name": "Domains and holdings"
+        },
+        {
+          "id": "people",
+          "name": "Characters and households"
+        },
+        {
+          "id": "creatures",
+          "name": "Creatures and bestiary"
+        },
+        {
+          "id": "awnsheghlien",
+          "name": "Awnsheghlien"
+        }
+      ]
     }
   ]
 }
