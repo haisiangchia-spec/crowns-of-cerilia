@@ -1,5 +1,5 @@
 {
-  "version": "0.2.26",
+  "version": "0.2.27",
   "rules": [
     {
       "id": "rule.1",
@@ -6455,7 +6455,7 @@
       "category": "Injury",
       "name": "Seasonal wound recovery",
       "status": "working",
-      "effect": "One effective CON check per persistent injury at season end. Success improves one level, critical two, failure unchanged, fumble worsens one. Serious fumble -> mortal and immediate survival check. Moderate fumble -> serious. Healthy and dead cannot roll. No automatic return to current encounter. Affected skill list chosen by GM; strongest overlapping penalty only. Mortal/dead block activity. No automatic loss of seasonal DP except chosen recovery activity."
+      "effect": "One effective CON check per injury at season end. Any earned seasonal DP or non-rest activity imposes -5 on recovery target; full rest earns 0 DP. Success improves one level, critical two, failure unchanged, fumble worsens one and adds a persistent injury flaw. Serious fumble -> mortal and immediate survival check. No automatic return to current encounter. Mortal/dead block activity."
     },
     {
       "id": "recovery.care",
@@ -6464,6 +6464,22 @@
       "name": "Medical and magical recovery support",
       "status": "draft",
       "effect": "Provisional care modifiers +5 ordinary effective treatment or +10 exceptional treatment; highest of medical and magical support, nonstacking, GM approved. CON target capped 0–20; below target success, equal critical, natural 20 fumble except target 20. Actual First Aid, Medicine and spell treatment procedures and tactical injury conversion pending."
+    },
+    {
+      "id": "recovery.persistent-flaws",
+      "chapter": "recovery",
+      "category": "Injury",
+      "name": "Persistent injury flaws",
+      "status": "working",
+      "effect": "Each recovery fumble records a lasting contextual injury flaw with GM description and affected skills, no DP refund. Provisional -5 to affected skills after recovery; strongest temporary or persistent penalty applies, no stacking. Flaws persist through healing of wound level; removal requires narrative treatment, procedure pending."
+    },
+    {
+      "id": "recovery.tactical-profile",
+      "chapter": "recovery",
+      "category": "Injury",
+      "name": "Injury-adjusted tactical profile",
+      "status": "working",
+      "effect": "Recalculate tactical characteristics, casting values and active talent prerequisites from temporarily reduced effective skills. Permanent skill ratings, learned Arts and DP costs unchanged. Mortal/dead not combat eligible. Temporary and lasting penalties use strongest applicable penalty. Tactical combat integration and campaign persistence pending."
     }
   ],
   "skills": [
