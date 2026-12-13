@@ -1,5 +1,5 @@
 {
-  "version": "0.2.37",
+  "version": "0.2.38",
   "rules": [
     {
       "id": "rule.1",
@@ -3397,7 +3397,7 @@
       "chapter": "generation",
       "category": "Character laboratory",
       "name": "Experimental lifetime budgets",
-      "effect": "Adult background budget = 125+5(Age−18) = 230+5(Age−39). Common foundation allowance 100 within total; 25 development DP at 18. Unspent foundation available for development. Childhood interpolation 0 at age 6 to 125 at 18 remains experimental; NPC alternative rates for lab only.",
+      "effect": "Human, half-elf, halfling, orc and dwarf: 125 DP at racial maturity, then 5 per chronological adult year; childhood interpolation from zero at age 6. Maturity 18/18/18/12/30 respectively. Elf: 100 foundation allowance at incarnation age 0–6, then 5 DP per year after age 6. NPC alternative annual rates for lab only.",
       "status": "draft"
     },
     {
@@ -3421,7 +3421,7 @@
       "chapter": "generation",
       "category": "Character creation",
       "name": "Starting player power ceiling",
-      "effect": "Adult starting allowance 125+5(Age−18); age 39 anchor 230. Common 100 DP innate ceiling; unused foundation may fund skills. Captain benchmark and creation Fight 5/Shoot 3+ caps remain; exceptional talents require gameplay milestones.",
+      "effect": "Starting allowance uses racial maturity and background budget; elf maturity 6, orc 12, human/half-elf/halfling 18, dwarf 30. Common 100 DP innate ceiling within total; unused foundation may fund skills at initial creation. Elf renewal foundation locking and skill reset pending. Captain benchmark and creation Fight 5/Shoot 3+ caps remain; exceptional talents require gameplay milestones.",
       "status": "draft"
     },
     {
@@ -6261,12 +6261,12 @@
       "chapter": "creation",
       "category": "Species",
       "name": "Sidhelien",
-      "effect": "Finite individual lives; minimal physical decline, extended mental maturation and later mental withdrawal. Memories survive renewal; skill reset and identity continuity pending. Late-life penalties continue at 90, 100, 110, 120, 130 and 140 biological years. Shared 23-point cumulative penalty at biological age 80, weighted toward mental and social decline.",
+      "effect": "Incarnation maturation from age 0 to 6; full innate aptitude at 6–39. Later mental withdrawal and finite incarnations; memories survive renewal. Skill reset and identity continuity pending. Existing late-life penalties and shared 23-point penalty at age 80 retained.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Chapter_one/Character/Elves%2C_Cerilian",
       "ageCurve": [
         [
-          10,
+          2,
           [
             -3,
             -2,
@@ -6276,7 +6276,7 @@
           ]
         ],
         [
-          16,
+          4,
           [
             -1,
             -1,
@@ -6286,22 +6286,12 @@
           ]
         ],
         [
-          24,
+          6,
           [
             0,
             0,
             0,
-            -3,
-            -2
-          ]
-        ],
-        [
-          30,
-          [
-            0,
-            0,
-            0,
-            -1,
+            -2,
             -1
           ]
         ],
@@ -6936,7 +6926,7 @@
       "category": "Longevity",
       "name": "Chronological versus biological age",
       "status": "draft",
-      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending. Default decline continues through age 140+; no hard 120-year human cap. Effective attributes floor at zero. Reference lifespan is not a guaranteed lifespan. Ordinary effective attributes retain the zero floor for skill and tactical calculations; annual mortality alone uses unfloored age-adjusted attributes.",
+      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending. Default decline continues through age 140+; no hard 120-year human cap. Effective attributes floor at zero. Reference lifespan is not a guaranteed lifespan. Ordinary effective attributes retain the zero floor for skill and tactical calculations; annual mortality alone uses unfloored age-adjusted attributes. Elven maturity is 6 for post-maturity Long Life scaling; chronological age 100/120/160 corresponds to biological age 80 if Minor/Major/Great manifests at maturity. Elven budget uses current incarnation age.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
     },
     {
