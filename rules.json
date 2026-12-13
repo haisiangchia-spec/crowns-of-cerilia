@@ -1,5 +1,5 @@
 {
-  "version": "0.2.18",
+  "version": "0.2.19",
   "rules": [
     {
       "id": "rule.1",
@@ -366,7 +366,7 @@
       "chapter": "realm",
       "category": "Action skill mapping",
       "name": "Build",
-      "effect": "Engineering",
+      "effect": "Engineering; includes construction and upgrade of training facilities. Draft facility catalogue defines incremental GB/RP costs, construction seasons, staffing, upkeep and seat capacity.",
       "status": "draft"
     },
     {
@@ -471,7 +471,7 @@
       "category": "Calibration finding",
       "name": "Directed martial progression",
       "status": "draft",
-      "effect": "Use exact package difference with skill overlap and talent prerequisites. Compare 3, 4, 5 and 6 DP per dedicated season. Age budgets, experience gains, noncombat development and ageing constraints remain pending."
+      "effect": "No mandatory training or per-skill advancement time limits. Optional enhanced development 5–6 DP per season; ordinary DP expenditure subject to existing aptitude and talent gates only."
     },
     {
       "id": "calibration.might",
@@ -4224,7 +4224,7 @@
       "category": "Development",
       "name": "Seasonal development awards",
       "status": "draft",
-      "effect": "One primary personal development activity per season: service 2 DP, practice 3, training/study/research/adventure 4, recovery 0. Completed activity only; training/study/research require approved access. Exceptional approved accomplishment +0–2 DP, never automatic. No duplicate award per season. Institutional monthly actions and delegation remain separate; personal activity commitments must be feasible. DP is general; focus recorded, purchase training requirements and time caps pending.",
+      "effect": "One primary personal seasonal activity. Service 2, practice 3, ordinary training/study/research/adventure 4, recovery 0. Enhanced instruction or facilities optionally add 1–2 DP with approved access. Exceptional accomplishment +1–2, does not stack with enhancement; take higher, maximum 6 per season. DP may be spent on ordinary skills and talents without mandatory training or skill-specific experience counters; aptitude, costs, talent prerequisites and restricted knowledge access remain.",
       "rates": {
         "service": 2,
         "practice": 3,
@@ -4347,6 +4347,393 @@
           "meanUnused": 23
         }
       ]
+    },
+    {
+      "id": "facility.military-academy",
+      "chapter": "realm",
+      "category": "Training institution",
+      "name": "Military academy",
+      "status": "draft",
+      "activities": [
+        "training"
+      ],
+      "focus": [
+        "Sword",
+        "Spear",
+        "Shield",
+        "Bow",
+        "Drill",
+        "Battle",
+        "Strategy",
+        "Leadership",
+        "Riding"
+      ],
+      "prerequisite": "Law holding or military estate",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Basic",
+          "bonus": 0,
+          "GB": 3,
+          "RP": 0,
+          "seasons": 1,
+          "seats": 2,
+          "upkeepGB": 1
+        },
+        {
+          "tier": 2,
+          "name": "Advanced",
+          "bonus": 1,
+          "GB": 5,
+          "RP": 3,
+          "seasons": 2,
+          "seats": 4,
+          "upkeepGB": 2
+        },
+        {
+          "tier": 3,
+          "name": "Master",
+          "bonus": 2,
+          "GB": 8,
+          "RP": 6,
+          "seasons": 3,
+          "seats": 6,
+          "upkeepGB": 3
+        }
+      ],
+      "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
+    },
+    {
+      "id": "facility.court-academy",
+      "chapter": "realm",
+      "category": "Training institution",
+      "name": "Court academy",
+      "status": "draft",
+      "activities": [
+        "training",
+        "study"
+      ],
+      "focus": [
+        "Courtesy",
+        "Diplomacy",
+        "Statecraft",
+        "Administration",
+        "Law",
+        "Heraldry",
+        "Leadership"
+      ],
+      "prerequisite": "Court or law holding",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Basic",
+          "bonus": 0,
+          "GB": 3,
+          "RP": 0,
+          "seasons": 1,
+          "seats": 2,
+          "upkeepGB": 1
+        },
+        {
+          "tier": 2,
+          "name": "Advanced",
+          "bonus": 1,
+          "GB": 5,
+          "RP": 3,
+          "seasons": 2,
+          "seats": 4,
+          "upkeepGB": 2
+        },
+        {
+          "tier": 3,
+          "name": "Master",
+          "bonus": 2,
+          "GB": 8,
+          "RP": 6,
+          "seasons": 3,
+          "seats": 6,
+          "upkeepGB": 3
+        }
+      ],
+      "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
+    },
+    {
+      "id": "facility.guild-school",
+      "chapter": "realm",
+      "category": "Training institution",
+      "name": "Guild school",
+      "status": "draft",
+      "activities": [
+        "training",
+        "study"
+      ],
+      "focus": [
+        "Commerce",
+        "Finance",
+        "Craft",
+        "Profession",
+        "Engineering",
+        "Logistics"
+      ],
+      "prerequisite": "Guild holding",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Basic",
+          "bonus": 0,
+          "GB": 3,
+          "RP": 0,
+          "seasons": 1,
+          "seats": 2,
+          "upkeepGB": 1
+        },
+        {
+          "tier": 2,
+          "name": "Advanced",
+          "bonus": 1,
+          "GB": 5,
+          "RP": 3,
+          "seasons": 2,
+          "seats": 4,
+          "upkeepGB": 2
+        },
+        {
+          "tier": 3,
+          "name": "Master",
+          "bonus": 2,
+          "GB": 8,
+          "RP": 6,
+          "seasons": 3,
+          "seats": 6,
+          "upkeepGB": 3
+        }
+      ],
+      "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
+    },
+    {
+      "id": "facility.library",
+      "chapter": "realm",
+      "category": "Training institution",
+      "name": "Scholarly library",
+      "status": "draft",
+      "activities": [
+        "study",
+        "research"
+      ],
+      "focus": [
+        "History",
+        "Scholarship",
+        "Literacy",
+        "Natural Lore",
+        "Arcane Lore",
+        "Bloodline Lore",
+        "Shadow Lore"
+      ],
+      "prerequisite": "Suitable settlement or patron",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Basic",
+          "bonus": 0,
+          "GB": 3,
+          "RP": 0,
+          "seasons": 1,
+          "seats": 2,
+          "upkeepGB": 1
+        },
+        {
+          "tier": 2,
+          "name": "Advanced",
+          "bonus": 1,
+          "GB": 5,
+          "RP": 3,
+          "seasons": 2,
+          "seats": 4,
+          "upkeepGB": 2
+        },
+        {
+          "tier": 3,
+          "name": "Master",
+          "bonus": 2,
+          "GB": 8,
+          "RP": 6,
+          "seasons": 3,
+          "seats": 6,
+          "upkeepGB": 3
+        }
+      ],
+      "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
+    },
+    {
+      "id": "facility.seminary",
+      "chapter": "realm",
+      "category": "Training institution",
+      "name": "Temple seminary",
+      "status": "draft",
+      "activities": [
+        "training",
+        "study",
+        "research"
+      ],
+      "focus": [
+        "Theology",
+        "Medicine",
+        "First Aid",
+        "Investiture",
+        "@divineArts"
+      ],
+      "prerequisite": "Temple holding and qualified clergy",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Basic",
+          "bonus": 0,
+          "GB": 3,
+          "RP": 0,
+          "seasons": 1,
+          "seats": 2,
+          "upkeepGB": 1
+        },
+        {
+          "tier": 2,
+          "name": "Advanced",
+          "bonus": 1,
+          "GB": 5,
+          "RP": 3,
+          "seasons": 2,
+          "seats": 4,
+          "upkeepGB": 2
+        },
+        {
+          "tier": 3,
+          "name": "Master",
+          "bonus": 2,
+          "GB": 8,
+          "RP": 6,
+          "seasons": 3,
+          "seats": 6,
+          "upkeepGB": 3
+        }
+      ],
+      "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
+    },
+    {
+      "id": "facility.wizard-tower",
+      "chapter": "realm",
+      "category": "Training institution",
+      "name": "Wizard's tower",
+      "status": "draft",
+      "activities": [
+        "training",
+        "study",
+        "research"
+      ],
+      "focus": [
+        "Arcane Lore",
+        "Mebhaighl Lore",
+        "Enchantment",
+        "Alchemy",
+        "@arcaneArts"
+      ],
+      "prerequisite": "Suitable site and qualified magician",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Basic",
+          "bonus": 0,
+          "GB": 3,
+          "RP": 0,
+          "seasons": 1,
+          "seats": 2,
+          "upkeepGB": 1
+        },
+        {
+          "tier": 2,
+          "name": "Advanced",
+          "bonus": 1,
+          "GB": 5,
+          "RP": 3,
+          "seasons": 2,
+          "seats": 4,
+          "upkeepGB": 2
+        },
+        {
+          "tier": 3,
+          "name": "Master",
+          "bonus": 2,
+          "GB": 8,
+          "RP": 6,
+          "seasons": 3,
+          "seats": 6,
+          "upkeepGB": 3
+        }
+      ],
+      "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
+    },
+    {
+      "id": "facility.hospital",
+      "chapter": "realm",
+      "category": "Training institution",
+      "name": "Teaching hospital",
+      "status": "draft",
+      "activities": [
+        "training",
+        "study"
+      ],
+      "focus": [
+        "Medicine",
+        "First Aid"
+      ],
+      "prerequisite": "Temple, guild or civic patron",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "Basic",
+          "bonus": 0,
+          "GB": 3,
+          "RP": 0,
+          "seasons": 1,
+          "seats": 2,
+          "upkeepGB": 1
+        },
+        {
+          "tier": 2,
+          "name": "Advanced",
+          "bonus": 1,
+          "GB": 5,
+          "RP": 3,
+          "seasons": 2,
+          "seats": 4,
+          "upkeepGB": 2
+        },
+        {
+          "tier": 3,
+          "name": "Master",
+          "bonus": 2,
+          "GB": 8,
+          "RP": 6,
+          "seasons": 3,
+          "seats": 6,
+          "upkeepGB": 3
+        }
+      ],
+      "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
+    },
+    {
+      "id": "realm.training-facilities",
+      "chapter": "realm",
+      "category": "Realm action extension",
+      "name": "Construct and upgrade training institutions",
+      "status": "draft",
+      "effect": "Build action supports three successive tiers. Incremental costs and durations are draft, annual upkeep; facility must be completed, staffed and funded. Seats allocated per season; relevant approved activity only. Basic provides access, Advanced +1 DP, Master +2 DP. Benefits never stack. Elite recruitment traditions remain separate and may share the same facilities. Actual treasury, construction queue and persistent staffing integration pending."
+    },
+    {
+      "id": "progression.optional-instruction",
+      "chapter": "progression",
+      "category": "Development",
+      "name": "Optional enhanced training",
+      "status": "working",
+      "effect": "Training not required to spend ordinary DP. Teachers and institutions may provide approved enhanced seasonal development (+1 or +2). Instructor-only bonuses require GM approval; no separate skill experience ledger. Restricted spells and secret knowledge retain access requirements."
     }
   ],
   "skills": [
