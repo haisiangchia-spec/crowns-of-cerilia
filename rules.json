@@ -1,5 +1,5 @@
 {
-  "version": "0.2.28",
+  "version": "0.2.29",
   "rules": [
     {
       "id": "rule.1",
@@ -6485,9 +6485,9 @@
       "id": "recovery.natural-mortality",
       "chapter": "recovery",
       "category": "Mortality",
-      "name": "Seasonal natural mortality",
+      "name": "Annual natural mortality",
       "status": "working",
-      "effect": "After onset of age decline (biological age human/elf/half-elf/halfling 40, orc 28, dwarf 55), make one separate D20 check each season against lowest effective ordinary attribute STR/DEX/CON/INT/APP; exclude BLD. Apply strongest current wound or persistent injury penalty globally for mortality (-5 moderate or persistent flaw, -10 serious), clamp target 0–20. Roll at least 10 above target means natural death; lesser failure has no additional effect. No treatment or activity modifier on this separate check. Resolve immediate mortal wound first; seasonal mortality uses pre-seasonal-recovery wound status, then surviving characters resolve recovery. Duplicate check rejected. Death blocks combat. Long Life delays onset by biological age. No change to other check fumble conventions; campaign orchestration and succession pending."
+      "effect": "Once at year end after biological ageing onset, roll D20 against lowest effective ordinary attribute, excluding BLD. Apply worst wound modifier experienced during the year (0 healthy, -5 moderate or persistent flaw, -10 serious or survived mortal wound), even if recovered. Failure by 10 or more causes death; other outcomes survive. Record wound history at each injury transition and year start. Separate seasonal recovery unchanged. Resolve immediate survival first. Duplicate annual checks rejected. No treatment or activity modifier. Annual campaign orchestration and persistence pending."
     }
   ],
   "skills": [
