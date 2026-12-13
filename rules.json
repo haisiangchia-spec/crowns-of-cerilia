@@ -1,5 +1,5 @@
 {
-  "version": "0.2.12",
+  "version": "0.2.13",
   "rules": [
     {
       "id": "rule.1",
@@ -29,7 +29,7 @@
       "id": "rule.4",
       "category": "Character",
       "name": "DP economy",
-      "effect": "C(L)=floor(L(L+1)/10). Ordinary attribute cost C(L)-C(6); skill and initial BLD cost C(L). Skill improvement costs the difference. Foundation allowance 100 and age budgets provisional; older characters cannot buy innate aptitude using lifetime DP.",
+      "effect": "C(L)=floor(L(L+1)/10). Ordinary attribute cost C(L)-C(6); skill and initial BLD cost C(L). Skill improvement costs the difference. Maximum innate foundation expenditure 100 DP within total age-based budget, not an additional grant. Older characters cannot buy innate aptitude using lifetime DP.",
       "status": "working",
       "chapter": "creation"
     },
@@ -77,7 +77,7 @@
       "id": "rule.10",
       "category": "Time",
       "name": "Seasonal and dynastic play",
-      "effect": "Three monthly rounds per season; annual reckoning for ageing and family. Regents, companions and retainers share underlying character system. Training rate remains under calibration; 4–6 DP per dedicated season is a candidate, not adopted.",
+      "effect": "Three monthly rounds per season; annual reckoning for ageing and family. Ordinary background development is 8 DP/year from age 18, anchored at 62 DP at 18 and 230 at 39. Actual campaign development should be able to exceed 8 DP/year through meaningful activities and achievements; 4–6 DP per dedicated season remains a candidate, not adopted. Do not add background DP automatically to earned campaign DP.",
       "status": "working",
       "chapter": "troupe"
     },
@@ -3390,7 +3390,7 @@
       "chapter": "generation",
       "category": "Character laboratory",
       "name": "Experimental lifetime budgets",
-      "effect": "Foundation 100 DP; developmental allowance at age 18 is 70 DP; childhood interpolation from age 6; adult annual allowance selectable 0–32, default 15. Foundation restricts innate attributes and initial BLD, unused foundation available for other purchases. Not final progression or NPC distribution.",
+      "effect": "Background budget for adult age A: 62+8(A−18), equivalent to 230+8(A−39). Childhood experimental interpolation 0 at age 6 to 62 at age 18. Maximum 100 innate foundation expenditure within total allowance. Ordinary NPC background rate defaults to 8/year; laboratory alternatives permitted. Actual campaign-earned DP recorded separately, not awarded again for age.",
       "status": "draft"
     },
     {
@@ -3414,7 +3414,7 @@
       "chapter": "generation",
       "category": "Character creation",
       "name": "Starting player power ceiling",
-      "effect": "Fixed experimental 230 total DP, including maximum 100 innate foundation DP. Age does not increase starting player allowance. Specialised household captain is upper benchmark, not minimum tactical capability. Starting lab caps effective Fight at 5 and Shoot at 3+; exceptional talents require actual gameplay milestones and cannot be purchased at creation. GM-authored canonical NPCs are separate. Exact budget and caps pending full build testing.",
+      "effect": "Starting adult PC budget = 230+8(Age−39), with 230 at age 39 as specialised household captain benchmark. No additional foundation grant. Older starters gain breadth but age-adjusted aptitude and gameplay-only exceptional talent gates remain. Creation lab caps effective Fight at 5 and Shoot at 3+ provisionally; canonical NPCs separate. Younger PCs trade starting experience for more years of actual development.",
       "status": "draft"
     },
     {
@@ -3423,6 +3423,14 @@
       "category": "Heroic progression",
       "name": "Earned exceptional capabilities",
       "effect": "Exceptional talents require both ordinary prerequisites/DP and GM-recorded exceptional gameplay milestone. No achievement fabricated in character backstory to bypass creation. Suggested milestones: decisive duel or defence for Supreme Martial Mastery, survival of extraordinary peril for Greater Resilience, decisive heroic intervention for Initiative III, exceptional magical confrontation for master caster. Recruited ordinary NPCs cannot bypass milestone gates; canonical established heroes may have GM-authored history.",
+      "status": "working"
+    },
+    {
+      "id": "progression.earned-dp-ledger",
+      "chapter": "progression",
+      "category": "Development",
+      "name": "Background versus actual play",
+      "effect": "Freeze starting budget at original creation age. During play total allowance = original age-based starting DP + actual earned DP from recorded campaign activity. Ageing changes effective aptitude but does not itself add background DP. Young starters can overtake older starters with sufficiently productive years. No automatic second award of 8 background DP per played year. Exceptional milestones remain separately required. Developed-player evaluator supports original age and earned DP through trusted options; persistent ledger and UI pending.",
       "status": "working"
     }
   ],
