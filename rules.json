@@ -1,5 +1,5 @@
 {
-  "version": "0.2.33",
+  "version": "0.2.34",
   "rules": [
     {
       "id": "rule.1",
@@ -6936,7 +6936,7 @@
       "category": "Longevity",
       "name": "Chronological versus biological age",
       "status": "draft",
-      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending. Default decline continues through age 140+; no hard 120-year human cap. Effective attributes floor at zero. Reference lifespan is not a guaranteed lifespan.",
+      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending. Default decline continues through age 140+; no hard 120-year human cap. Effective attributes floor at zero. Reference lifespan is not a guaranteed lifespan. Ordinary effective attributes retain the zero floor for skill and tactical calculations; annual mortality alone uses unfloored age-adjusted attributes.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
     },
     {
@@ -7153,7 +7153,7 @@
       "category": "Mortality",
       "name": "Annual natural mortality",
       "status": "working",
-      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest effective STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending. Late-life curves ensure even exceptional innate ratings eventually have failure and fumble exposure. Negative modified targets expand the fatal fumble range by one die face per point below zero; ordinary targets 0–19 retain 5% fumble chance."
+      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest unfloored age-adjusted STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending. Late-life curves ensure even exceptional innate ratings eventually have failure and fumble exposure. Negative modified targets expand the fatal fumble range by one die face per point below zero; ordinary targets 0–19 retain 5% fumble chance. Do not clamp the ageing-adjusted attribute or final mortality target to zero; previous temporary rejuvenation is excluded. At target -19 or lower death is certain."
     },
     {
       "id": "roleplay.d20-resolution",
