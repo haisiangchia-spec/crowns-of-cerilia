@@ -1,5 +1,5 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "rules": [
     {
       "id": "rule.1",
@@ -496,6 +496,146 @@
       "name": "Career pacing from partial packages",
       "status": "draft",
       "effect": "Compare exact overlapping skill purchases, not aggregate package subtraction. Full profile costs remain lower bounds where required skills or talents are omitted. Do not lock seasonal DP until complete representative profiles are validated."
+    },
+    {
+      "id": "military.traditions",
+      "chapter": "armies",
+      "category": "Military institutions",
+      "name": "Realm investment gates elite recruitment",
+      "effect": "Elite recruitment requires a realm-level military tradition established using GB, RP, time, suitable facilities and qualified personnel. Individual DP remains necessary for personal skill and talent development. Unlocks permit recruitment of specific templates rather than stacking combat bonuses. Recruitment and upkeep are separate; capacity is limited.",
+      "status": "working"
+    },
+    {
+      "id": "tradition.household-guard",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Household Guard",
+      "effect": "Castle and loyal officers. Unlocks Elite bodyguards. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 2,
+      "GB": 5,
+      "RP": 6,
+      "seasons": 2
+    },
+    {
+      "id": "tradition.royal-guard",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Royal Guard",
+      "effect": "Royal court and Household Guard. Unlocks Palace guards. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 4,
+      "GB": 12,
+      "RP": 20,
+      "seasons": 6
+    },
+    {
+      "id": "tradition.knightly-order",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Knightly Order",
+      "effect": "Noble estates, stables and knights. Unlocks Elite heavy cavalry. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 3,
+      "GB": 8,
+      "RP": 12,
+      "seasons": 4
+    },
+    {
+      "id": "tradition.foresters",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Forester Corps",
+      "effect": "Woodland and qualified instructors. Unlocks Rangers and scouts. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 2,
+      "GB": 5,
+      "RP": 6,
+      "seasons": 2
+    },
+    {
+      "id": "tradition.pike",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Pike Academy",
+      "effect": "Training grounds, armourers and drillmasters. Unlocks Disciplined pikemen. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 2,
+      "GB": 5,
+      "RP": 6,
+      "seasons": 2
+    },
+    {
+      "id": "tradition.archery",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Archery School",
+      "effect": "Bowyers and master archers. Unlocks Elite archers. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 2,
+      "GB": 5,
+      "RP": 6,
+      "seasons": 2
+    },
+    {
+      "id": "tradition.temple-guard",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Temple Guard",
+      "effect": "Temple holdings and religious authority. Unlocks Sworn temple warriors. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 3,
+      "GB": 8,
+      "RP": 12,
+      "seasons": 4
+    },
+    {
+      "id": "tradition.siege",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "Siege Corps",
+      "effect": "Engineers and workshops. Unlocks Siege specialists. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 2,
+      "GB": 5,
+      "RP": 6,
+      "seasons": 2
+    },
+    {
+      "id": "tradition.war-mage",
+      "chapter": "armies",
+      "category": "Military tradition",
+      "name": "War Mage College",
+      "effect": "Eligible magical institution and qualified casters. Unlocks Battlefield spellcasters. Capacity, prerequisites and maintenance require domain calibration.",
+      "status": "draft",
+      "tier": 3,
+      "GB": 8,
+      "RP": 12,
+      "seasons": 4
+    },
+    {
+      "id": "military.tradition-loss",
+      "chapter": "realm",
+      "category": "Military institutions",
+      "name": "Institution continuity",
+      "effect": "Candidate: traditions can become dormant when facilities, qualified instructors or funding are lost; existing trained units retain personal abilities but replenishment is limited. Canonical realms may start with traditions already established.",
+      "status": "draft"
+    },
+    {
+      "id": "calibration.magic-budget",
+      "chapter": "personal-magic",
+      "category": "Calibration finding",
+      "name": "Personal magic budget test",
+      "effect": "Candidate finite Will from Arcane or Divine Magic: skill 10–12 gives 2; 13–15 gives 3; 16–18 gives 4; 19–21 gives 5; 22–23 gives 6; 24–25 gives 7. Costs use unified DP formula. Discipline-based Will and magic-based Will do not stack by default; use higher pool. Equipment recurring Will separate. Repertoire, spell costs and casting values pending.",
+      "status": "draft"
+    },
+    {
+      "id": "calibration.specialist",
+      "chapter": "profiles",
+      "category": "Calibration finding",
+      "name": "Non-martial specialist conversion",
+      "effect": "Do not assume specialist skill points grant Fight, Attacks or Wounds. Map actual special rules individually; keep personal skills, equipment and faction conditions separate. No numeric DP packages for profiles whose characteristics cannot be isolated.",
+      "status": "draft"
     }
   ],
   "skills": [
@@ -3868,6 +4008,136 @@
         "CON ≥ 16 (Discipline)"
       ],
       "limitations": "Courage, Intelligence, Defence, equipment, Heroic Actions and full special rules excluded; no complete profile verified. Mighty Hero, Horse Lord, magic resistance and equipment not priced"
+    },
+    {
+      "id": "calibration.denethor",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Court steward",
+      "source": "Denethor, Steward of Gondor",
+      "sourceUrl": "https://mesbgarmybook.com/army/minas-tirith/",
+      "verification": "Indexed source identifies a once-per-game priority-related special rule; numerical profile not isolated.",
+      "status": "pending",
+      "candidateSkills": [
+        "Administration",
+        "Statecraft",
+        "Leadership"
+      ],
+      "limitations": "Political influence and command should not require elite personal fighting skills.",
+      "totalDP": null
+    },
+    {
+      "id": "calibration.grima",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Court intriguer",
+      "source": "Grima Wormtongue",
+      "sourceUrl": "https://mesbgarmybook.com/army/army-of-the-white-hand/",
+      "verification": "Indexed result suggests Fight 2 and zero Might/Fate, but row association unverified.",
+      "status": "pending",
+      "candidateSkills": [
+        "Intrigue",
+        "Deception",
+        "Folk Ken"
+      ],
+      "limitations": "Candidate specialist ability: interference with enemy heroic resources; distinguish narrative access and battlefield effect.",
+      "totalDP": null
+    },
+    {
+      "id": "calibration.halbarad",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Borderland standard-bearer",
+      "source": "Halbarad",
+      "sourceUrl": "https://mesbgarmybook.com/army/the-grey-company/",
+      "verification": "Indexed result suggests Fight 5, Strength 4, Might 3, Fate 1; full profile inaccessible.",
+      "status": "pending",
+      "candidateSkills": [
+        "Sword",
+        "Leadership",
+        "Survival"
+      ],
+      "limitations": "Banner and command effects must be separated from personal talents and equipment.",
+      "totalDP": null
+    },
+    {
+      "id": "calibration.war-priest",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Battlefield priest",
+      "source": "Easterling War Priest",
+      "sourceUrl": "https://mesbgarmybook.com/army/the-easterlings/",
+      "verification": "Profile identified in 2025 source index; numerical profile not retrieved.",
+      "status": "pending",
+      "candidateSkills": [
+        "Divine Magic",
+        "Discipline",
+        "Theology"
+      ],
+      "limitations": "Low-tier personal divine caster benchmark.",
+      "totalDP": null
+    },
+    {
+      "id": "calibration.gandalf",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Master personal magician",
+      "source": "Gandalf the Grey",
+      "sourceUrl": "https://mesbgarmybook.com/army/the-fellowship/",
+      "verification": "Staff of Power recurring Will effect indexed; complete profile not retrieved.",
+      "status": "pending",
+      "candidateSkills": [
+        "Arcane Magic",
+        "Discipline"
+      ],
+      "limitations": "Separate recurring equipment Will from finite personal pool. Upper tactical benchmark, not typical human.",
+      "totalDP": null
+    },
+    {
+      "id": "calibration.saruman",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Exceptional personal caster",
+      "source": "Saruman",
+      "sourceUrl": "https://mesbgarmybook.com/army/the-white-council/",
+      "verification": "Army-level reroll condition indexed; individual profile not retrieved.",
+      "status": "pending",
+      "candidateSkills": [
+        "Arcane Magic",
+        "Discipline"
+      ],
+      "limitations": "Separate army-list effects from innate casting talents.",
+      "totalDP": null
+    },
+    {
+      "id": "calibration.barrow",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Shadow World sorcerer",
+      "source": "Barrow-wight",
+      "sourceUrl": null,
+      "verification": "No current-edition profile verified.",
+      "status": "pending",
+      "candidateSkills": [
+        "Arcane Magic"
+      ],
+      "limitations": "Supernatural creature benchmark; species and innate powers, not normal human DP.",
+      "totalDP": null
+    },
+    {
+      "id": "calibration.ringwraith",
+      "chapter": "profiles",
+      "category": "Specialist calibration batch 3",
+      "name": "Undying blooded adversary",
+      "source": "Ringwraith / Khamûl",
+      "sourceUrl": "https://assets.warhammer-community.com/eng_jun25_mesbg_legacies_of_me_evil-niah1kdjlp-rjgdfvdryx.pdf",
+      "verification": "Official legacy PDF search snippet only; full profile and page image not verified.",
+      "status": "pending",
+      "candidateSkills": [
+        "Arcane Magic"
+      ],
+      "limitations": "Exceptional supernatural Will and persistence; do not generalize to mortal magicians. Legacy reference separated from core profiles.",
+      "totalDP": null
     }
   ],
   "parts": [
