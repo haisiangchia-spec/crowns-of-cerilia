@@ -1,5 +1,5 @@
 {
-  "version": "0.2.25",
+  "version": "0.2.26",
   "rules": [
     {
       "id": "rule.1",
@@ -206,8 +206,8 @@
       "chapter": "recovery",
       "category": "Chapter guide",
       "name": "Recovery and consequences",
-      "effect": "Track injuries, illness, fatigue and narrative flaws across encounters and seasons. Medical care and magical healing use appropriate scales. Recovery rates pending.",
-      "status": "pending"
+      "effect": "Zero tactical Wounds after Fate means mortal wound and immediate Constitution survival check. Persistent injury ladder: healthy, moderate (-5), serious (-10), mortal, dead. Contextual penalties to affected skills only; seasonal Constitution recovery. See recovery rules.",
+      "status": "working"
     },
     {
       "id": "chapter.progression",
@@ -6440,6 +6440,30 @@
       "name": "Sidhelien renewal",
       "status": "draft",
       "effect": "Between finite lives memories and identity may persist but learned skills, Arts and skill-dependent talents must not transfer automatically. No cumulative prior-life DP spending budget. Exact reset, inherited traits, bloodline, assets, and renewal timing require design approval; no executable renewal yet."
+    },
+    {
+      "id": "recovery.mortal",
+      "chapter": "recovery",
+      "category": "Injury",
+      "name": "Mortal wound and immediate survival",
+      "status": "working",
+      "effect": "After final Wound lost and Fate resolution, mark mortal and remove from combat. Immediate effective CON D20: ordinary success -> serious (-10), critical -> moderate (-5), failure or fumble -> death. Medical or magical care may improve target. No repeat on failed survival."
+    },
+    {
+      "id": "recovery.seasonal",
+      "chapter": "recovery",
+      "category": "Injury",
+      "name": "Seasonal wound recovery",
+      "status": "working",
+      "effect": "One effective CON check per persistent injury at season end. Success improves one level, critical two, failure unchanged, fumble worsens one. Serious fumble -> mortal and immediate survival check. Moderate fumble -> serious. Healthy and dead cannot roll. No automatic return to current encounter. Affected skill list chosen by GM; strongest overlapping penalty only. Mortal/dead block activity. No automatic loss of seasonal DP except chosen recovery activity."
+    },
+    {
+      "id": "recovery.care",
+      "chapter": "recovery",
+      "category": "Treatment",
+      "name": "Medical and magical recovery support",
+      "status": "draft",
+      "effect": "Provisional care modifiers +5 ordinary effective treatment or +10 exceptional treatment; highest of medical and magical support, nonstacking, GM approved. CON target capped 0–20; below target success, equal critical, natural 20 fumble except target 20. Actual First Aid, Medicine and spell treatment procedures and tactical injury conversion pending."
     }
   ],
   "skills": [
