@@ -1,5 +1,5 @@
 {
-  "version": "0.2.14",
+  "version": "0.2.15",
   "rules": [
     {
       "id": "rule.1",
@@ -29,7 +29,7 @@
       "id": "rule.4",
       "category": "Character",
       "name": "DP economy",
-      "effect": "C(L)=floor(L(L+1)/10). Ordinary attribute cost C(L)-C(6); skill and initial BLD cost C(L). Skill improvement costs the difference. Maximum innate foundation expenditure 100 DP within total age-based budget, not an additional grant. Older characters cannot buy innate aptitude using lifetime DP.",
+      "effect": "C(L)=floor(L(L+1)/10). Ordinary attribute cost C(L)-C(6); skill and initial BLD cost C(L). Skill improvement costs the difference. Common innate foundation allowance 100 DP within total budget; unused foundation may fund development. No ordinary post-creation innate increases.",
       "status": "working",
       "chapter": "creation"
     },
@@ -77,7 +77,7 @@
       "id": "rule.10",
       "category": "Time",
       "name": "Seasonal and dynastic play",
-      "effect": "Three monthly rounds per season; annual reckoning for ageing and family. Ordinary background development is 8 DP/year from age 18, anchored at 62 DP at 18 and 230 at 39. Actual campaign development should be able to exceed 8 DP/year through meaningful activities and achievements; 4–6 DP per dedicated season remains a candidate, not adopted. Do not add background DP automatically to earned campaign DP.",
+      "effect": "Three monthly rounds per season; annual reckoning for ageing and family. Ordinary background development 5 DP/year after age 18. Active gameplay target 12–20 DP/year, not guaranteed; 4–6 DP per dedicated season remains candidate. No automatic background award during play.",
       "status": "working",
       "chapter": "troupe"
     },
@@ -3390,7 +3390,7 @@
       "chapter": "generation",
       "category": "Character laboratory",
       "name": "Experimental lifetime budgets",
-      "effect": "Background budget for adult age A: 62+8(A−18), equivalent to 230+8(A−39). Childhood experimental interpolation 0 at age 6 to 62 at age 18. Maximum 100 innate foundation expenditure within total allowance. Ordinary NPC background rate defaults to 8/year; laboratory alternatives permitted. Actual campaign-earned DP recorded separately, not awarded again for age.",
+      "effect": "Adult background budget = 125+5(Age−18) = 230+5(Age−39). Common foundation allowance 100 within total; 25 development DP at 18. Unspent foundation available for development. Childhood interpolation 0 at age 6 to 125 at 18 remains experimental; NPC alternative rates for lab only.",
       "status": "draft"
     },
     {
@@ -3414,7 +3414,7 @@
       "chapter": "generation",
       "category": "Character creation",
       "name": "Starting player power ceiling",
-      "effect": "Starting adult PC budget = 230+8(Age−39), with 230 at age 39 as specialised household captain benchmark. No additional foundation grant. Older starters gain breadth but age-adjusted aptitude and gameplay-only exceptional talent gates remain. Creation lab caps effective Fight at 5 and Shoot at 3+ provisionally; canonical NPCs separate. Younger PCs trade starting experience for more years of actual development.",
+      "effect": "Adult starting allowance 125+5(Age−18); age 39 anchor 230. Common 100 DP innate ceiling; unused foundation may fund skills. Captain benchmark and creation Fight 5/Shoot 3+ caps remain; exceptional talents require gameplay milestones.",
       "status": "draft"
     },
     {
@@ -3430,7 +3430,7 @@
       "chapter": "progression",
       "category": "Development",
       "name": "Background versus actual play",
-      "effect": "Freeze starting budget at original creation age. During play total allowance = original age-based starting DP + actual earned DP from recorded campaign activity. Ageing changes effective aptitude but does not itself add background DP. Young starters can overtake older starters with sufficiently productive years. No automatic second award of 8 background DP per played year. Exceptional milestones remain separately required. Developed-player evaluator supports original age and earned DP through trusted options; persistent ledger and UI pending.",
+      "effect": "Freeze original age-based starting allowance; add actual earned campaign DP only. No automatic second award of 5 background DP per played year. Ageing modifies effective aptitude; ordinary innate attributes fixed. Persistent ledger pending.",
       "status": "working"
     },
     {
@@ -3438,8 +3438,16 @@
       "chapter": "generation",
       "category": "Calibration finding",
       "name": "Age 18 budget execution test",
-      "status": "draft",
+      "status": "superseded",
       "effect": "Executed repository engine against ten sample builds. Low BLD and focused professions viable; high BLD or balanced attributes crowd out skills. Two magical builds unlock spells but lack Will because reserve talents remain unimplemented. Strongly specialised unblooded youth reaches F5 A2 M2 but W1 and lacks breadth. Preserve 62 DP provisionally; retest after contextual virtues, blood powers, reserves and routine skill baseline. No encounter or realm simulation."
+    },
+    {
+      "id": "generation.revised-age-test",
+      "chapter": "generation",
+      "category": "Calibration finding",
+      "name": "Revised age budget tests",
+      "status": "working",
+      "effect": "125 at age 18, 230 at age 39, 360 at 65. Executed 15 builds and seven regression assertions. High-potential knight can buy innate potential and limited skills. Attempted full young captain package exceeds budget; Fight 6 and exceptional talent attempts rejected. These are budget and engine tests, not encounter balance. Blood powers, virtues, reserves remain pending."
     }
   ],
   "skills": [
@@ -7151,7 +7159,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Infantry recruit",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7208,7 +7216,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Blooded martial heir",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7268,7 +7276,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Blooded law heir",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7325,7 +7333,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Blooded guild heir",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7382,7 +7390,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Blooded priest",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7457,7 +7465,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Blooded wizard",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7527,7 +7535,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Unblooded martial prodigy",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7585,7 +7593,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "High bloodline heir",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7641,7 +7649,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Balanced aptitude blooded heir",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 18,
         "valorous": 12,
@@ -7696,7 +7704,7 @@
       "chapter": "generation",
       "category": "Executed creation test",
       "name": "Blooded martial captain",
-      "status": "draft",
+      "status": "superseded",
       "record": {
         "age": 39,
         "valorous": 12,
@@ -7756,6 +7764,882 @@
       "errors": [],
       "warnings": [
         "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.0",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Infantry recruit",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Infantry recruit",
+        "attributes": {
+          "STR": 10,
+          "DEX": 8,
+          "CON": 9,
+          "INT": 7,
+          "APP": 7,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 10,
+          "Bow": 10,
+          "Athletics": 6,
+          "Shield": 10,
+          "Drill": 8
+        },
+        "talents": [],
+        "armour": 1,
+        "shield": true
+      },
+      "dp": {
+        "foundation": 17,
+        "skills": 44,
+        "arts": 0,
+        "talents": 0,
+        "spells": 0,
+        "total": 61,
+        "budget": 125,
+        "remaining": 64
+      },
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "4+",
+        "S": 3,
+        "D": 5,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "balance.revised-age.1",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Blooded martial heir",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Blooded martial heir",
+        "mode": "blooded",
+        "attributes": {
+          "STR": 10,
+          "DEX": 8,
+          "CON": 8,
+          "INT": 7,
+          "APP": 8,
+          "BLD": 8
+        },
+        "skills": {
+          "Sword": 14,
+          "Athletics": 8,
+          "Leadership": 8
+        },
+        "talents": [
+          "Heroic Initiative I"
+        ],
+        "armour": 2,
+        "shield": true
+      },
+      "dp": {
+        "foundation": 24,
+        "skills": 35,
+        "arts": 0,
+        "talents": 3,
+        "spells": 0,
+        "total": 62,
+        "budget": 125,
+        "remaining": 63
+      },
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "6+",
+        "S": 3,
+        "D": 6,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 1,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.2",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Blooded law heir",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Blooded law heir",
+        "mode": "blooded",
+        "attributes": {
+          "STR": 7,
+          "DEX": 7,
+          "CON": 8,
+          "INT": 12,
+          "APP": 9,
+          "BLD": 8
+        },
+        "skills": {
+          "Administration": 12,
+          "Law": 10,
+          "Diplomacy": 8,
+          "Sword": 3
+        },
+        "talents": []
+      },
+      "dp": {
+        "foundation": 28,
+        "skills": 34,
+        "arts": 0,
+        "talents": 0,
+        "spells": 0,
+        "total": 62,
+        "budget": 125,
+        "remaining": 63
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.3",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Blooded guild heir",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Blooded guild heir",
+        "mode": "blooded",
+        "attributes": {
+          "STR": 6,
+          "DEX": 8,
+          "CON": 8,
+          "INT": 11,
+          "APP": 10,
+          "BLD": 8
+        },
+        "skills": {
+          "Commerce": 12,
+          "Finance": 10,
+          "Diplomacy": 8,
+          "Awareness": 2
+        },
+        "talents": []
+      },
+      "dp": {
+        "foundation": 29,
+        "skills": 33,
+        "arts": 0,
+        "talents": 0,
+        "spells": 0,
+        "total": 62,
+        "budget": 125,
+        "remaining": 63
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.4",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Blooded priest",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Blooded priest",
+        "mode": "blooded",
+        "tradition": "divine",
+        "deity": "Nesirie",
+        "attributes": {
+          "STR": 6,
+          "DEX": 7,
+          "CON": 8,
+          "INT": 12,
+          "APP": 8,
+          "BLD": 8
+        },
+        "skills": {
+          "Theology": 8,
+          "Discipline": 8
+        },
+        "arts": {
+          "Creo": 6,
+          "Corpus": 6,
+          "Intellego": 6,
+          "Rego": 4,
+          "Aquam": 4
+        },
+        "talents": []
+      },
+      "dp": {
+        "foundation": 25,
+        "skills": 14,
+        "arts": 16,
+        "talents": 0,
+        "spells": 0,
+        "total": 55,
+        "budget": 125,
+        "remaining": 70
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "8+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Magical reserves, ordination/true magic eligibility and verified spell casting values remain pending",
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.5",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Blooded wizard",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Blooded wizard",
+        "mode": "blooded",
+        "tradition": "arcane",
+        "attributes": {
+          "STR": 6,
+          "DEX": 7,
+          "CON": 8,
+          "INT": 12,
+          "APP": 7,
+          "BLD": 8
+        },
+        "skills": {
+          "Arcane Lore": 8,
+          "Mebhaighl Lore": 8
+        },
+        "arts": {
+          "Creo": 6,
+          "Ignem": 6,
+          "Intellego": 4,
+          "Vim": 4
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.read-trace"
+        ],
+        "talents": []
+      },
+      "dp": {
+        "foundation": 23,
+        "skills": 14,
+        "arts": 12,
+        "talents": 0,
+        "spells": 8,
+        "total": 57,
+        "budget": 125,
+        "remaining": 68
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Magical reserves, ordination/true magic eligibility and verified spell casting values remain pending",
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.6",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Unblooded martial prodigy",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Unblooded martial prodigy",
+        "attributes": {
+          "STR": 11,
+          "DEX": 8,
+          "CON": 8,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 16,
+          "Athletics": 6
+        },
+        "talents": [
+          "Martial Mastery",
+          "Heroic Initiative I",
+          "Heroic Initiative II"
+        ],
+        "armour": 2,
+        "shield": true
+      },
+      "dp": {
+        "foundation": 15,
+        "skills": 31,
+        "arts": 0,
+        "talents": 13,
+        "spells": 0,
+        "total": 59,
+        "budget": 125,
+        "remaining": 66
+      },
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "6+",
+        "S": 3,
+        "D": 6,
+        "A": 2,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 2,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "balance.revised-age.7",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "High bloodline heir",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "High bloodline heir",
+        "mode": "blooded",
+        "attributes": {
+          "STR": 8,
+          "DEX": 8,
+          "CON": 8,
+          "INT": 9,
+          "APP": 9,
+          "BLD": 18
+        },
+        "skills": {
+          "Sword": 5,
+          "Administration": 5,
+          "Diplomacy": 5
+        },
+        "talents": []
+      },
+      "dp": {
+        "foundation": 53,
+        "skills": 9,
+        "arts": 0,
+        "talents": 0,
+        "spells": 0,
+        "total": 62,
+        "budget": 125,
+        "remaining": 63
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.8",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Balanced aptitude blooded heir",
+      "status": "draft",
+      "record": {
+        "age": 18,
+        "valorous": 12,
+        "name": "Balanced aptitude blooded heir",
+        "mode": "blooded",
+        "attributes": {
+          "STR": 10,
+          "DEX": 10,
+          "CON": 10,
+          "INT": 10,
+          "APP": 10,
+          "BLD": 10
+        },
+        "skills": {
+          "Administration": 8,
+          "Leadership": 5
+        },
+        "talents": []
+      },
+      "dp": {
+        "foundation": 46,
+        "skills": 10,
+        "arts": 0,
+        "talents": 0,
+        "spells": 0,
+        "total": 56,
+        "budget": 125,
+        "remaining": 69
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.9",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Blooded martial captain",
+      "status": "draft",
+      "record": {
+        "age": 39,
+        "valorous": 12,
+        "name": "Blooded martial captain",
+        "mode": "blooded",
+        "attributes": {
+          "STR": 14,
+          "DEX": 10,
+          "CON": 11,
+          "INT": 8,
+          "APP": 11,
+          "BLD": 10
+        },
+        "skills": {
+          "Sword": 16,
+          "Athletics": 19,
+          "Endurance": 16,
+          "Discipline": 12,
+          "Leadership": 16
+        },
+        "talents": [
+          "Martial Mastery",
+          "Heroic Resilience",
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Determination I",
+          "Forced March"
+        ],
+        "armour": 3,
+        "shield": true
+      },
+      "dp": {
+        "foundation": 56,
+        "skills": 134,
+        "arts": 0,
+        "talents": 26,
+        "spells": 0,
+        "total": 216,
+        "budget": 230,
+        "remaining": 14
+      },
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "6+",
+        "S": 4,
+        "D": 7,
+        "A": 2,
+        "W": 2,
+        "C": "7+",
+        "I": "7+",
+        "Might": 2,
+        "Will": 1,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.10",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "High-potential knight",
+      "status": "draft",
+      "record": {
+        "name": "High-potential knight",
+        "age": 18,
+        "mode": "blooded",
+        "attributes": {
+          "STR": 14,
+          "DEX": 19,
+          "CON": 17,
+          "INT": 8,
+          "APP": 8,
+          "BLD": 8
+        },
+        "skills": {
+          "Sword": 14,
+          "Athletics": 8,
+          "Leadership": 5
+        },
+        "talents": [
+          "Heroic Initiative I"
+        ]
+      },
+      "dp": {
+        "foundation": 90,
+        "skills": 31,
+        "arts": 0,
+        "talents": 3,
+        "spells": 0,
+        "total": 124,
+        "budget": 125,
+        "remaining": 1
+      },
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "6+",
+        "S": 3,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "9+",
+        "Might": 1,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.11",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "High-potential wizard",
+      "status": "draft",
+      "record": {
+        "name": "High-potential wizard",
+        "age": 18,
+        "mode": "blooded",
+        "tradition": "arcane",
+        "attributes": {
+          "STR": 8,
+          "DEX": 8,
+          "CON": 10,
+          "INT": 20,
+          "APP": 10,
+          "BLD": 10
+        },
+        "skills": {
+          "Arcane Lore": 10,
+          "Discipline": 8
+        },
+        "arts": {
+          "Creo": 8,
+          "Ignem": 8,
+          "Intellego": 6,
+          "Vim": 6
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.read-trace"
+        ],
+        "talents": []
+      },
+      "dp": {
+        "foundation": 69,
+        "skills": 18,
+        "arts": 22,
+        "talents": 0,
+        "spells": 8,
+        "total": 117,
+        "budget": 125,
+        "remaining": 8
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "8+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [],
+      "warnings": [
+        "Magical reserves, ordination/true magic eligibility and verified spell casting values remain pending",
+        "Blood powers and derivation validation not implemented"
+      ]
+    },
+    {
+      "id": "balance.revised-age.12",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Optimised young fighter",
+      "status": "draft",
+      "record": {
+        "name": "Optimised young fighter",
+        "age": 18,
+        "attributes": {
+          "STR": 14,
+          "DEX": 6,
+          "CON": 11,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 16,
+          "Athletics": 19,
+          "Endurance": 16
+        },
+        "talents": [
+          "Martial Mastery",
+          "Heroic Resilience",
+          "Heroic Initiative I",
+          "Heroic Initiative II"
+        ]
+      },
+      "dp": {
+        "foundation": 26,
+        "skills": 92,
+        "arts": 0,
+        "talents": 18,
+        "spells": 0,
+        "total": 136,
+        "budget": 125,
+        "remaining": -11
+      },
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "6+",
+        "S": 4,
+        "D": 3,
+        "A": 2,
+        "W": 2,
+        "C": "8+",
+        "I": "9+",
+        "Might": 2,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [
+        "Starting player DP budget exceeded"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "balance.revised-age.13",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Forbidden young Fight 6",
+      "status": "draft",
+      "record": {
+        "name": "Forbidden young Fight 6",
+        "age": 18,
+        "attributes": {
+          "STR": 14,
+          "DEX": 6,
+          "CON": 6,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 19
+        },
+        "talents": []
+      },
+      "dp": {
+        "foundation": 17,
+        "skills": 38,
+        "arts": 0,
+        "talents": 0,
+        "spells": 0,
+        "total": 55,
+        "budget": 125,
+        "remaining": 70
+      },
+      "profile": {
+        "M": 6,
+        "F": 6,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [
+        "Starting Fight exceeds captain benchmark"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "balance.revised-age.14",
+      "chapter": "generation",
+      "category": "Executed creation test",
+      "name": "Forbidden young supreme mastery",
+      "status": "draft",
+      "record": {
+        "name": "Forbidden young supreme mastery",
+        "age": 18,
+        "attributes": {
+          "STR": 16,
+          "DEX": 6,
+          "CON": 6,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 21
+        },
+        "talents": [
+          "Martial Mastery",
+          "Supreme Martial Mastery"
+        ]
+      },
+      "dp": {
+        "foundation": 23,
+        "skills": 46,
+        "arts": 0,
+        "talents": 15,
+        "spells": 0,
+        "total": 84,
+        "budget": 125,
+        "remaining": 41
+      },
+      "profile": {
+        "M": 6,
+        "F": 6,
+        "Sv": "6+",
+        "S": 2,
+        "D": 3,
+        "A": 2,
+        "W": 1,
+        "C": "8+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "errors": [
+        "Gameplay-only talent: Supreme Martial Mastery",
+        "Starting Fight exceeds captain benchmark"
+      ],
+      "warnings": [
+        "Inactive talents: Supreme Martial Mastery"
       ]
     }
   ],
