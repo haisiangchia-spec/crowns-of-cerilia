@@ -1,5 +1,5 @@
 {
-  "version": "0.2.21",
+  "version": "0.2.22",
   "rules": [
     {
       "id": "rule.1",
@@ -5953,6 +5953,112 @@
       "name": "Seasonal attendance fees",
       "status": "draft",
       "effect": "Basic/Advanced/Master external fees 0.5/1/2 GB, household fees 0.25/0.5/1 GB. Per-student per-season in addition to upkeep. Seat allocation debits supplied payer balance, household membership determined by GM ledger, no automatic treasury persistence. Fee levels pending full economy calibration."
+    },
+    {
+      "id": "gear.power-staff",
+      "name": "Staff of Power analogue",
+      "chapter": "equipment",
+      "category": "Exceptional artefact",
+      "slot": "melee",
+      "skill": "Bludgeon",
+      "defence": 0,
+      "priceSP": 0,
+      "acquisition": "GM-authorised narrative acquisition; no ordinary purchase",
+      "nativeRule": "Staff of Power",
+      "status": "draft",
+      "effect": "Native rule reference; tactical effect not yet executed."
+    },
+    {
+      "id": "gear.mythic-sword",
+      "name": "Anduril analogue",
+      "chapter": "equipment",
+      "category": "Exceptional artefact",
+      "slot": "melee",
+      "skill": "Sword",
+      "defence": 0,
+      "priceSP": 0,
+      "acquisition": "GM-authorised narrative acquisition; no ordinary purchase",
+      "nativeRule": "Anduril",
+      "status": "draft",
+      "effect": "Native rule reference; tactical effect not yet executed."
+    },
+    {
+      "id": "gear.elven-blade",
+      "name": "Glamdring analogue",
+      "chapter": "equipment",
+      "category": "Exceptional artefact",
+      "slot": "melee",
+      "skill": "Sword",
+      "defence": 0,
+      "priceSP": 0,
+      "acquisition": "GM-authorised narrative acquisition; no ordinary purchase",
+      "nativeRule": "Glamdring",
+      "status": "draft",
+      "effect": "Native rule reference; tactical effect not yet executed."
+    },
+    {
+      "id": "gear.fire-ring",
+      "name": "Narya analogue",
+      "chapter": "equipment",
+      "category": "Exceptional artefact",
+      "slot": "relic",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 0,
+      "acquisition": "GM-authorised narrative acquisition; no ordinary purchase",
+      "nativeRule": "Narya",
+      "status": "draft",
+      "effect": "Native rule reference; tactical effect not yet executed."
+    },
+    {
+      "id": "gear.water-ring",
+      "name": "Vilya analogue",
+      "chapter": "equipment",
+      "category": "Exceptional artefact",
+      "slot": "relic",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 0,
+      "acquisition": "GM-authorised narrative acquisition; no ordinary purchase",
+      "nativeRule": "Vilya",
+      "status": "draft",
+      "effect": "Native rule reference; tactical effect not yet executed."
+    },
+    {
+      "id": "gear.ancestral-ring",
+      "name": "Ring of Barahir analogue",
+      "chapter": "equipment",
+      "category": "Exceptional artefact",
+      "slot": "relic",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 0,
+      "acquisition": "GM-authorised narrative acquisition; no ordinary purchase",
+      "nativeRule": "Ring of Barahir",
+      "status": "draft",
+      "effect": "Native rule reference; tactical effect not yet executed."
+    },
+    {
+      "id": "gear.foresight-stone",
+      "name": "Palantir analogue",
+      "chapter": "equipment",
+      "category": "Exceptional artefact",
+      "slot": "relic",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 0,
+      "acquisition": "GM-authorised narrative acquisition; no ordinary purchase",
+      "nativeRule": "Palantir",
+      "status": "draft",
+      "effect": "Native rule reference; tactical effect not yet executed."
+    },
+    {
+      "id": "equipment.mythic-artefacts",
+      "chapter": "equipment",
+      "category": "Exceptional equipment",
+      "name": "Mythic artefacts and renewable resources",
+      "status": "draft",
+      "effect": "Exceptional equipment requires GM approval and no ordinary DP purchase. Staff of Power analogue provides renewable Will marker; Mighty Hero talent renewable Might marker. Native timing and expenditure rules must be implemented in tactical engine; no automatic refill of base pool. Other artefact effects remain reference-only."
     }
   ],
   "skills": [
@@ -7940,10 +8046,10 @@
       "id": "talent.master-caster",
       "name": "Master Caster",
       "category": "Magic learned",
-      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
-      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
-      "dp": null,
-      "status": "pending",
+      "prerequisite": "Magic 20",
+      "effect": "Casting reroll candidate; effect not activated",
+      "dp": 10,
+      "status": "draft",
       "chapter": "talents",
       "acquisition": "Gameplay milestone + DP; unavailable at player creation",
       "creationAllowed": false
@@ -7952,10 +8058,10 @@
       "id": "talent.legendary-caster",
       "name": "Legendary Caster",
       "category": "Magic learned",
-      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
-      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
-      "dp": null,
-      "status": "pending",
+      "prerequisite": "Magic 24; Master Caster",
+      "effect": "Exceptional casting candidate; effect not activated",
+      "dp": 15,
+      "status": "draft",
       "chapter": "talents",
       "acquisition": "Gameplay milestone + DP; unavailable at player creation",
       "creationAllowed": false
@@ -8105,6 +8211,61 @@
       "dp": 3,
       "prerequisite": "None",
       "effect": "+2 contextual INT for Art ceilings only"
+    },
+    {
+      "id": "talent.mighty-hero",
+      "name": "Mighty Hero",
+      "chapter": "talents",
+      "category": "Learned",
+      "dp": 35,
+      "prerequisite": "Mythic achievement; Initiative III",
+      "effect": "Renewable Might once per turn",
+      "status": "draft",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.resistant-to-magic",
+      "name": "Resistant to Magic",
+      "chapter": "talents",
+      "category": "Learned",
+      "dp": 5,
+      "prerequisite": "Discipline 15 or Magic 15",
+      "effect": "Native resistance rule",
+      "status": "draft",
+      "creationAllowed": true
+    },
+    {
+      "id": "talent.heroic-resolve",
+      "name": "Heroic Resolve",
+      "chapter": "talents",
+      "category": "Learned",
+      "dp": 5,
+      "prerequisite": "Discipline 12",
+      "effect": "Heroic Resolve action",
+      "status": "draft",
+      "creationAllowed": true
+    },
+    {
+      "id": "talent.heroic-challenge",
+      "name": "Heroic Challenge",
+      "chapter": "talents",
+      "category": "Learned",
+      "dp": 5,
+      "prerequisite": "Weapon 18",
+      "effect": "Heroic Challenge action",
+      "status": "draft",
+      "creationAllowed": true
+    },
+    {
+      "id": "talent.heroic-channelling",
+      "name": "Heroic Channelling",
+      "chapter": "talents",
+      "category": "Learned",
+      "dp": 5,
+      "prerequisite": "Magic 12",
+      "effect": "Heroic Channelling action",
+      "status": "draft",
+      "creationAllowed": true
     }
   ],
   "blood": [
@@ -11366,6 +11527,116 @@
       ],
       "source": "https://mesbgarmybook.com/army/army-of-the-white-hand/",
       "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
+    },
+    {
+      "id": "balance.mythic.aragorn",
+      "chapter": "profiles",
+      "category": "Executed calibration",
+      "name": "Aragorn-inspired human mythic warrior",
+      "status": "draft",
+      "record": {
+        "age": 35,
+        "attributes": {
+          "STR": 15,
+          "DEX": 19,
+          "CON": 17,
+          "INT": 11,
+          "APP": 11,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 24,
+          "Athletics": 19,
+          "Endurance": 22,
+          "Discipline": 21,
+          "Bow": 17,
+          "Riding": 18,
+          "Animal Handling": 16,
+          "Leadership": 16
+        },
+        "virtues": [
+          {
+            "name": "Affinity (Skill)",
+            "target": "Leadership"
+          }
+        ],
+        "talents": [
+          "Martial Mastery",
+          "Supreme Martial Mastery",
+          "Heroic Resilience",
+          "Greater Resilience",
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Heroic Initiative III",
+          "Determination I",
+          "Determination II",
+          "Determination III",
+          "Heroic Fortune I",
+          "Heroic Fortune II",
+          "Heroic Fortune III",
+          "Mighty Hero",
+          "Resistant to Magic",
+          "Heroic Resolve",
+          "Heroic Challenge",
+          "Bonded Steed",
+          "Precision Fighter",
+          "Powerful Fighter",
+          "Defensive Fighter",
+          "Coordinated Volley",
+          "Forced March"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true,
+          "Heroic Fortune II": true,
+          "Heroic Fortune III": true
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.bow",
+          "gear.ancestral-ring"
+        ],
+        "valorous": 20
+      },
+      "dp": {
+        "foundation": 98,
+        "skills": 312,
+        "arts": 0,
+        "talents": 158,
+        "spells": 0,
+        "virtues": 3,
+        "bloodPowers": 0,
+        "total": 571,
+        "budget": 1125,
+        "remaining": 554
+      },
+      "profile": {
+        "M": 6,
+        "F": 7,
+        "Sv": "3+",
+        "S": 4,
+        "D": 5,
+        "A": 3,
+        "W": 3,
+        "C": "4+",
+        "I": "5+",
+        "Might": 3,
+        "Will": 3,
+        "Fate": 3
+      },
+      "specialRules": {
+        "renewableMight": 1,
+        "renewableWill": 0,
+        "artefacts": [
+          "Ring of Barahir"
+        ],
+        "talents": [
+          "Resistant to Magic",
+          "Heroic Resolve",
+          "Heroic Challenge"
+        ]
+      },
+      "effect": "Executed with assumed earned achievements at age 35. Not complete native match: Intelligence, exact Ring effect, hero actions and battle execution pending. Artefact cost excluded."
     }
   ],
   "parts": [
