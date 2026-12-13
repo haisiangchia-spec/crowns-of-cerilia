@@ -1,5 +1,5 @@
 {
-  "version": "0.2.5",
+  "version": "0.2.6",
   "rules": [
     {
       "id": "rule.1",
@@ -626,7 +626,7 @@
       "chapter": "personal-magic",
       "category": "Calibration finding",
       "name": "Personal magic budget test",
-      "effect": "Candidate: Discipline and Determination talents provide shared personal Will as for noncasters. Learned reserve talents can additionally establish a finite magical pool based on strongest eligible learned personal spell Art total: 8–11 gives 2; 12–15 gives 3; 16–19 gives 4; 20–23 gives 5; 24–27 gives 6; 28+ gives 7. Use higher of Discipline pool and purchased magical pool, not sum. No pool from Arts alone; reserve prices and thresholds are draft. Equipment recurring Will separate.",
+      "effect": "Candidate: Discipline and Determination talents provide shared personal Will as for noncasters. Learned reserve talents can additionally establish a finite magical pool based on strongest eligible learned or granted personal spell Art total: 8–11 gives 2; 12–15 gives 3; 16–19 gives 4; 20–23 gives 5; 24–27 gives 6; 28+ gives 7. Use higher of Discipline pool and purchased magical pool, not sum. No pool from Arts alone; reserve prices and thresholds are draft. Equipment recurring Will separate.",
       "status": "draft"
     },
     {
@@ -642,7 +642,7 @@
       "chapter": "magic",
       "category": "Magic architecture",
       "name": "Arts and learned spells",
-      "effect": "Five Techniques and ten Forms are the sole personal casting competencies. No general Arcane Magic or Divine Magic skill. Arts and learned spells cost DP. Each spell uses a Technique and Form; spontaneous roleplay and learned spells derive reliability from the relevant Arts. Tactical manifestations require a learned spell and verified MESBG mapping. Divine and arcane traditions share personal-scale resolution; eligibility and permitted Arts/effects differ.",
+      "effect": "Five Techniques and ten Forms are sole personal casting competencies. Both traditions buy Arts with DP; arcane casters buy individual spells, divine casters receive approved spells free when eligible. Arcane spontaneous magic is flexible within tradition limits; divine spontaneous effects require portfolio permission. Tactical manifestations require an eligible defined spell and verified MESBG mapping.",
       "status": "working"
     },
     {
@@ -838,7 +838,7 @@
       "chapter": "roleplay",
       "category": "Magic resolution",
       "name": "Spontaneous roleplaying magic",
-      "effect": "Draft D20 model: margin = Technique + Form − effect complexity. Require margin >=0 and both Arts learned. Spontaneous target = clamp(10 + margin,0,20); learned target = clamp(15 + margin,0,20). Apply relevant ordinary RPG modifiers before clamp. Trivial 2, minor 4, modest 8, demanding 12, major personal 16. No general casting skill. Resource/fatigue costs pending; no spontaneous tactical attack or buff, free healing, or army effect via roleplay loophole.",
+      "effect": "Draft D20 model: margin = Technique + Form − effect complexity. Require margin >=0 and both Arts learned. Spontaneous target = clamp(10 + margin,0,20); learned target = clamp(15 + margin,0,20). Apply relevant ordinary RPG modifiers before clamp. Trivial 2, minor 4, modest 8, demanding 12, major personal 16. No general casting skill. Resource/fatigue costs pending; no spontaneous tactical attack or buff, free healing, or army effect via roleplay loophole. Divine spontaneous effects require explicit deity portfolio permission; they cannot replicate prohibited or ungranted formulaic effects. Arcane spontaneous effects may explore new combinations within personal scale and tradition restrictions.",
       "status": "draft"
     },
     {
@@ -846,7 +846,7 @@
       "chapter": "magic",
       "category": "Spell acquisition",
       "name": "Learned spells",
-      "effect": "Learn individual spells with DP after meeting Art and tradition prerequisites. Candidate cost = max(1,ceil(complexity/2)). Learned spells add +5 to the spontaneous roleplay target before clamp, and unlock their explicitly mapped tactical manifestation without a second purchase. Noncombat spells remain valuable. Optional spell mastery talents.",
+      "effect": "Arcane formulaic spells cost max(1,ceil(complexity/2)) DP after Arts and eligibility requirements. Divine granted spells cost zero DP and become available when Arts, ordination, deity sphere permission and scale requirements are satisfied. Both use the learned casting target and verified tactical mapping; optional mastery and reserves cost DP for both. Draft balance policy.",
       "status": "draft"
     },
     {
@@ -854,7 +854,7 @@
       "chapter": "personal-magic",
       "category": "Tactical resolution",
       "name": "Tactical spell manifestations",
-      "effect": "Only explicitly learned eligible spells with verified MESBG mapping enter the tactical profile. Native casting, range, resistance, duration and effects. Draft casting value: 5+ at margin 0–3, 4+ at 4–7, 3+ at 8+, always limited by the verified source power/profile range of casting values; no automatic effect or range improvement. Personal Will is shared across spells and resistance. One attempt per activation subject to native rules. No free reset on mode switch.",
+      "effect": "Only explicitly learned arcane or granted divine eligible spells with verified MESBG mapping enter the tactical profile. Native casting, range, resistance, duration and effects. Draft casting value: 5+ at margin 0–3, 4+ at 4–7, 3+ at 8+, always limited by the verified source power/profile range of casting values; no automatic effect or range improvement. Personal Will is shared across spells and resistance. One attempt per activation subject to native rules. No free reset on mode switch.",
       "status": "draft"
     },
     {
@@ -875,10 +875,12 @@
       "technique": "Creo",
       "form": "Ignem",
       "complexity": 4,
-      "dp": 2,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.fireball",
@@ -890,10 +892,12 @@
       "technique": "Creo",
       "form": "Ignem",
       "complexity": 8,
-      "dp": 4,
       "tactical": "Flameburst",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.lantern",
@@ -905,10 +909,12 @@
       "technique": "Creo",
       "form": "Ignem",
       "complexity": 8,
-      "dp": 4,
       "tactical": "Blinding Light",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.extinguish",
@@ -920,10 +926,12 @@
       "technique": "Perdo",
       "form": "Ignem",
       "complexity": 4,
-      "dp": 2,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.find-water",
@@ -935,10 +943,12 @@
       "technique": "Intellego",
       "form": "Aquam",
       "complexity": 8,
-      "dp": 4,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.read-trace",
@@ -950,10 +960,12 @@
       "technique": "Intellego",
       "form": "Vim",
       "complexity": 8,
-      "dp": 4,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.mend",
@@ -965,10 +977,12 @@
       "technique": "Creo",
       "form": "Terram",
       "complexity": 8,
-      "dp": 4,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.voice",
@@ -980,10 +994,12 @@
       "technique": "Muto",
       "form": "Imaginem",
       "complexity": 8,
-      "dp": 4,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.conceal",
@@ -995,10 +1011,12 @@
       "technique": "Muto",
       "form": "Imaginem",
       "complexity": 12,
-      "dp": 6,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.calm",
@@ -1010,10 +1028,12 @@
       "technique": "Rego",
       "form": "Animal",
       "complexity": 8,
-      "dp": 4,
       "tactical": "None",
       "castingValue": null,
-      "range": null
+      "range": null,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.binding",
@@ -1025,10 +1045,12 @@
       "technique": "Rego",
       "form": "Corpus",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Transfix",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.command",
@@ -1040,10 +1062,12 @@
       "technique": "Rego",
       "form": "Mentem",
       "complexity": 16,
-      "dp": 8,
       "tactical": "Compel",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 8,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.heal",
@@ -1055,10 +1079,12 @@
       "technique": "Creo",
       "form": "Corpus",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Renew",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.ward",
@@ -1070,10 +1096,12 @@
       "technique": "Rego",
       "form": "Vim",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Fortify Spirit",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.counter",
@@ -1085,10 +1113,12 @@
       "technique": "Perdo",
       "form": "Vim",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Foil Magic",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.wind",
@@ -1100,10 +1130,12 @@
       "technique": "Rego",
       "form": "Auram",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Call Winds",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.blast",
@@ -1115,10 +1147,12 @@
       "technique": "Creo",
       "form": "Auram",
       "complexity": 16,
-      "dp": 8,
       "tactical": "Sorcerous Blast",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 8,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.vines",
@@ -1130,10 +1164,12 @@
       "technique": "Rego",
       "form": "Herbam",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Writhing Vines",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.courage",
@@ -1145,10 +1181,12 @@
       "technique": "Creo",
       "form": "Mentem",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Aura of Command",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.fear",
@@ -1160,10 +1198,12 @@
       "technique": "Creo",
       "form": "Mentem",
       "complexity": 12,
-      "dp": 6,
       "tactical": "Instil Fear",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.stone",
@@ -1175,10 +1215,12 @@
       "technique": "Rego",
       "form": "Terram",
       "complexity": 16,
-      "dp": 8,
       "tactical": "Tremor",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 8,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "spell.dart",
@@ -1190,17 +1232,19 @@
       "technique": "Perdo",
       "form": "Corpus",
       "complexity": 16,
-      "dp": 8,
       "tactical": "Black Dart",
       "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration"
+      "range": "Pending profile calibration",
+      "arcaneDP": 8,
+      "divineDP": 0,
+      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
     },
     {
       "id": "magic.tradition-access",
       "chapter": "magic",
       "category": "Tradition",
       "name": "Art access matrix",
-      "effect": "Draft access: all fifteen Arts available to true arcane casters subject to specific spell and lesser-magic limits. Divine: Creo, Intellego, Perdo, Rego, Corpus, Mentem, Vim shared; Muto and Imaginem restricted to appropriate deity; Animal, Aquam, Auram, Herbam, Ignem, Terram patron-dependent. Shared Arts do not imply identical spell permissions. No holding or congregation check for ordinary personal spells.",
+      "effect": "Draft access: all fifteen Arts available to true arcane casters subject to specific spell and lesser-magic limits. Divine: Creo, Intellego, Perdo, Rego, Corpus, Mentem, Vim shared; Muto and Imaginem restricted to appropriate deity; Animal, Aquam, Auram, Herbam, Ignem, Terram patron-dependent. Shared Arts do not imply identical spell permissions. No holding or congregation check for ordinary personal spells. Spell-level permission supersedes broad Art access: proposed major sphere grants approved spells of all eligible complexities; minor grants approved personal spells up to complexity 8; absent sphere grants none. Canonical deity matrix pending.",
       "status": "draft"
     },
     {
@@ -1211,6 +1255,44 @@
       "effect": "Personal-scale magic uses personal arcane aptitude or faith with common mechanics, no required local source or congregation. Strategic magic beyond personal capacity uses nature/mebhaighl (arcane) or gathered worshippers/focused faith (divine). Realm spells require appropriate holdings, access and RP/GB where applicable. Source: Birthright.net BRCS realm magic (later adaptation, not original 2e authority).",
       "status": "working",
       "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_seven/Realm_magic/Realm_spells"
+    },
+    {
+      "id": "magic.divine-grants",
+      "chapter": "magic",
+      "category": "Magic balance",
+      "name": "Divine gifts",
+      "effect": "Eligible approved divine spells automatically available at zero DP. No independent spell invention. Optional mastery, reserves and Arts cost DP. No extra preparation slots or tactical penalty adopted initially; same Will and native tactical casting rules. Exceptional new miracles require GM-approved divine grant and portfolio audit; ordination and actual excommunication are narrative/institutional matters, not automatic daily conduct checks.",
+      "status": "draft"
+    },
+    {
+      "id": "magic.arcane-research",
+      "chapter": "magic",
+      "category": "Magic balance",
+      "name": "Arcane research",
+      "effect": "Arcane casters may learn from teachers, grimoires or original research. Candidate seasonal project: pay spell DP once on completion, research uses relevant Arts, time and facilities; existing text reduces time, not automatically DP. New effects require GM review of complexity, tradition, scale and tactical mapping before access; no automatic new MESBG rules. Avoid counting research time and DP earning as separate compulsory full seasons until progression calibrated.",
+      "status": "draft",
+      "sourceUrl": "https://redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Eight%3A_Laboratory"
+    },
+    {
+      "id": "magic.balance-test",
+      "chapter": "magic",
+      "category": "Magic balance",
+      "name": "Matched Art investment balance test",
+      "effect": "Illustrative six Arts at rating 8 each cost 42 DP. Arcane six spells of complexity 8 cost 24 additional DP; divine six approved spells cost 0. Matched repertoire totals 66 vs 42 DP (36.4% saving before shared reserve/mastery costs). At 66 DP, priest may invest saved 24 DP in Arts, talents or other skills. Portfolio restriction must be meaningful in actual tactical and campaign scenarios. Test equal DP, equal Will, comparable spell effects and no extra preparation penalty initially.",
+      "status": "draft",
+      "artDP": 42,
+      "arcaneSpellDP": 24,
+      "divineSpellDP": 0,
+      "arcaneTotal": 66,
+      "divineTotal": 42
+    },
+    {
+      "id": "magic.balance-protocol",
+      "chapter": "profiles",
+      "category": "Magic balance",
+      "name": "Divine versus arcane validation",
+      "effect": "Test paired casters with equal DP and equal personal Will across combat, investigation, travel, diplomacy, recovery and seasonal research. Track eligible spells, successful casts, scenario utility and opportunity costs. Compare restricted divine repertoire against broad arcane spontaneous magic and invention. No empirical playtest yet; tune deity access and spell cost before imposing further restrictions.",
+      "status": "draft"
     }
   ],
   "skills": [
