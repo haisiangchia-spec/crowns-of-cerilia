@@ -1,5 +1,5 @@
 {
-  "version": "0.2.24",
+  "version": "0.2.25",
   "rules": [
     {
       "id": "rule.1",
@@ -6099,16 +6099,118 @@
       "chapter": "creation",
       "category": "Species",
       "name": "Sidhelien",
-      "effect": "Ageless adult; provisional adulthood age 18 for lab only. Racial aptitude and tactical traits pending.",
+      "effect": "Finite individual lives; minimal physical decline, extended mental maturation and later mental withdrawal. Memories survive renewal; skill reset and identity continuity pending.",
       "status": "draft",
-      "source": "https://birthright.net/wiki/index.php/Chapter_one/Character/Elves%2C_Cerilian"
+      "source": "https://birthright.net/wiki/index.php/Chapter_one/Character/Elves%2C_Cerilian",
+      "ageCurve": [
+        [
+          10,
+          [
+            -3,
+            -2,
+            -3,
+            -7,
+            -4
+          ]
+        ],
+        [
+          16,
+          [
+            -1,
+            -1,
+            -1,
+            -5,
+            -3
+          ]
+        ],
+        [
+          24,
+          [
+            0,
+            0,
+            0,
+            -3,
+            -2
+          ]
+        ],
+        [
+          30,
+          [
+            0,
+            0,
+            0,
+            -1,
+            -1
+          ]
+        ],
+        [
+          40,
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          50,
+          [
+            0,
+            0,
+            0,
+            -2,
+            -1
+          ]
+        ],
+        [
+          60,
+          [
+            -1,
+            0,
+            -1,
+            -4,
+            -2
+          ]
+        ],
+        [
+          70,
+          [
+            -1,
+            -1,
+            -1,
+            -5,
+            -3
+          ]
+        ],
+        [
+          80,
+          [
+            -2,
+            -1,
+            -2,
+            -7,
+            -4
+          ]
+        ],
+        [
+          10001,
+          [
+            -3,
+            -2,
+            -3,
+            -9,
+            -5
+          ]
+        ]
+      ]
     },
     {
       "id": "species.half-elf",
       "chapter": "creation",
       "category": "Species",
       "name": "Half-elf",
-      "effect": "Longer lifespan candidate; use human curve pending original edition audit.",
+      "effect": "Shared human lifespan and ageing curve pending distinctive balanced racial curve.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Races"
     },
@@ -6117,16 +6219,108 @@
       "chapter": "creation",
       "category": "Species",
       "name": "Dwarf",
-      "effect": "Dense constitution and mountain heritage; racial ageing and tactical profile pending.",
+      "effect": "Slow maturation until 30, full aptitude until 55; gradual decline. No automatic lifespan extension.",
       "status": "draft",
-      "source": "https://birthright.net/wiki/index.php/Races"
+      "source": "https://birthright.net/wiki/index.php/Races",
+      "ageCurve": [
+        [
+          10,
+          [
+            -6,
+            -4,
+            -5,
+            -5,
+            -3
+          ]
+        ],
+        [
+          18,
+          [
+            -4,
+            -3,
+            -3,
+            -3,
+            -2
+          ]
+        ],
+        [
+          24,
+          [
+            -2,
+            -2,
+            -2,
+            -2,
+            -1
+          ]
+        ],
+        [
+          30,
+          [
+            -1,
+            -1,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        [
+          55,
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          65,
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        ],
+        [
+          75,
+          [
+            -2,
+            -2,
+            -2,
+            -1,
+            0
+          ]
+        ],
+        [
+          80,
+          [
+            -4,
+            -3,
+            -4,
+            -1,
+            0
+          ]
+        ],
+        [
+          10001,
+          [
+            -6,
+            -5,
+            -6,
+            -2,
+            -1
+          ]
+        ]
+      ]
     },
     {
       "id": "species.halfling",
       "chapter": "creation",
       "category": "Species",
       "name": "Halfling",
-      "effect": "Shadow World heritage; racial ageing, movement and shadow abilities pending.",
+      "effect": "Shared human lifespan and ageing curve pending distinctive balanced racial curve.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Races"
     },
@@ -6136,8 +6330,116 @@
       "category": "Longevity",
       "name": "Chronological versus biological age",
       "status": "draft",
-      "effect": "Long Life Minor/Major/Great divide elapsed ageing by 5/25/100 from approved manifestation, not retroactive. Upgrades preserve previously accumulated biological age. Adult Sidhelien have no age decline. Chronological age governs DP and campaign time. Long-lived starting background budgets require GM review; no change to existing DP formula. Other species ageing, mortality and persistent history pending.",
+      "effect": "Shared reference lifespan 80 for all species. Long Life extends reference lifespan by 25/50/100% if manifested at maturity; later manifestation only slows remaining ageing. Species-specific attribute curves apply to biological age. Chronological age governs DP; elven renewal skill reset and mortality pending. No innate agelessness.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
+    },
+    {
+      "id": "species.orc",
+      "chapter": "creation",
+      "category": "Species",
+      "name": "Orc",
+      "status": "draft",
+      "ageCurve": [
+        [
+          8,
+          [
+            -4,
+            -2,
+            -3,
+            -3,
+            -2
+          ]
+        ],
+        [
+          12,
+          [
+            -2,
+            -1,
+            -1,
+            -2,
+            -1
+          ]
+        ],
+        [
+          28,
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          35,
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        ],
+        [
+          45,
+          [
+            -2,
+            -2,
+            -2,
+            -1,
+            0
+          ]
+        ],
+        [
+          55,
+          [
+            -4,
+            -3,
+            -4,
+            -1,
+            -1
+          ]
+        ],
+        [
+          65,
+          [
+            -5,
+            -4,
+            -5,
+            -2,
+            -1
+          ]
+        ],
+        [
+          80,
+          [
+            -7,
+            -5,
+            -7,
+            -3,
+            -2
+          ]
+        ],
+        [
+          10001,
+          [
+            -9,
+            -7,
+            -9,
+            -4,
+            -3
+          ]
+        ]
+      ],
+      "effect": "Early maturity at 12, full aptitude until 28; rapid later physical decline. No automatic lifespan reduction."
+    },
+    {
+      "id": "species.elf-renewal",
+      "chapter": "creation",
+      "category": "Species",
+      "name": "Sidhelien renewal",
+      "status": "draft",
+      "effect": "Between finite lives memories and identity may persist but learned skills, Arts and skill-dependent talents must not transfer automatically. No cumulative prior-life DP spending budget. Exact reset, inherited traits, bloodline, assets, and renewal timing require design approval; no executable renewal yet."
     }
   ],
   "skills": [
@@ -8753,7 +9055,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Biological ageing slowed after manifestation; no combat protection.",
+      "effect": "House rule: extends reference lifespan by 25/50/100%; slows post-maturity ageing from manifestation, no rejuvenation. Reference lifespan 80 for all species, actual mortality pending.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -8766,10 +9068,10 @@
       ],
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
       "sourceEdition": "BRCS community conversion; original 2e cross-check pending",
-      "ageDivisors": {
-        "Minor": 5,
-        "Major": 25,
-        "Great": 100
+      "lifespanMultipliers": {
+        "Minor": 1.25,
+        "Major": 1.5,
+        "Great": 2
       }
     },
     {
