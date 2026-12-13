@@ -1,5 +1,5 @@
 {
-  "version": "0.2.29",
+  "version": "0.2.30",
   "rules": [
     {
       "id": "rule.1",
@@ -6330,7 +6330,7 @@
       "category": "Longevity",
       "name": "Chronological versus biological age",
       "status": "draft",
-      "effect": "Shared reference lifespan 80 for all species. Long Life extends reference lifespan by 25/50/100% if manifested at maturity; later manifestation only slows remaining ageing. Species-specific attribute curves apply to biological age. Chronological age governs DP; elven renewal skill reset and mortality pending. No innate agelessness.",
+      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth modifiers automatic; adult decline stages applied only via annual mortality outcome. Critical reverses one applied stage; failure catches up to eligible biological bracket. No innate agelessness. Chronological age governs DP; renewal pending.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
     },
     {
@@ -6463,7 +6463,7 @@
       "category": "Treatment",
       "name": "Medical and magical recovery support",
       "status": "draft",
-      "effect": "Provisional care modifiers +5 ordinary effective treatment or +10 exceptional treatment; highest of medical and magical support, nonstacking, GM approved. CON target capped 0–20; below target success, equal critical, natural 20 fumble except target 20. Actual First Aid, Medicine and spell treatment procedures and tactical injury conversion pending."
+      "effect": "Provisional care +5 or +10, highest medical/magic nonstacking, GM approved. Uncapped modified CON uses shared Pendragon D20 resolver, including critical bonus above 20. Actual treatment procedures pending."
     },
     {
       "id": "recovery.persistent-flaws",
@@ -6487,7 +6487,16 @@
       "category": "Mortality",
       "name": "Annual natural mortality",
       "status": "working",
-      "effect": "Once at year end after biological ageing onset, roll D20 against lowest effective ordinary attribute, excluding BLD. Apply worst wound modifier experienced during the year (0 healthy, -5 moderate or persistent flaw, -10 serious or survived mortal wound), even if recovered. Failure by 10 or more causes death; other outcomes survive. Record wound history at each injury transition and year start. Separate seasonal recovery unchanged. Resolve immediate survival first. Duplicate annual checks rejected. No treatment or activity modifier. Annual campaign orchestration and persistence pending."
+      "effect": "At year end once biological ageing begins, use lowest effective STR/DEX/CON/INT/APP +10 plus worst annual injury modifier (0/-5/-10). Standard Pendragon D20: fumble death; failure applies current chronological biological-age bracket if not already applied, effective next year; success retains applied stage; critical reverses one applied decline bracket, minimum mature baseline. No chronological age reversal. Older legacy records without stage infer prior age bracket, newly ageing records start at stage zero. No failure-by-10 rule. Record yearly injury history. Annual campaign orchestration pending."
+    },
+    {
+      "id": "roleplay.d20-resolution",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "name": "Unified Pendragon D20 resolution",
+      "status": "working",
+      "effect": "Use modified target including situational modifiers. Target 1–19: roll below success, equal critical, natural 20 fumble. Target >=20: add excess above 20 to die, cap adjusted roll at 20; 20 critical, otherwise success. Target <=0: no success, natural 20 fumble, other rolls failure. Negative escalating fumble house rule not adopted. Annual experience improvement is separate. Shared resolver used for recovery and mortality; other RPG checks should call it.",
+      "source": "https://www.chaosium.com/pendragon-core-rulebook-hardcover/"
     }
   ],
   "skills": [
