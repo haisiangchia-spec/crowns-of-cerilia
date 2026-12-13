@@ -1,5 +1,5 @@
 {
-  "version": "0.2.39",
+  "version": "0.2.40",
   "rules": [
     {
       "id": "rule.1",
@@ -7153,6 +7153,14 @@
       "status": "working",
       "effect": "Use modified target including situational modifiers. Target 1–19: roll below success, equal critical, natural 20 fumble. Target >=20: add excess above 20 to die, cap adjusted roll at 20; 20 critical, otherwise success. Target <=0: no success, natural 20 fumble, all other rolls failure. Maximum fumble probability 5% per D20 check regardless of negative target. Shared resolver used for recovery and mortality; other RPG checks should call it. Annual experience improvement is separate.",
       "source": "https://www.chaosium.com/pendragon-core-rulebook-hardcover/"
+    },
+    {
+      "id": "generation.npc-career-development",
+      "chapter": "generation",
+      "category": "NPC development",
+      "name": "Career development within fixed background DP",
+      "status": "working",
+      "effect": "Generated NPCs retain exactly 5 DP per adult background year. From six adult years, seeded profession-specific primary and supporting skill development supplements the core template; established, veteran and master stages broaden plausible targets without exceeding innate aptitude or available DP. Retry ordinary template talents when prerequisites are met. No additional DP, automatic exceptional milestones or compulsory budget exhaustion. Unspent background DP is discarded on promotion."
     }
   ],
   "skills": [
