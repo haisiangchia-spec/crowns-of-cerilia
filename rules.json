@@ -1,5 +1,5 @@
 {
-  "version": "0.2.7",
+  "version": "0.2.8",
   "rules": [
     {
       "id": "rule.1",
@@ -1261,7 +1261,7 @@
       "chapter": "magic",
       "category": "Magic balance",
       "name": "Divine gifts",
-      "effect": "Eligible approved divine spells automatically available at zero DP. No independent spell invention. Optional mastery, reserves and Arts cost DP. No extra preparation slots or tactical penalty adopted initially; same Will and native tactical casting rules. Exceptional new miracles require GM-approved divine grant and portfolio audit; ordination and actual excommunication are narrative/institutional matters, not automatic daily conduct checks.",
+      "effect": "Eligible approved divine spells automatically available at zero DP. No independent spell invention. Optional mastery, reserves and Arts cost DP. No extra preparation slots or tactical penalty adopted initially; same Will and native tactical casting rules. Exceptional new miracles require GM-approved divine grant and portfolio audit; ordination and actual excommunication are narrative/institutional matters, not automatic daily conduct checks. Situational faith tests can modify or lock personal Will for the current scene/encounter; no permanent personality minima.",
       "status": "draft"
     },
     {
@@ -1519,7 +1519,7 @@
       "chapter": "roleplay",
       "category": "Personality",
       "name": "Trait decisions and Passion inspiration",
-      "effect": "GM-approved meaningful crisis or relevant subject, choose relevant Passion and intended action before roll. D20: below rating success, equal critical, above failure, natural 20 fumble if rating below 20. Normal success +5 to one relevant skill or Trait for scene/task, critical +10. Critical Trait test may grant +5 to one subsequent relevant check, not stack. Temporary modifiers never alter skill ceilings or derived profiles. Draft above-20 resolution pending. Failure triggers crisis; fumble also reduces Passion 1. One voluntary inspiration attempt per character per day across all modes (stricter adaptation than Pendragon's per-Passion limit).",
+      "effect": "GM-approved meaningful crisis or relevant subject; declare action before test. D20 below rating success, equal critical, above failure, natural 20 fumble when rating below 20. Passion success +5, critical +10 to one relevant skill or Trait for scene/task; critical Trait +5 to one relevant subsequent check. Retain Passion Crisis and fumble loss of 1 Passion. Temporary modifiers do not change permanent skills or derived profile. Divine casters also mirror tactical resource outcomes in Will during current relevant scene, including suppression or lockout; linked combat inherits outcome rather than rolling twice. Roleplay Will expenditure procedure pending. One voluntary inspiration attempt per character per day across modes; GM may require distinct faith dilemma tests.",
       "status": "draft",
       "sourceUrl": "https://pendragonwiki.chaosium.com/rules/traits-and-passions.html"
     },
@@ -1528,15 +1528,30 @@
       "chapter": "combat",
       "category": "Personality",
       "name": "Contextual heroic inspiration",
-      "effect": "Before relevant action, GM-approved Passion test; success grants 1 temporary context-restricted Might, critical 2, expires end of encounter or when objective ends. One inspiration attempt per character per day across modes. Does not grant Heroic Actions not already known, cannot transfer or replenish pool, no stacking with another inspiration. May modify eligible native rolls or pay known Heroic Action directly serving declared objective. Applies to named characters and individually tracked grogs; mass troops use leader's inspiration only for leader's own actions. Critical Trait test may instead grant 1 restricted Might (same attempt limit); ordinary Trait success no Might. Failure crisis, fumble also -1 Passion. Draft balance.",
-      "status": "draft"
+      "effect": "Passion critical +2 temporary contextual Might; success +1; failure suppresses 1 available Might for encounter; fumble prohibits all Might use for encounter, including free Might. Trait critical +1 contextual Might; ordinary success/failure no resource change; fumble suppresses 1 Might. Ordained divine casters mirror every Might award, suppression or lockout in Will, including spellcasting and resistance on lockout. Arcane casters do not mirror Will. Temporary awards serve declared objective only; no transfer, stacking or replenishment. Suppression reserves unspent resources, never refunds spent resources; floors at zero. Lockout overrides awards. One voluntary inspiration attempt per day across modes; mandatory GM faith tests may occur at distinct significant dilemmas, not routine actions; use one test for the same event. No stacking repeated positive awards; use highest remaining applicable award and strongest penalty per resource. Expire at end of encounter; no effect on permanent profile.",
+      "status": "draft",
+      "outcomes": {
+        "passion": {
+          "critical": 2,
+          "success": 1,
+          "failure": -1,
+          "fumble": "lockout"
+        },
+        "trait": {
+          "critical": 1,
+          "success": 0,
+          "failure": 0,
+          "fumble": -1
+        },
+        "divine": "mirror Might in Will"
+      }
     },
     {
       "id": "personality.crisis",
       "chapter": "recovery",
       "category": "Personality",
       "name": "Passion crisis",
-      "effect": "When failed inspiration or serious narrative reversal occurs, resolve crisis after immediate action: draft failure no bonus and -5 on one directly related RPG check OR tactical character cannot invoke inspiration again (already limited); fumble loses 1 Passion and causes temporary distress, GM adjudicates withdrawal or recovery. No automatic loss of player control for ordinary failure. Detailed crisis table and durations pending.",
+      "effect": "Passion failure suppresses 1 Might in combat (also 1 Will for priest); fumble locks all Might use for encounter (also Will for priest), loses 1 Passion and triggers distress. Trait fumble suppresses 1 Might (also Will for priest). Ordinary Trait failure no resource penalty. Roleplay Passion Crisis may impose -5 on one related check, pending crisis table. No automatic loss of player control. Resource effects expire after encounter or linked scene; spent points are not restored.",
       "status": "draft"
     },
     {
@@ -1544,15 +1559,15 @@
       "chapter": "progression",
       "category": "Personality",
       "name": "Personality development",
-      "effect": "Significant conduct and critical tests award Trait or Passion checks. Annual roll D20 above checked rating increases it by 1 (paired opposite decreases); maximum 20 initially. New passions and exceptional changes granted narratively. No DP purchase. Faith reviews use permanent ratings, not temporary bonuses.",
+      "effect": "Significant conduct and critical tests award Trait or Passion checks. Annual roll D20 above checked rating increases it by 1 (paired opposite decreases); maximum 20 initially. New passions and exceptional changes granted narratively. No DP purchase. Faith tests use permanent Trait or Passion ratings; no minimum faith ratings.",
       "status": "draft"
     },
     {
       "id": "faith.requirements",
       "chapter": "magic",
       "category": "Faith",
-      "name": "Priestly personality requirements",
-      "effect": "Each deity has three core Traits, provisional entry/maintenance minima 13 each and Devotion(deity) 15. At significant breach or seasonal review, if a rating is below threshold or grave conduct violates creed, GM records strained faith. Strained priest retains personal gifts but cannot newly access higher-scale or newly qualified spells until reconciliation. Persistent or severe deliberate breach may suspend granted magic after explicit GM adjudication. One failed personality roll does not revoke magic. Restore by atonement and meeting thresholds; no DP. Free spell grants remain conditional on deity sphere and Arts eligibility.",
+      "name": "Situational tests of faith",
+      "effect": "No minimum Trait or Devotion ratings for ordination, continued divine spell access or advancement. GM may require a deity-linked Trait or relevant Passion test when a significant combat or roleplaying situation directly engages the deity's ideals. Resolve before consequential action; apply ordinary personality outcomes plus mirrored Will effects for priests. No routine checks per spell or round, no automatic loss of spells on failed tests. Ordination, deity sphere permissions and actual narrative severance of faith remain separate eligibility matters. Sect-specific linked Traits may differ.",
       "status": "draft"
     },
     {
@@ -1560,172 +1575,161 @@
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Haelyn",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Just",
         "Valorous",
         "Honest"
       ],
-      "optional": "Merciful",
-      "devotionMinimum": 15
+      "optional": "Merciful"
     },
     {
       "id": "faith.cuiraecen",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Cuiraécen",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Valorous",
         "Energetic",
         "Reckless"
       ],
-      "optional": "Honest",
-      "devotionMinimum": 15
+      "optional": "Honest"
     },
     {
       "id": "faith.nesirie",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Nesirie",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Merciful",
         "Forgiving",
         "Generous"
       ],
-      "optional": "Pious",
-      "devotionMinimum": 15
+      "optional": "Pious"
     },
     {
       "id": "faith.erik",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Erik",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Temperate",
         "Prudent",
         "Energetic"
       ],
-      "optional": "Pious",
-      "devotionMinimum": 15
+      "optional": "Pious"
     },
     {
       "id": "faith.avani",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Avani",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Honest",
         "Prudent",
         "Temperate"
       ],
-      "optional": "Pious",
-      "devotionMinimum": 15
+      "optional": "Pious"
     },
     {
       "id": "faith.sera",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Sera",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Prudent",
         "Energetic",
         "Generous"
       ],
-      "optional": "Suspicious",
-      "devotionMinimum": 15
+      "optional": "Suspicious"
     },
     {
       "id": "faith.eloele",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Eloéle",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Deceitful",
         "Suspicious",
         "Prudent"
       ],
-      "optional": "Modest",
-      "devotionMinimum": 15
+      "optional": "Modest"
     },
     {
       "id": "faith.ruornil",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Ruornil",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Prudent",
         "Suspicious",
         "Temperate"
       ],
-      "optional": "Pious",
-      "devotionMinimum": 15
+      "optional": "Pious"
     },
     {
       "id": "faith.laerme",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Laerme",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Generous",
         "Forgiving",
         "Lustful"
       ],
-      "optional": "Merciful",
-      "devotionMinimum": 15
+      "optional": "Merciful"
     },
     {
       "id": "faith.belinik",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Belinik",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Cruel",
         "Valorous",
         "Proud"
       ],
-      "optional": "Vengeful",
-      "devotionMinimum": 15
+      "optional": "Vengeful"
     },
     {
       "id": "faith.kriesha",
       "chapter": "magic",
       "category": "Priesthood personality",
       "name": "Kriesha",
-      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "effect": "Proposed deity-linked Traits for situational GM tests, not canonical numerical requirements. No minimum rating. Optional sect emphasis may replace or supplement a linked Trait with GM approval.",
       "status": "draft",
       "traits": [
         "Cruel",
         "Temperate",
         "Prudent"
       ],
-      "optional": "Suspicious",
-      "devotionMinimum": 15
+      "optional": "Suspicious"
     },
     {
       "id": "faith.balance",
       "chapter": "profiles",
       "category": "Calibration",
       "name": "Faith and inspiration balance",
-      "effect": "Free divine spells offset by portfolio constraints and meaningful conduct obligations, not random casting penalties. Passion bonuses available to all characters. Compare equal-DP builds and scenario utility; tactical inspiration test at rating 15 yields expected 0.8 temporary Might before context expiry (14 ordinary successes + 1 critical on D20). No empirical playtest.",
+      "effect": "Free divine spells offset by portfolio constraints and situational faith tests. At rating 15, Passion test: 14 ordinary successes, 1 critical, 4 failures, 1 fumble. Gross expected bonus 0.8 Might (and Will for priest); expected suppression 0.2 plus 5% lockout risk, before pool constraints. Trait test: 1 critical and 1 fumble, net zero expected resource change for ratings 1–19 when pool available. No empirical playtest.",
       "status": "draft"
     }
   ],
