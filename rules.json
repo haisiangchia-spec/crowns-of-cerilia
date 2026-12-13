@@ -1,5 +1,5 @@
 {
-  "version": "0.2.23",
+  "version": "0.2.24",
   "rules": [
     {
       "id": "rule.1",
@@ -6084,6 +6084,60 @@
       "status": "draft",
       "effect": "Boromir 468 DP, Imrahil 491 DP, Elrond 587 DP. Imrahil revised to 140 MESBG points per June 2026 FAQ; Boromir 160 and Elrond 170. No DP discounts applied. Initiative IV–VI experimental pricing 10/15/20 and skill thresholds 22/23/24, milestone gated. Commander and foresight rules recorded but not executed. All builds passed age-35 prerequisite and cost validation with hypothetical milestones; not battle-tested.",
       "source": "https://www.warhammer-community.com/en-gb/articles/oi0rwqds/middle-earthtm-strategy-battle-game-faq-designers-notes/"
+    },
+    {
+      "id": "species.human",
+      "chapter": "creation",
+      "category": "Species",
+      "name": "Human",
+      "effect": "Existing human maturation and ageing curve.",
+      "status": "working",
+      "source": "https://birthright.net/wiki/index.php/Races"
+    },
+    {
+      "id": "species.elf",
+      "chapter": "creation",
+      "category": "Species",
+      "name": "Sidhelien",
+      "effect": "Ageless adult; provisional adulthood age 18 for lab only. Racial aptitude and tactical traits pending.",
+      "status": "draft",
+      "source": "https://birthright.net/wiki/index.php/Chapter_one/Character/Elves%2C_Cerilian"
+    },
+    {
+      "id": "species.half-elf",
+      "chapter": "creation",
+      "category": "Species",
+      "name": "Half-elf",
+      "effect": "Longer lifespan candidate; use human curve pending original edition audit.",
+      "status": "draft",
+      "source": "https://birthright.net/wiki/index.php/Races"
+    },
+    {
+      "id": "species.dwarf",
+      "chapter": "creation",
+      "category": "Species",
+      "name": "Dwarf",
+      "effect": "Dense constitution and mountain heritage; racial ageing and tactical profile pending.",
+      "status": "draft",
+      "source": "https://birthright.net/wiki/index.php/Races"
+    },
+    {
+      "id": "species.halfling",
+      "chapter": "creation",
+      "category": "Species",
+      "name": "Halfling",
+      "effect": "Shadow World heritage; racial ageing, movement and shadow abilities pending.",
+      "status": "draft",
+      "source": "https://birthright.net/wiki/index.php/Races"
+    },
+    {
+      "id": "progression.biological-age",
+      "chapter": "progression",
+      "category": "Longevity",
+      "name": "Chronological versus biological age",
+      "status": "draft",
+      "effect": "Long Life Minor/Major/Great divide elapsed ageing by 5/25/100 from approved manifestation, not retroactive. Upgrades preserve previously accumulated biological age. Adult Sidhelien have no age decline. Chronological age governs DP and campaign time. Long-lived starting background budgets require GM review; no change to existing DP formula. Other species ageing, mortality and persistent history pending.",
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
     }
   ],
   "skills": [
@@ -8502,8 +8556,16 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Ancestral elemental affinity; sky, fire, sea or earth respectively; summoning pending.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Masela",
+        "Reynir"
+      ],
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
+      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
     },
     {
       "id": "blood.enhanced-sense",
@@ -8535,8 +8597,15 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Supernatural healing, escalating scope by tier; recovery resolution pending.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Reynir"
+      ],
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
+      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
     },
     {
       "id": "blood.heightened-ability",
@@ -8545,8 +8614,18 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Ancestral attribute enhancement; exact six-attribute mapping pending.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Brenna",
+        "Reynir",
+        "Vorynn",
+        "Azrai"
+      ],
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
+      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
     },
     {
       "id": "blood.iron-will",
@@ -8555,8 +8634,15 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Mental resistance; exact resolution pending.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai",
+        "Reynir"
+      ],
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
+      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
     },
     {
       "id": "blood.persuasion",
@@ -8661,10 +8747,30 @@
     {
       "id": "blood.long-life",
       "name": "Long Life",
-      "tiers": [],
-      "status": "pending",
-      "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "tiers": [
+        "Minor",
+        "Major",
+        "Great"
+      ],
+      "status": "draft",
+      "effect": "Biological ageing slowed after manifestation; no combat protection.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn",
+        "Azrai"
+      ],
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
+      "sourceEdition": "BRCS community conversion; original 2e cross-check pending",
+      "ageDivisors": {
+        "Minor": 5,
+        "Major": 25,
+        "Great": 100
+      }
     },
     {
       "id": "blood.forest-walk",
