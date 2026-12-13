@@ -1,5 +1,5 @@
 {
-  "version": "0.2.11",
+  "version": "0.2.12",
   "rules": [
     {
       "id": "rule.1",
@@ -3408,6 +3408,22 @@
       "name": "Character calculation laboratory",
       "effect": "Experimental human record evaluator supports DP, age, skill ceilings, 36 priced martial talents, Arts and spell permissions, Courage/Intelligence, inspiration resource outcomes. Alternative Martial Mastery prerequisites implemented as experiment only. Armour proxy, no species, blood powers, parameterized virtues, reserve talents, ordination checks or verified casting values. Sample records not guaranteed valid. No automatic random character generation or campaign persistence.",
       "status": "draft"
+    },
+    {
+      "id": "generation.player-budget",
+      "chapter": "generation",
+      "category": "Character creation",
+      "name": "Starting player power ceiling",
+      "effect": "Fixed experimental 230 total DP, including maximum 100 innate foundation DP. Age does not increase starting player allowance. Specialised household captain is upper benchmark, not minimum tactical capability. Starting lab caps effective Fight at 5 and Shoot at 3+; exceptional talents require actual gameplay milestones and cannot be purchased at creation. GM-authored canonical NPCs are separate. Exact budget and caps pending full build testing.",
+      "status": "draft"
+    },
+    {
+      "id": "progression.heroic-milestones",
+      "chapter": "progression",
+      "category": "Heroic progression",
+      "name": "Earned exceptional capabilities",
+      "effect": "Exceptional talents require both ordinary prerequisites/DP and GM-recorded exceptional gameplay milestone. No achievement fabricated in character backstory to bypass creation. Suggested milestones: decisive duel or defence for Supreme Martial Mastery, survival of extraordinary peril for Greater Resilience, decisive heroic intervention for Initiative III, exceptional magical confrontation for master caster. Recruited ordinary NPCs cannot bypass milestone gates; canonical established heroes may have GM-authored history.",
+      "status": "working"
     }
   ],
   "skills": [
@@ -4275,7 +4291,9 @@
       "effect": "Attacks 3",
       "dp": 10,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.defensive-fighter",
@@ -4325,7 +4343,9 @@
       "effect": "Mighty Blow",
       "dp": 15,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.opportunistic-fighter",
@@ -4365,7 +4385,9 @@
       "effect": "Expert Shot",
       "dp": 10,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.precision-shot",
@@ -4375,7 +4397,9 @@
       "effect": "Sharpshooter",
       "dp": 10,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.expert-horseman",
@@ -4455,7 +4479,9 @@
       "effect": "Master of Battle (5+)",
       "dp": 12,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.legendary-tactician",
@@ -4465,7 +4491,9 @@
       "effect": "Master of Battle (4+)",
       "dp": 18,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.woodland-scout",
@@ -4495,7 +4523,9 @@
       "effect": "Stalk Unseen",
       "dp": 8,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.fleet-of-foot",
@@ -4535,7 +4565,9 @@
       "effect": "Might 3",
       "dp": 8,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.heroic-resilience",
@@ -4555,7 +4587,9 @@
       "effect": "Wounds 3",
       "dp": 10,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.determination-i",
@@ -4585,7 +4619,9 @@
       "effect": "Will 3",
       "dp": 8,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.heroic-fortune-i",
@@ -4605,7 +4641,9 @@
       "effect": "Fate 2",
       "dp": 5,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.heroic-fortune-iii",
@@ -4615,7 +4653,9 @@
       "effect": "Fate 3",
       "dp": 8,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.affinity-(skill)",
@@ -5355,7 +5395,9 @@
       "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
       "status": "pending",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.legendary-caster",
@@ -5365,7 +5407,9 @@
       "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
       "status": "pending",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "creationAllowed": false
     },
     {
       "id": "talent.ritual-specialist",
