@@ -1,5 +1,5 @@
 {
-  "version": "0.2.9",
+  "version": "0.2.10",
   "rules": [
     {
       "id": "rule.1",
@@ -1959,6 +1959,1431 @@
       "name": "Faith test resource sensitivity",
       "status": "draft",
       "effect": "Passion 15: 14 normal successes, 1 critical, 4 failures, 1 fumble. With 4 remaining Will, expected usable Will change is (14+2-4-4)/20=+0.4 before context limitations; Might 2 gives +0.5. A Trait 15 test has +1 on 1 face and -1 on 1 face, expected zero at positive pool. No daily automatic faith checks. These are exact single-test expectations, not encounter simulations."
+    },
+    {
+      "id": "spell.diagnose-affliction",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Diagnose Affliction",
+      "effect": "Identify symptoms of a mundane illness",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Corpus",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie",
+        "Avani"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.ease-pain",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Ease Pain",
+      "effect": "Relieve pain without restoring wounds",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Corpus",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.cleanse-poison",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Cleanse Poison",
+      "effect": "Assist treatment of poison; severity limits apply",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Corpus",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.still-fever",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Still Fever",
+      "effect": "Assist recovery from fever",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Corpus",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.set-broken-bone",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Set Broken Bone",
+      "effect": "Align a fracture for treatment",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Corpus",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.restful-sleep",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Restful Sleep",
+      "effect": "Help a willing subject sleep",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.ease-grief",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Ease Grief",
+      "effect": "Comfort a willing grieving subject",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie",
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.preserve-the-fallen",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Preserve the Fallen",
+      "effect": "Temporarily preserve a corpse",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Corpus",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.detect-infection",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Detect Infection",
+      "effect": "Identify signs of infection",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Corpus",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "health",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.detect-distant-fire",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Detect Distant Fire",
+      "effect": "Locate nearby flames",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Ignem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Laerme",
+        "Avani"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.read-the-forest",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Read the Forest",
+      "effect": "Identify plant stress and disturbance",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Herbam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.detect-buried-metal",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Detect Buried Metal",
+      "effect": "Locate nearby metal deposits",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Terram",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Sera"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.identify-enchantment",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Identify Enchantment",
+      "effect": "Determine nature of a known enchantment",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Vim",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Ruornil",
+        "Avani"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.discern-falsehood",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Discern Falsehood",
+      "effect": "Sense deliberate deception subject to resistance",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Mentem",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Haelyn",
+        "Avani"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.trace-footsteps",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Trace Footsteps",
+      "effect": "Discern recent disturbance in soil",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Terram",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.read-the-current",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Read the Current",
+      "effect": "Assess local water movement",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Aquam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.hear-distant-words",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Hear Distant Words",
+      "effect": "Hear a bounded distant sound",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Imaginem",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Eloéle",
+        "Ruornil"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.sense-living-creatures",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Sense Living Creatures",
+      "effect": "Detect nearby animals",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Animal",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.examine-timber",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Examine Timber",
+      "effect": "Identify flaws in wood",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Herbam",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.read-the-wind",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Read the Wind",
+      "effect": "Assess nearby wind",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Auram",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Cuiraécen",
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.recognise-a-voice",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Recognise a Voice",
+      "effect": "Compare a heard voice with memory",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Imaginem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.measure-the-stone",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Measure the Stone",
+      "effect": "Assess structural material",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Terram",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Avani"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.sense-shadow-taint",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Sense Shadow Taint",
+      "effect": "Investigate local supernatural corruption",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Vim",
+      "complexity": 16,
+      "arcaneDP": 8,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "investigation",
+      "divineMajor": [
+        "Ruornil"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.conceal-magical-presence",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Conceal Magical Presence",
+      "effect": "Obscure visible signs of a spell, not magical detection",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Imaginem",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle",
+        "Ruornil"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.send-whispered-message",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Send Whispered Message",
+      "effect": "Create a nearby audible message",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Imaginem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.phantom-footsteps",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Phantom Footsteps",
+      "effect": "Create misleading footsteps",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Imaginem",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.mute-a-sound",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Mute a Sound",
+      "effect": "Suppress a bounded sound",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Imaginem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.painted-mirage",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Painted Mirage",
+      "effect": "Create a stationary visual illusion",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Imaginem",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle",
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.mask-a-scent",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Mask a Scent",
+      "effect": "Alter a scent",
+      "status": "draft",
+      "technique": "Muto",
+      "form": "Imaginem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle",
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.false-insignia",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "False Insignia",
+      "effect": "Temporarily alter appearance of an insignia",
+      "status": "draft",
+      "technique": "Muto",
+      "form": "Imaginem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.hidden-inscription",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Hidden Inscription",
+      "effect": "Conceal visible writing temporarily",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Imaginem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.calm-anger",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Calm Anger",
+      "effect": "Soothe a willing subject",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Nesirie",
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.recall-a-memory",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Recall a Memory",
+      "effect": "Assist willing recollection",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Avani",
+        "Ruornil"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.conceal-intentions",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Conceal Intentions",
+      "effect": "Control outward emotional cues",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Mentem",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.inspire-artisan",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Inspire Artisan",
+      "effect": "Encourage creative concentration",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.steady-the-bargainer",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Steady the Bargainer",
+      "effect": "Help willing negotiator maintain composure",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Sera"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.recognise-emotion",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Recognise Emotion",
+      "effect": "Sense immediate emotion subject to resistance",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Laerme",
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.clear-the-mind",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Clear the Mind",
+      "effect": "Reduce mundane distraction",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Mentem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Avani"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.oath-witness",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Oath Witness",
+      "effect": "Assess sincerity of a spoken oath",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Mentem",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Haelyn"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.soothing-lullaby",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Soothing Lullaby",
+      "effect": "Create soothing music",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Imaginem",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.remember-the-departed",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Remember the Departed",
+      "effect": "Create commemorative image from memory",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Imaginem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "social",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.shape-soft-stone",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Shape Soft Stone",
+      "effect": "Temporarily soften small stone",
+      "status": "draft",
+      "technique": "Muto",
+      "form": "Terram",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.open-the-sealed-door",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Open the Sealed Door",
+      "effect": "Manipulate an accessible mundane mechanism",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Terram",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [
+        "Eloéle"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.season-timber",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Season Timber",
+      "effect": "Assist drying timber",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Herbam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.clean-metal",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Clean Metal",
+      "effect": "Remove surface corrosion",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Terram",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.polish-gem",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Polish Gem",
+      "effect": "Assist mundane polishing",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Terram",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [
+        "Sera"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.bind-broken-wood",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Bind Broken Wood",
+      "effect": "Repair minor wooden damage",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Herbam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.colour-cloth",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Colour Cloth",
+      "effect": "Temporarily alter plant fibre colour",
+      "status": "draft",
+      "technique": "Muto",
+      "form": "Herbam",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.even-kiln-heat",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Even Kiln Heat",
+      "effect": "Regulate existing heat",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Ignem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.preserve-ink",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Preserve Ink",
+      "effect": "Preserve a small ink supply",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Aquam",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [
+        "Avani"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.detect-weak-join",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Detect Weak Join",
+      "effect": "Find flaws in metal joins",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Terram",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "craft",
+      "divineMajor": [],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.purify-water",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Purify Water",
+      "effect": "Remove ordinary impurities from small water supply",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Aquam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Nesirie",
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.ward-against-rain",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Ward Against Rain",
+      "effect": "Deflect ordinary rain locally",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Aquam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.preserve-warmth",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Preserve Warmth",
+      "effect": "Maintain existing warmth",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Ignem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Laerme",
+        "Kriesha"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.walk-through-flame",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Walk Through Flame",
+      "effect": "Brief protection from mundane heat outside battle",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Ignem",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Laerme"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.guide-the-boat",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Guide the Boat",
+      "effect": "Assist navigation in ordinary conditions",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Aquam",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.dry-clothing",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Dry Clothing",
+      "effect": "Remove moisture from clothing",
+      "status": "draft",
+      "technique": "Perdo",
+      "form": "Aquam",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.gentle-landing",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Gentle Landing",
+      "effect": "Reduce risk of a bounded accidental fall",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Corpus",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.clear-the-trail",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Clear the Trail",
+      "effect": "Move minor vegetation from path",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Herbam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.mark-the-way",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Mark the Way",
+      "effect": "Create temporary visible trail mark",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Imaginem",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "travel",
+      "divineMajor": [
+        "Sera"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.encourage-seed",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Encourage Seed",
+      "effect": "Encourage germination of a small planting",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Herbam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.repel-vermin",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Repel Vermin",
+      "effect": "Move ordinary pests away",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Animal",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.tend-the-orchard",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Tend the Orchard",
+      "effect": "Assist recovery of a few damaged plants",
+      "status": "draft",
+      "technique": "Creo",
+      "form": "Herbam",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.speak-with-beasts",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Speak with Beasts",
+      "effect": "Interpret animal needs, not fluent speech",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Animal",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.still-the-breeze",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Still the Breeze",
+      "effect": "Calm local ordinary air",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Auram",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Cuiraécen",
+        "Nesirie"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.gather-dew",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Gather Dew",
+      "effect": "Collect existing dew",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Aquam",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Nesirie",
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.shelter-from-frost",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Shelter from Frost",
+      "effect": "Protect small area from ordinary cold",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Ignem",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Kriesha"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.sense-soil-moisture",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Sense Soil Moisture",
+      "effect": "Assess soil moisture",
+      "status": "draft",
+      "technique": "Intellego",
+      "form": "Terram",
+      "complexity": 4,
+      "arcaneDP": 2,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.guide-the-flock",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Guide the Flock",
+      "effect": "Assist movement of mundane livestock",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Animal",
+      "complexity": 12,
+      "arcaneDP": 6,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "spell.preserve-harvest",
+      "chapter": "magic",
+      "category": "Learned spell",
+      "name": "Preserve Harvest",
+      "effect": "Slow spoilage of small harvest",
+      "status": "draft",
+      "technique": "Rego",
+      "form": "Herbam",
+      "complexity": 8,
+      "arcaneDP": 4,
+      "divineDP": 0,
+      "tactical": "None",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": [],
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
+    },
+    {
+      "id": "conversion.courage",
+      "chapter": "profiles",
+      "category": "Conversion draft",
+      "name": "Courage from Valorous",
+      "effect": "Valorous 0–5:10+, 6–8:9+, 9–11:8+, 12–14:7+, 15–17:6+, 18–19:5+, 20:4+. Candidate Steadfast talent provides alternative Discipline pathway; not priced or adopted. No temporary inspiration changes base Courage.",
+      "status": "draft"
+    },
+    {
+      "id": "conversion.intelligence",
+      "chapter": "profiles",
+      "category": "Conversion draft",
+      "name": "Intelligence from learned skills",
+      "effect": "Highest effective Awareness, Battle or Discipline: 0–5:9+, 6–9:8+, 10–14:7+, 15–18:6+, 19–23:5+, 24+:4+. Candidate for profile calibration; no temporary inspiration changes base Intelligence.",
+      "status": "draft"
     }
   ],
   "skills": [
@@ -5463,7 +6888,7 @@
       "totalDP": 83,
       "comparisonBudget": 90,
       "unallocatedDP": 7,
-      "eligibleCombinations": 10,
+      "eligibleCombinations": 32,
       "availableSpells": [
         "Fireball",
         "Read the Magical Trace",
@@ -5477,7 +6902,8 @@
         "Restoring Touch (Renew)",
         "Ward Against Sorcery (Fortify Spirit)"
       ],
-      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions.",
+      "roleplayCatalogueCandidates": 24
     },
     {
       "id": "balance.caster.haelyn",
@@ -5499,7 +6925,7 @@
       "totalDP": 74,
       "comparisonBudget": 90,
       "unallocatedDP": 16,
-      "eligibleCombinations": 9,
+      "eligibleCombinations": 22,
       "availableSpells": [
         "Lantern of Day",
         "Binding Word",
@@ -5516,7 +6942,8 @@
         "Ward Against Sorcery (Fortify Spirit)",
         "Heartening Word (Aura of Command)"
       ],
-      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions.",
+      "roleplayCatalogueCandidates": 0
     },
     {
       "id": "balance.caster.nesirie",
@@ -5539,19 +6966,30 @@
       "totalDP": 74,
       "comparisonBudget": 90,
       "unallocatedDP": 16,
-      "eligibleCombinations": 7,
+      "eligibleCombinations": 21,
       "availableSpells": [
         "Find Water",
         "Restoring Touch",
         "Ward Against Sorcery",
-        "Gust of Wind"
+        "Gust of Wind",
+        "Diagnose Affliction",
+        "Set Broken Bone",
+        "Preserve the Fallen",
+        "Detect Infection",
+        "Read the Current",
+        "Read the Wind",
+        "Ward Against Rain",
+        "Guide the Boat",
+        "Still the Breeze",
+        "Gather Dew"
       ],
       "tacticalSpells": [
         "Restoring Touch (Renew)",
         "Ward Against Sorcery (Fortify Spirit)",
         "Gust of Wind (Call Winds)"
       ],
-      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions.",
+      "roleplayCatalogueCandidates": 11
     },
     {
       "id": "balance.caster.cuiraecen",
@@ -5571,18 +7009,20 @@
       "totalDP": 68,
       "comparisonBudget": 90,
       "unallocatedDP": 22,
-      "eligibleCombinations": 5,
+      "eligibleCombinations": 12,
       "availableSpells": [
         "Gust of Wind",
         "Hammer of Air",
-        "Heartening Word"
+        "Heartening Word",
+        "Still the Breeze"
       ],
       "tacticalSpells": [
         "Gust of Wind (Call Winds)",
         "Hammer of Air (Sorcerous Blast)",
         "Heartening Word (Aura of Command)"
       ],
-      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions.",
+      "roleplayCatalogueCandidates": 1
     },
     {
       "id": "balance.caster.ruornil",
@@ -5604,18 +7044,23 @@
       "totalDP": 70,
       "comparisonBudget": 90,
       "unallocatedDP": 20,
-      "eligibleCombinations": 5,
+      "eligibleCombinations": 14,
       "availableSpells": [
         "Read the Magical Trace",
         "Veil of Appearance",
         "Ward Against Sorcery",
-        "Unweave the Spell"
+        "Unweave the Spell",
+        "Identify Enchantment",
+        "Hear Distant Words",
+        "Sense Shadow Taint",
+        "Conceal Magical Presence"
       ],
       "tacticalSpells": [
         "Ward Against Sorcery (Fortify Spirit)",
         "Unweave the Spell (Foil Magic)"
       ],
-      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions.",
+      "roleplayCatalogueCandidates": 6
     }
   ],
   "parts": [
