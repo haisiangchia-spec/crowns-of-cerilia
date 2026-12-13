@@ -1,5 +1,5 @@
 {
-  "version": "0.2.22",
+  "version": "0.2.23",
   "rules": [
     {
       "id": "rule.1",
@@ -6059,6 +6059,31 @@
       "name": "Mythic artefacts and renewable resources",
       "status": "draft",
       "effect": "Exceptional equipment requires GM approval and no ordinary DP purchase. Staff of Power analogue provides renewable Will marker; Mighty Hero talent renewable Might marker. Native timing and expenditure rules must be implemented in tactical engine; no automatic refill of base pool. Other artefact effects remain reference-only."
+    },
+    {
+      "id": "spell.river-wrath",
+      "chapter": "magic",
+      "category": "Personal spell",
+      "name": "Wrath of the River",
+      "technique": "Rego",
+      "form": "Aquam",
+      "complexity": 16,
+      "arcaneDP": 8,
+      "tactical": "Wrath of Bruinen",
+      "castingFloor": 4,
+      "divineMajor": [],
+      "divineMinor": [],
+      "status": "draft",
+      "effect": "Native battlefield control spell reference; exact range and combat effect pending"
+    },
+    {
+      "id": "calibration.legendary-2026",
+      "chapter": "progression",
+      "category": "Calibration finding",
+      "name": "Legendary commander and hybrid benchmarks",
+      "status": "draft",
+      "effect": "Boromir 468 DP, Imrahil 491 DP, Elrond 587 DP. Imrahil revised to 140 MESBG points per June 2026 FAQ; Boromir 160 and Elrond 170. No DP discounts applied. Initiative IV–VI experimental pricing 10/15/20 and skill thresholds 22/23/24, milestone gated. Commander and foresight rules recorded but not executed. All builds passed age-35 prerequisite and cost validation with hypothetical milestones; not battle-tested.",
+      "source": "https://www.warhammer-community.com/en-gb/articles/oi0rwqds/middle-earthtm-strategy-battle-game-faq-designers-notes/"
     }
   ],
   "skills": [
@@ -8266,6 +8291,72 @@
       "effect": "Heroic Channelling action",
       "status": "draft",
       "creationAllowed": true
+    },
+    {
+      "id": "talent.heroic-initiative-iv",
+      "name": "Heroic Initiative IV",
+      "dp": 10,
+      "prerequisite": "Initiative III; weapon or Battle 22",
+      "effect": "Might 4",
+      "chapter": "talents",
+      "category": "Learned",
+      "status": "draft",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.heroic-initiative-v",
+      "name": "Heroic Initiative V",
+      "dp": 15,
+      "prerequisite": "Initiative IV; weapon or Battle 23",
+      "effect": "Might 5",
+      "chapter": "talents",
+      "category": "Learned",
+      "status": "draft",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.heroic-initiative-vi",
+      "name": "Heroic Initiative VI",
+      "dp": 20,
+      "prerequisite": "Initiative V; weapon or Battle 24",
+      "effect": "Might 6",
+      "chapter": "talents",
+      "category": "Learned",
+      "status": "draft",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.inspiring-commander",
+      "name": "Inspiring Commander",
+      "dp": 10,
+      "prerequisite": "Leadership 18; Battle 16; exceptional achievement",
+      "effect": "Allied banner effect reference; combat implementation pending",
+      "chapter": "talents",
+      "category": "Learned",
+      "status": "draft",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.lord-of-the-west",
+      "name": "Lord of the West",
+      "dp": 15,
+      "prerequisite": "Martial Mastery; weapon 21; exceptional achievement",
+      "effect": "Duel and wound reroll reference; combat implementation pending",
+      "chapter": "talents",
+      "category": "Learned",
+      "status": "draft",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.foresight",
+      "name": "Foresight",
+      "dp": 10,
+      "prerequisite": "Divination 16; exceptional achievement",
+      "effect": "Priority manipulation reference; combat implementation pending",
+      "chapter": "talents",
+      "category": "Learned",
+      "status": "draft",
+      "creationAllowed": false
     }
   ],
   "blood": [
@@ -11637,6 +11728,309 @@
         ]
       },
       "effect": "Executed with assumed earned achievements at age 35. Not complete native match: Intelligence, exact Ring effect, hero actions and battle execution pending. Artefact cost excluded."
+    },
+    {
+      "id": "balance.legendary.boromir-inspired",
+      "name": "Boromir-inspired",
+      "category": "Executed calibration",
+      "chapter": "profiles",
+      "status": "draft",
+      "points": 160,
+      "source": "https://mesbg-army-tracker.com/en/shared-armies/view/195722/detail?tournament=iii-torneo-della-campania-pomigliano-d-arco-na",
+      "record": {
+        "name": "Boromir-inspired",
+        "age": 35,
+        "attributes": {
+          "STR": 14,
+          "DEX": 19,
+          "CON": 17,
+          "INT": 10,
+          "APP": 11,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 24,
+          "Bow": 10,
+          "Athletics": 19,
+          "Endurance": 22,
+          "Discipline": 21,
+          "Leadership": 16
+        },
+        "talents": [
+          "Martial Mastery",
+          "Supreme Martial Mastery",
+          "Heroic Resilience",
+          "Greater Resilience",
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Heroic Initiative III",
+          "Determination I",
+          "Determination II",
+          "Determination III",
+          "Heroic Fortune I",
+          "Heroic Fortune II",
+          "Heroic Fortune III",
+          "Precision Fighter",
+          "Defensive Fighter",
+          "Heroic Initiative IV",
+          "Heroic Initiative V",
+          "Heroic Initiative VI",
+          "Forced March",
+          "Heroic Challenge"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true,
+          "Heroic Fortune II": true,
+          "Heroic Fortune III": true
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.heavy",
+          "gear.bow"
+        ],
+        "valorous": 20
+      },
+      "dp": {
+        "foundation": 93,
+        "skills": 232,
+        "arts": 0,
+        "talents": 143,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 468,
+        "budget": 1125,
+        "remaining": 657
+      },
+      "profile": {
+        "M": 6,
+        "F": 7,
+        "Sv": "4+",
+        "S": 4,
+        "D": 6,
+        "A": 3,
+        "W": 3,
+        "C": "4+",
+        "I": "5+",
+        "Might": 6,
+        "Will": 3,
+        "Fate": 3
+      },
+      "spells": [],
+      "effect": "Human analogue, age 35, hypothetical approved milestones. Not a complete native profile; special rule execution, racial abilities, equipment and Courage/Intelligence discrepancies pending. Optional mounts excluded from tactical profile."
+    },
+    {
+      "id": "balance.legendary.imrahil-inspired",
+      "name": "Imrahil-inspired",
+      "category": "Executed calibration",
+      "chapter": "profiles",
+      "status": "draft",
+      "points": 140,
+      "source": "https://mesbg-army-tracker.com/en/shared-armies/view/190517/detail",
+      "record": {
+        "name": "Imrahil-inspired",
+        "age": 35,
+        "attributes": {
+          "STR": 14,
+          "DEX": 16,
+          "CON": 17,
+          "INT": 13,
+          "APP": 14,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 21,
+          "Bow": 10,
+          "Athletics": 19,
+          "Endurance": 22,
+          "Discipline": 21,
+          "Leadership": 18,
+          "Battle": 16,
+          "Riding": 18
+        },
+        "talents": [
+          "Martial Mastery",
+          "Supreme Martial Mastery",
+          "Heroic Resilience",
+          "Greater Resilience",
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Heroic Initiative III",
+          "Determination I",
+          "Determination II",
+          "Determination III",
+          "Heroic Fortune I",
+          "Heroic Fortune II",
+          "Heroic Fortune III",
+          "Precision Fighter",
+          "Defensive Fighter",
+          "Inspiring Commander",
+          "Expert Horseman",
+          "Forced March"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true,
+          "Heroic Fortune II": true,
+          "Heroic Fortune III": true
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.heavy",
+          "gear.shield",
+          "gear.bow"
+        ],
+        "valorous": 20
+      },
+      "dp": {
+        "foundation": 97,
+        "skills": 286,
+        "arts": 0,
+        "talents": 108,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 491,
+        "budget": 1125,
+        "remaining": 634
+      },
+      "profile": {
+        "M": 6,
+        "F": 6,
+        "Sv": "4+",
+        "S": 4,
+        "D": 7,
+        "A": 3,
+        "W": 3,
+        "C": "4+",
+        "I": "5+",
+        "Might": 3,
+        "Will": 3,
+        "Fate": 3
+      },
+      "spells": [],
+      "effect": "Human analogue, age 35, hypothetical approved milestones. Not a complete native profile; special rule execution, racial abilities, equipment and Courage/Intelligence discrepancies pending. Optional mounts excluded from tactical profile."
+    },
+    {
+      "id": "balance.legendary.elrond-inspired",
+      "name": "Elrond-inspired",
+      "category": "Executed calibration",
+      "chapter": "profiles",
+      "status": "draft",
+      "points": 170,
+      "source": "https://mesbgarmybook.com/army/rivendell/",
+      "record": {
+        "name": "Elrond-inspired",
+        "age": 35,
+        "attributes": {
+          "STR": 14,
+          "DEX": 19,
+          "CON": 17,
+          "INT": 15,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 24,
+          "Bow": 17,
+          "Athletics": 19,
+          "Endurance": 22,
+          "Discipline": 17,
+          "Arcane Magic": 20,
+          "Divination": 16,
+          "Riding": 16
+        },
+        "talents": [
+          "Martial Mastery",
+          "Supreme Martial Mastery",
+          "Heroic Resilience",
+          "Greater Resilience",
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Heroic Initiative III",
+          "Determination I",
+          "Determination II",
+          "Heroic Fortune I",
+          "Heroic Fortune II",
+          "Heroic Fortune III",
+          "Precision Fighter",
+          "Defensive Fighter",
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Heroic Resolve",
+          "Heroic Channelling",
+          "Lord of the West",
+          "Foresight",
+          "Expert Horseman"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true,
+          "Heroic Fortune II": true,
+          "Heroic Fortune III": true
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.heavy",
+          "gear.shield",
+          "gear.bow"
+        ],
+        "valorous": 20,
+        "tradition": "arcane",
+        "arts": {
+          "Creo": 10,
+          "Corpus": 10,
+          "Rego": 10,
+          "Aquam": 10
+        },
+        "spells": [
+          "spell.heal",
+          "spell.river-wrath"
+        ]
+      },
+      "dp": {
+        "foundation": 97,
+        "skills": 304,
+        "arts": 44,
+        "talents": 128,
+        "spells": 14,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 587,
+        "budget": 1125,
+        "remaining": 538
+      },
+      "profile": {
+        "M": 6,
+        "F": 7,
+        "Sv": "3+",
+        "S": 4,
+        "D": 7,
+        "A": 3,
+        "W": 3,
+        "C": "4+",
+        "I": "6+",
+        "Might": 3,
+        "Will": 3,
+        "Fate": 3
+      },
+      "spells": [
+        {
+          "id": "spell.heal",
+          "name": "Restoring Touch",
+          "margin": 8,
+          "castingCandidate": 3,
+          "tactical": "Renew",
+          "verified": false
+        },
+        {
+          "id": "spell.river-wrath",
+          "name": "Wrath of the River",
+          "margin": 4,
+          "castingCandidate": 4,
+          "tactical": "Wrath of Bruinen",
+          "verified": false
+        }
+      ],
+      "effect": "Human analogue, age 35, hypothetical approved milestones. Not a complete native profile; special rule execution, racial abilities, equipment and Courage/Intelligence discrepancies pending. Optional mounts excluded from tactical profile."
     }
   ],
   "parts": [
