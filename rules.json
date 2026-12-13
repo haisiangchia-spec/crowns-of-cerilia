@@ -1,5 +1,5 @@
 {
-  "version": "0.2.31",
+  "version": "0.2.32",
   "rules": [
     {
       "id": "rule.1",
@@ -6090,16 +6090,178 @@
       "chapter": "creation",
       "category": "Species",
       "name": "Human",
-      "effect": "Existing human maturation and ageing curve.",
+      "effect": "Existing human maturation and ageing curve. Late-life penalties continue at 90, 100, 110, 120, 130 and 140 biological years.",
       "status": "working",
-      "source": "https://birthright.net/wiki/index.php/Races"
+      "source": "https://birthright.net/wiki/index.php/Races",
+      "ageCurve": [
+        [
+          10,
+          [
+            -6,
+            -3,
+            -4,
+            -5,
+            -3
+          ]
+        ],
+        [
+          13,
+          [
+            -4,
+            -2,
+            -3,
+            -3,
+            -2
+          ]
+        ],
+        [
+          16,
+          [
+            -3,
+            -1,
+            -2,
+            -2,
+            -1
+          ]
+        ],
+        [
+          18,
+          [
+            -1,
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        [
+          40,
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          50,
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        ],
+        [
+          60,
+          [
+            -2,
+            -2,
+            -2,
+            0,
+            0
+          ]
+        ],
+        [
+          70,
+          [
+            -4,
+            -3,
+            -4,
+            0,
+            0
+          ]
+        ],
+        [
+          80,
+          [
+            -5,
+            -4,
+            -5,
+            -1,
+            0
+          ]
+        ],
+        [
+          90,
+          [
+            -7,
+            -6,
+            -7,
+            -2,
+            -1
+          ]
+        ],
+        [
+          100,
+          [
+            -10,
+            -8,
+            -10,
+            -4,
+            -3
+          ]
+        ],
+        [
+          110,
+          [
+            -13,
+            -11,
+            -13,
+            -6,
+            -5
+          ]
+        ],
+        [
+          120,
+          [
+            -17,
+            -15,
+            -17,
+            -9,
+            -8
+          ]
+        ],
+        [
+          130,
+          [
+            -21,
+            -19,
+            -21,
+            -13,
+            -12
+          ]
+        ],
+        [
+          140,
+          [
+            -25,
+            -23,
+            -25,
+            -18,
+            -17
+          ]
+        ],
+        [
+          10001,
+          [
+            -30,
+            -30,
+            -30,
+            -25,
+            -25
+          ]
+        ]
+      ]
     },
     {
       "id": "species.elf",
       "chapter": "creation",
       "category": "Species",
       "name": "Sidhelien",
-      "effect": "Finite individual lives; minimal physical decline, extended mental maturation and later mental withdrawal. Memories survive renewal; skill reset and identity continuity pending.",
+      "effect": "Finite individual lives; minimal physical decline, extended mental maturation and later mental withdrawal. Memories survive renewal; skill reset and identity continuity pending. Late-life penalties continue at 90, 100, 110, 120, 130 and 140 biological years.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Chapter_one/Character/Elves%2C_Cerilian",
       "ageCurve": [
@@ -6194,13 +6356,73 @@
           ]
         ],
         [
-          10001,
+          90,
           [
             -3,
             -2,
             -3,
             -9,
             -5
+          ]
+        ],
+        [
+          100,
+          [
+            -4,
+            -3,
+            -4,
+            -12,
+            -7
+          ]
+        ],
+        [
+          110,
+          [
+            -6,
+            -4,
+            -6,
+            -15,
+            -10
+          ]
+        ],
+        [
+          120,
+          [
+            -8,
+            -6,
+            -8,
+            -19,
+            -14
+          ]
+        ],
+        [
+          130,
+          [
+            -11,
+            -9,
+            -11,
+            -23,
+            -18
+          ]
+        ],
+        [
+          140,
+          [
+            -15,
+            -12,
+            -15,
+            -27,
+            -22
+          ]
+        ],
+        [
+          10001,
+          [
+            -20,
+            -17,
+            -20,
+            -30,
+            -27
           ]
         ]
       ]
@@ -6212,14 +6434,176 @@
       "name": "Half-elf",
       "effect": "Shared human lifespan and ageing curve pending distinctive balanced racial curve.",
       "status": "draft",
-      "source": "https://birthright.net/wiki/index.php/Races"
+      "source": "https://birthright.net/wiki/index.php/Races",
+      "ageCurve": [
+        [
+          10,
+          [
+            -6,
+            -3,
+            -4,
+            -5,
+            -3
+          ]
+        ],
+        [
+          13,
+          [
+            -4,
+            -2,
+            -3,
+            -3,
+            -2
+          ]
+        ],
+        [
+          16,
+          [
+            -3,
+            -1,
+            -2,
+            -2,
+            -1
+          ]
+        ],
+        [
+          18,
+          [
+            -1,
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        [
+          40,
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          50,
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        ],
+        [
+          60,
+          [
+            -2,
+            -2,
+            -2,
+            0,
+            0
+          ]
+        ],
+        [
+          70,
+          [
+            -4,
+            -3,
+            -4,
+            0,
+            0
+          ]
+        ],
+        [
+          80,
+          [
+            -5,
+            -4,
+            -5,
+            -1,
+            0
+          ]
+        ],
+        [
+          90,
+          [
+            -7,
+            -6,
+            -7,
+            -2,
+            -1
+          ]
+        ],
+        [
+          100,
+          [
+            -10,
+            -8,
+            -10,
+            -4,
+            -3
+          ]
+        ],
+        [
+          110,
+          [
+            -13,
+            -11,
+            -13,
+            -6,
+            -5
+          ]
+        ],
+        [
+          120,
+          [
+            -17,
+            -15,
+            -17,
+            -9,
+            -8
+          ]
+        ],
+        [
+          130,
+          [
+            -21,
+            -19,
+            -21,
+            -13,
+            -12
+          ]
+        ],
+        [
+          140,
+          [
+            -25,
+            -23,
+            -25,
+            -18,
+            -17
+          ]
+        ],
+        [
+          10001,
+          [
+            -30,
+            -30,
+            -30,
+            -25,
+            -25
+          ]
+        ]
+      ]
     },
     {
       "id": "species.dwarf",
       "chapter": "creation",
       "category": "Species",
       "name": "Dwarf",
-      "effect": "Slow maturation until 30, full aptitude until 55; gradual decline. No automatic lifespan extension.",
+      "effect": "Slow maturation until 30, full aptitude until 55; gradual decline. No automatic lifespan extension. Late-life penalties continue at 90, 100, 110, 120, 130 and 140 biological years.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Races",
       "ageCurve": [
@@ -6304,13 +6688,73 @@
           ]
         ],
         [
-          10001,
+          90,
           [
             -6,
             -5,
             -6,
             -2,
             -1
+          ]
+        ],
+        [
+          100,
+          [
+            -8,
+            -7,
+            -8,
+            -3,
+            -2
+          ]
+        ],
+        [
+          110,
+          [
+            -11,
+            -9,
+            -11,
+            -5,
+            -4
+          ]
+        ],
+        [
+          120,
+          [
+            -14,
+            -12,
+            -14,
+            -8,
+            -7
+          ]
+        ],
+        [
+          130,
+          [
+            -18,
+            -16,
+            -18,
+            -12,
+            -11
+          ]
+        ],
+        [
+          140,
+          [
+            -22,
+            -20,
+            -22,
+            -17,
+            -16
+          ]
+        ],
+        [
+          10001,
+          [
+            -27,
+            -25,
+            -27,
+            -23,
+            -22
           ]
         ]
       ]
@@ -6322,7 +6766,169 @@
       "name": "Halfling",
       "effect": "Shared human lifespan and ageing curve pending distinctive balanced racial curve.",
       "status": "draft",
-      "source": "https://birthright.net/wiki/index.php/Races"
+      "source": "https://birthright.net/wiki/index.php/Races",
+      "ageCurve": [
+        [
+          10,
+          [
+            -6,
+            -3,
+            -4,
+            -5,
+            -3
+          ]
+        ],
+        [
+          13,
+          [
+            -4,
+            -2,
+            -3,
+            -3,
+            -2
+          ]
+        ],
+        [
+          16,
+          [
+            -3,
+            -1,
+            -2,
+            -2,
+            -1
+          ]
+        ],
+        [
+          18,
+          [
+            -1,
+            0,
+            -1,
+            -1,
+            0
+          ]
+        ],
+        [
+          40,
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          50,
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            0
+          ]
+        ],
+        [
+          60,
+          [
+            -2,
+            -2,
+            -2,
+            0,
+            0
+          ]
+        ],
+        [
+          70,
+          [
+            -4,
+            -3,
+            -4,
+            0,
+            0
+          ]
+        ],
+        [
+          80,
+          [
+            -5,
+            -4,
+            -5,
+            -1,
+            0
+          ]
+        ],
+        [
+          90,
+          [
+            -7,
+            -6,
+            -7,
+            -2,
+            -1
+          ]
+        ],
+        [
+          100,
+          [
+            -10,
+            -8,
+            -10,
+            -4,
+            -3
+          ]
+        ],
+        [
+          110,
+          [
+            -13,
+            -11,
+            -13,
+            -6,
+            -5
+          ]
+        ],
+        [
+          120,
+          [
+            -17,
+            -15,
+            -17,
+            -9,
+            -8
+          ]
+        ],
+        [
+          130,
+          [
+            -21,
+            -19,
+            -21,
+            -13,
+            -12
+          ]
+        ],
+        [
+          140,
+          [
+            -25,
+            -23,
+            -25,
+            -18,
+            -17
+          ]
+        ],
+        [
+          10001,
+          [
+            -30,
+            -30,
+            -30,
+            -25,
+            -25
+          ]
+        ]
+      ]
     },
     {
       "id": "progression.biological-age",
@@ -6330,7 +6936,7 @@
       "category": "Longevity",
       "name": "Chronological versus biological age",
       "status": "draft",
-      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending.",
+      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending. Default decline continues through age 140+; no hard 120-year human cap. Effective attributes floor at zero. Reference lifespan is not a guaranteed lifespan.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
     },
     {
@@ -6421,7 +7027,7 @@
           ]
         ],
         [
-          10001,
+          90,
           [
             -9,
             -7,
@@ -6429,9 +7035,69 @@
             -4,
             -3
           ]
+        ],
+        [
+          100,
+          [
+            -12,
+            -10,
+            -12,
+            -6,
+            -5
+          ]
+        ],
+        [
+          110,
+          [
+            -16,
+            -13,
+            -16,
+            -9,
+            -8
+          ]
+        ],
+        [
+          120,
+          [
+            -20,
+            -17,
+            -20,
+            -13,
+            -12
+          ]
+        ],
+        [
+          130,
+          [
+            -24,
+            -21,
+            -24,
+            -17,
+            -16
+          ]
+        ],
+        [
+          140,
+          [
+            -28,
+            -25,
+            -28,
+            -22,
+            -21
+          ]
+        ],
+        [
+          10001,
+          [
+            -32,
+            -30,
+            -32,
+            -27,
+            -26
+          ]
         ]
       ],
-      "effect": "Early maturity at 12, full aptitude until 28; rapid later physical decline. No automatic lifespan reduction."
+      "effect": "Early maturity at 12, full aptitude until 28; rapid later physical decline. No automatic lifespan reduction. Late-life penalties continue at 90, 100, 110, 120, 130 and 140 biological years."
     },
     {
       "id": "species.elf-renewal",
@@ -6487,7 +7153,7 @@
       "category": "Mortality",
       "name": "Annual natural mortality",
       "status": "working",
-      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest effective STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending."
+      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest effective STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending. Late-life curves ensure even exceptional innate ratings eventually have failure and fumble exposure. Standard natural-20 fumble remains 5% for targets below 20, including zero."
     },
     {
       "id": "roleplay.d20-resolution",
