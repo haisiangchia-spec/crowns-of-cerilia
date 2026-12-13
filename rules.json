@@ -1,5 +1,5 @@
 {
-  "version": "0.2.16",
+  "version": "0.2.17",
   "rules": [
     {
       "id": "rule.1",
@@ -3406,7 +3406,7 @@
       "chapter": "generation",
       "category": "Character laboratory",
       "name": "Character calculation laboratory",
-      "effect": "Experimental human record evaluator supports DP, age, skill ceilings, 36 priced martial talents, Arts and spell permissions, Courage/Intelligence, inspiration resource outcomes. Alternative Martial Mastery prerequisites implemented as experiment only. Armour proxy, no species, blood powers, parameterized virtues, reserve talents, ordination checks or verified casting values. Sample records not guaranteed valid. No automatic random character generation or campaign persistence.",
+      "effect": "Human evaluator supports age budgets, skill ceilings, contextual virtues, reserve talents, provisional blood purchases, named equipment and seeded NPC generation. Canonical blood effects, species/mounts, full wargear effects, verified casting and campaign persistence pending.",
       "status": "draft"
     },
     {
@@ -3464,6 +3464,759 @@
       "name": "Blood power purchase validation",
       "status": "draft",
       "effect": "Minor 1 BLD/5 DP, Major 10/10, Great 20/20. One tier per power family, multiple different powers allowed. Known tier and derivation required; where canonical mapping missing explicit GM approval required. Great powers temporarily gameplay-gated for starting balance; no effect implemented until verified. Upgrade cost and lineage audit pending."
+    },
+    {
+      "id": "gear.unarmed",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Unarmed",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Brawling",
+      "defence": 0,
+      "priceSP": 0,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.dagger",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Dagger",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Dagger",
+      "defence": 0,
+      "priceSP": 5,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.sword",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Sword",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Sword",
+      "defence": 0,
+      "priceSP": 30,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.axe",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Axe",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Axe",
+      "defence": 0,
+      "priceSP": 15,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.mace",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Mace",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Bludgeon",
+      "defence": 0,
+      "priceSP": 20,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.spear",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Spear",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Spear",
+      "defence": 0,
+      "priceSP": 10,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.polearm",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Polearm",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Polearm",
+      "defence": 0,
+      "priceSP": 25,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.greatsword",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Great weapon",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Great Weapon",
+      "defence": 0,
+      "priceSP": 45,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.lance",
+      "chapter": "equipment",
+      "category": "melee",
+      "name": "Lance",
+      "status": "draft",
+      "slot": "melee",
+      "skill": "Lance",
+      "defence": 0,
+      "priceSP": 25,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.bow",
+      "chapter": "equipment",
+      "category": "ranged",
+      "name": "Bow",
+      "status": "draft",
+      "slot": "ranged",
+      "skill": "Bow",
+      "defence": 0,
+      "priceSP": 20,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.crossbow",
+      "chapter": "equipment",
+      "category": "ranged",
+      "name": "Crossbow",
+      "status": "draft",
+      "slot": "ranged",
+      "skill": "Crossbow",
+      "defence": 0,
+      "priceSP": 40,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.javelin",
+      "chapter": "equipment",
+      "category": "ranged",
+      "name": "Javelin",
+      "status": "draft",
+      "slot": "ranged",
+      "skill": "Throwing",
+      "defence": 0,
+      "priceSP": 8,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.clothes",
+      "chapter": "equipment",
+      "category": "armour",
+      "name": "Ordinary clothing",
+      "status": "draft",
+      "slot": "armour",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 0,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.light",
+      "chapter": "equipment",
+      "category": "armour",
+      "name": "Light armour",
+      "status": "draft",
+      "slot": "armour",
+      "skill": null,
+      "defence": 1,
+      "priceSP": 30,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.mail",
+      "chapter": "equipment",
+      "category": "armour",
+      "name": "Mail",
+      "status": "draft",
+      "slot": "armour",
+      "skill": null,
+      "defence": 2,
+      "priceSP": 90,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.heavy",
+      "chapter": "equipment",
+      "category": "armour",
+      "name": "Heavy armour",
+      "status": "draft",
+      "slot": "armour",
+      "skill": null,
+      "defence": 3,
+      "priceSP": 200,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.shield",
+      "chapter": "equipment",
+      "category": "shield",
+      "name": "Shield",
+      "status": "draft",
+      "slot": "shield",
+      "skill": null,
+      "defence": 1,
+      "priceSP": 15,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.tools",
+      "chapter": "equipment",
+      "category": "tools",
+      "name": "Professional tools",
+      "status": "draft",
+      "slot": "tools",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 20,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.medical",
+      "chapter": "equipment",
+      "category": "tools",
+      "name": "Medical kit",
+      "status": "draft",
+      "slot": "tools",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 25,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.writing",
+      "chapter": "equipment",
+      "category": "tools",
+      "name": "Writing kit",
+      "status": "draft",
+      "slot": "tools",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 10,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.riding-horse",
+      "chapter": "equipment",
+      "category": "mount",
+      "name": "Riding horse",
+      "status": "draft",
+      "slot": "mount",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 120,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "gear.warhorse",
+      "chapter": "equipment",
+      "category": "mount",
+      "name": "Warhorse",
+      "status": "draft",
+      "slot": "mount",
+      "skill": null,
+      "defence": 0,
+      "priceSP": 300,
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+    },
+    {
+      "id": "generation.everyday",
+      "chapter": "skills",
+      "category": "Skill resolution",
+      "name": "Everyday competence",
+      "status": "draft",
+      "effect": "Routine familiar actions without meaningful pressure succeed without rolling. Listed common skills default to rating 2 at no DP; explicit training uses existing cost formula. Language and Area Lore baseline only native language/home area. Untrained specialist skills default 0; no automatic combat, literacy, magic or professional expertise. Baseline does not grant tactical upgrades."
+    },
+    {
+      "id": "npc.levy",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Village levy",
+      "status": "draft",
+      "mode": "grog",
+      "attributes": {
+        "STR": 10,
+        "DEX": 9,
+        "CON": 10,
+        "INT": 8,
+        "APP": 8,
+        "BLD": 0
+      },
+      "skills": {
+        "Spear": 10,
+        "Athletics": 8,
+        "Shield": 8,
+        "Survival": 8,
+        "Profession": 10
+      },
+      "equipment": [
+        "gear.spear",
+        "gear.light",
+        "gear.shield"
+      ],
+      "talents": []
+    },
+    {
+      "id": "npc.infantry",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Household infantry",
+      "status": "draft",
+      "mode": "grog",
+      "attributes": {
+        "STR": 12,
+        "DEX": 11,
+        "CON": 11,
+        "INT": 8,
+        "APP": 9,
+        "BLD": 0
+      },
+      "skills": {
+        "Sword": 12,
+        "Athletics": 10,
+        "Shield": 10,
+        "Drill": 12,
+        "Endurance": 10,
+        "Awareness": 8
+      },
+      "equipment": [
+        "gear.sword",
+        "gear.mail",
+        "gear.shield"
+      ],
+      "talents": [
+        "Shieldwall Training"
+      ]
+    },
+    {
+      "id": "npc.archer",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Household archer",
+      "status": "draft",
+      "mode": "grog",
+      "attributes": {
+        "STR": 11,
+        "DEX": 13,
+        "CON": 10,
+        "INT": 9,
+        "APP": 8,
+        "BLD": 0
+      },
+      "skills": {
+        "Bow": 16,
+        "Sword": 8,
+        "Athletics": 8,
+        "Awareness": 10,
+        "Survival": 10
+      },
+      "equipment": [
+        "gear.sword",
+        "gear.bow",
+        "gear.light"
+      ],
+      "talents": []
+    },
+    {
+      "id": "npc.captain",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Household captain",
+      "status": "draft",
+      "mode": "retainer",
+      "attributes": {
+        "STR": 14,
+        "DEX": 11,
+        "CON": 11,
+        "INT": 10,
+        "APP": 11,
+        "BLD": 0
+      },
+      "skills": {
+        "Sword": 16,
+        "Athletics": 19,
+        "Endurance": 16,
+        "Discipline": 12,
+        "Leadership": 16,
+        "Battle": 12
+      },
+      "equipment": [
+        "gear.sword",
+        "gear.heavy",
+        "gear.shield"
+      ],
+      "talents": [
+        "Martial Mastery",
+        "Heroic Resilience",
+        "Heroic Initiative I",
+        "Heroic Initiative II",
+        "Determination I",
+        "Forced March"
+      ]
+    },
+    {
+      "id": "npc.steward",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Estate steward",
+      "status": "draft",
+      "mode": "retainer",
+      "attributes": {
+        "STR": 8,
+        "DEX": 8,
+        "CON": 10,
+        "INT": 14,
+        "APP": 12,
+        "BLD": 0
+      },
+      "skills": {
+        "Administration": 17,
+        "Stewardship": 17,
+        "Finance": 14,
+        "Law": 12,
+        "Diplomacy": 10
+      },
+      "equipment": [
+        "gear.clothes",
+        "gear.writing"
+      ],
+      "talents": []
+    },
+    {
+      "id": "npc.merchant",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Guild factor",
+      "status": "draft",
+      "mode": "retainer",
+      "attributes": {
+        "STR": 8,
+        "DEX": 9,
+        "CON": 10,
+        "INT": 13,
+        "APP": 14,
+        "BLD": 0
+      },
+      "skills": {
+        "Commerce": 17,
+        "Finance": 16,
+        "Diplomacy": 15,
+        "Intrigue": 12,
+        "Folk Ken": 12
+      },
+      "equipment": [
+        "gear.clothes",
+        "gear.writing"
+      ],
+      "talents": []
+    },
+    {
+      "id": "npc.law",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Blooded law heir",
+      "status": "draft",
+      "mode": "blooded",
+      "attributes": {
+        "STR": 9,
+        "DEX": 9,
+        "CON": 10,
+        "INT": 15,
+        "APP": 13,
+        "BLD": 8
+      },
+      "skills": {
+        "Administration": 17,
+        "Law": 17,
+        "Statecraft": 15,
+        "Diplomacy": 12,
+        "Sword": 8
+      },
+      "equipment": [
+        "gear.sword",
+        "gear.light"
+      ],
+      "talents": []
+    },
+    {
+      "id": "npc.scout",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Woodland scout",
+      "status": "draft",
+      "mode": "retainer",
+      "attributes": {
+        "STR": 10,
+        "DEX": 13,
+        "CON": 11,
+        "INT": 12,
+        "APP": 8,
+        "BLD": 0
+      },
+      "skills": {
+        "Bow": 14,
+        "Sword": 10,
+        "Stealth": 15,
+        "Survival": 15,
+        "Awareness": 12,
+        "Navigation": 12
+      },
+      "equipment": [
+        "gear.sword",
+        "gear.bow",
+        "gear.light"
+      ],
+      "talents": []
+    },
+    {
+      "id": "npc.priest",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Priest of Nesirie",
+      "status": "draft",
+      "mode": "retainer",
+      "attributes": {
+        "STR": 8,
+        "DEX": 8,
+        "CON": 12,
+        "INT": 15,
+        "APP": 12,
+        "BLD": 0
+      },
+      "skills": {
+        "Theology": 14,
+        "Discipline": 12,
+        "Medicine": 10,
+        "Leadership": 10
+      },
+      "equipment": [
+        "gear.clothes",
+        "gear.medical"
+      ],
+      "talents": [
+        "Magical Reserves I",
+        "Magical Reserves II"
+      ],
+      "tradition": "divine",
+      "deity": "Nesirie",
+      "arts": {
+        "Creo": 6,
+        "Corpus": 6,
+        "Intellego": 6,
+        "Rego": 4,
+        "Aquam": 4
+      }
+    },
+    {
+      "id": "npc.wizard",
+      "chapter": "generation",
+      "category": "NPC profession template",
+      "name": "Blooded magician",
+      "status": "draft",
+      "mode": "blooded",
+      "attributes": {
+        "STR": 8,
+        "DEX": 8,
+        "CON": 10,
+        "INT": 16,
+        "APP": 10,
+        "BLD": 8
+      },
+      "skills": {
+        "Arcane Lore": 14,
+        "Mebhaighl Lore": 12,
+        "Discipline": 12,
+        "Scholarship": 10
+      },
+      "equipment": [
+        "gear.clothes",
+        "gear.writing"
+      ],
+      "talents": [
+        "Magical Reserves I",
+        "Magical Reserves II"
+      ],
+      "tradition": "arcane",
+      "arts": {
+        "Creo": 8,
+        "Ignem": 6,
+        "Intellego": 4,
+        "Vim": 4
+      },
+      "spells": [
+        "spell.fireball",
+        "spell.read-trace"
+      ]
+    },
+    {
+      "id": "generation.npc-test",
+      "chapter": "generation",
+      "category": "Calibration finding",
+      "name": "Seeded NPC generation test",
+      "status": "draft",
+      "effect": "600 generated human NPC records, 10 professions × 6 ages × 10 seeds. All passed implemented budget/validation checks. Profession targets deliberately leave DP unallocated rather than granting universal mastery; no exceptional achievements assigned. Draft equipment prices not economic calibration.",
+      "stats": [
+        {
+          "role": "levy",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            3,
+            4
+          ],
+          "will": [
+            0,
+            0
+          ],
+          "meanSpend": 65,
+          "meanUnused": 164
+        },
+        {
+          "role": "infantry",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            4,
+            4
+          ],
+          "will": [
+            0,
+            0
+          ],
+          "meanSpend": 104,
+          "meanUnused": 124
+        },
+        {
+          "role": "archer",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            3,
+            3
+          ],
+          "will": [
+            0,
+            0
+          ],
+          "meanSpend": 95,
+          "meanUnused": 133
+        },
+        {
+          "role": "captain",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            4,
+            5
+          ],
+          "will": [
+            0,
+            1
+          ],
+          "meanSpend": 184,
+          "meanUnused": 45
+        },
+        {
+          "role": "steward",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            2,
+            2
+          ],
+          "will": [
+            0,
+            0
+          ],
+          "meanSpend": 137,
+          "meanUnused": 91
+        },
+        {
+          "role": "merchant",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            2,
+            2
+          ],
+          "will": [
+            0,
+            0
+          ],
+          "meanSpend": 146,
+          "meanUnused": 82
+        },
+        {
+          "role": "law",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            2,
+            3
+          ],
+          "will": [
+            0,
+            0
+          ],
+          "meanSpend": 152,
+          "meanUnused": 76
+        },
+        {
+          "role": "scout",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            4,
+            4
+          ],
+          "will": [
+            0,
+            0
+          ],
+          "meanSpend": 145,
+          "meanUnused": 83
+        },
+        {
+          "role": "priest",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            2,
+            2
+          ],
+          "will": [
+            0,
+            3
+          ],
+          "meanSpend": 127,
+          "meanUnused": 101
+        },
+        {
+          "role": "wizard",
+          "n": 60,
+          "errors": 0,
+          "F": [
+            2,
+            2
+          ],
+          "will": [
+            0,
+            3
+          ],
+          "meanSpend": 138,
+          "meanUnused": 90
+        }
+      ]
     }
   ],
   "skills": [
