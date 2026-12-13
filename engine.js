@@ -17,7 +17,7 @@ const melee=['Sword','Axe','Bludgeon','Dagger','Spear','Polearm','Great Weapon',
 const ranged=['Bow','Crossbow','Throwing'];
 function evaluate(c,rules,options={}){
  const creation=options.phase==='playerCreation';const earned=new Set(options.earnedMilestones||[]);const exceptional=new Set(['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster']);
- exceptional.add('Mighty Hero');for(const [i,[n]] of reserveTiers.entries())if(i>=3)exceptional.add(n);
+ exceptional.add('Mighty Hero');for(const n of ['Heroic Initiative IV','Heroic Initiative V','Heroic Initiative VI','Inspiring Commander','Lord of the West','Foresight'])exceptional.add(n);for(const [i,[n]] of reserveTiers.entries())if(i>=3)exceptional.add(n);
  const errors=[],warnings=[],age=Number(c.age??18),annual=Number(c.annualDP??5),attrs={},effective={},skills={},ceilings={},arts={},active=[],inactive=[],unresolved=[];
  const mods=ageModifiers(age);if(!Number.isInteger(age)||!mods||age>120)errors.push('Age must be 6–120');if(!Number.isFinite(annual)||annual<0||annual>32)errors.push('Annual DP must be 0–32');
  let origin=0,skillDP=0,artDP=0,talentDP=0,spellDP=0;
@@ -36,6 +36,7 @@ for(const [name,v] of Object.entries(c.skills||{})){let t=skillMap.get(name),n=N
  const equipped=Array.isArray(c.equipment),gearMap=new Map(rules.rules.filter(x=>x.id.startsWith('gear.')).map(x=>[x.id,x])),items=[],slots={};let equipmentSP=0;for(const id of equipped?c.equipment:[]){const g=gearMap.get(id);if(g?.category==='Exceptional artefact'&&!options.approvedArtefacts?.includes(id)){errors.push('Artefact requires GM approval: '+id);continue}if(!g||items.some(x=>x.id===id)||g.slot!=='tools'&&slots[g.slot]){errors.push('Invalid or duplicate equipment slot: '+id);continue}items.push(g);slots[g.slot]=g;equipmentSP+=g.priceSP;}if(slots.mount)warnings.push('Mount profile not implemented; on-foot profile only');if(equipped&&slots.melee?.skill==='Lance')warnings.push('Lance rules pending; on-foot profile only');
  const s=k=>skills[k]||0,weapon=Math.max(0,...melee.map(s)),bow=Math.max(0,...ranged.map(s)),battle=s('Battle'),has=n=>active.includes(n);
  const magicRating=Math.max(s('Arcane Magic'),s('Divine Magic'));const checks={
+ 'Heroic Initiative IV':()=>has('Heroic Initiative III')&&Math.max(weapon,battle)>=22,'Heroic Initiative V':()=>has('Heroic Initiative IV')&&Math.max(weapon,battle)>=23,'Heroic Initiative VI':()=>has('Heroic Initiative V')&&Math.max(weapon,battle)>=24,'Inspiring Commander':()=>s('Leadership')>=18&&battle>=16,'Lord of the West':()=>has('Martial Mastery')&&weapon>=21,'Foresight':()=>s('Divination')>=16,
  'Mighty Hero':()=>has('Heroic Initiative III'),'Resistant to Magic':()=>Math.max(s('Discipline'),magicRating)>=15,'Heroic Resolve':()=>s('Discipline')>=12,'Heroic Challenge':()=>weapon>=18,'Heroic Channelling':()=>magicRating>=12,'Master Caster':()=>magicRating>=20,'Legendary Caster':()=>magicRating>=24&&has('Master Caster'),
  'Martial Mastery':()=>weapon>=16||(weapon>=10&&battle>=16),
  'Supreme Martial Mastery':()=>has('Martial Mastery')&&(weapon>=21||(weapon>=15&&battle>=21)),
@@ -52,9 +53,9 @@ for(const [name,v] of Object.entries(c.skills||{})){let t=skillMap.get(name),n=N
  'Master Infiltrator':()=>s('Stealth')>=20,'Fleet of Foot':()=>s('Athletics')>=20,'Specialist Hunter':()=>weapon>=20&&!!c.achievements?.['Specialist Hunter']
  };
  ['I','II','III'].forEach((v,i,a)=>{for(const [prefix,req,fn] of [['Heroic Initiative',[14,16,20],()=>Math.max(weapon,battle)],['Determination',[12,17,21],()=>s('Discipline')],['Heroic Fortune',[1,1,1],()=>c.achievements?.['Heroic Fortune '+v]?1:0]])checks[prefix+' '+v]=()=>fn()>=req[i]&&(!i||has(prefix+' '+a[i-1]));});
- for(let pass=0;pass<4;pass++)for(const n of owned)if(!has(n)&&checks[n]?.()&&(!creation||!exceptional.has(n))&&(!exceptional.has(n)||options.phase==='npc'&&options.canonical===true||!creation&&earned.has(n)))active.push(n);
+ for(let pass=0;pass<8;pass++)for(const n of owned)if(!has(n)&&checks[n]?.()&&(!creation||!exceptional.has(n))&&(!exceptional.has(n)||options.phase==='npc'&&options.canonical===true||!creation&&earned.has(n)))active.push(n);
  for(const n of owned)if(!has(n)){if(checks[n])inactive.push(n);else unresolved.push(n);}
- const pool=prefix=>['I','II','III'].reduce((v,x,i)=>has(prefix+' '+x)?i+1:v,0);
+ const pool=prefix=>(prefix==='Heroic Initiative'?['I','II','III','IV','V','VI']:['I','II','III']).reduce((v,x,i)=>has(prefix+' '+x)?i+1:v,0);
  const spellMap=new Map(rules.rules.filter(x=>x.id.startsWith('spell.')).map(x=>[x.id,x]));const tradition=c.tradition||'none',deity=c.deity||'',known=new Set(c.spells||[]),spells=[];
  if(tradition==='none'&&(Object.keys(arts).length||known.size))errors.push('Magical training requires tradition');
  for(const id of known){const sp=spellMap.get(id);if(!sp){errors.push('Unknown spell '+id);continue}if(tradition==='arcane')spellDP+=sp.arcaneDP;else if(tradition!=='divine')errors.push('Spell requires magical tradition');}
