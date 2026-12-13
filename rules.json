@@ -1,5 +1,5 @@
 {
-  "version": "0.2.38",
+  "version": "0.2.39",
   "rules": [
     {
       "id": "rule.1",
@@ -7095,7 +7095,7 @@
       "category": "Species",
       "name": "Sidhelien renewal",
       "status": "draft",
-      "effect": "Between finite lives memories and identity may persist but learned skills, Arts and skill-dependent talents must not transfer automatically. No cumulative prior-life DP spending budget. Exact reset, inherited traits, bloodline, assets, and renewal timing require design approval; no executable renewal yet."
+      "effect": "GM-approved renewal of a deceased elf unless specifically prevented. Reset incarnation age to 0; retain identity, memories, relationships, personality, locked innate attributes, surviving bloodline, blood powers and intrinsic virtues/flaws. Reset skills, Arts, spells, learned talents, injury and ageing relief. Prior years remain narrative age. Equipment remains world property; domain and succession review required. No development DP before age 6; live renewed characters use current-incarnation earned DP only, with retained actual costs credited separately and unused foundation forfeited. Long Life restarts at maturity. Renewal transition and locked budget implemented; campaign persistence, domain succession and world equipment transfer orchestration pending."
     },
     {
       "id": "recovery.mortal",
