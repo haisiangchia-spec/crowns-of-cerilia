@@ -1,5 +1,5 @@
 {
-  "version": "0.2.4",
+  "version": "0.2.5",
   "rules": [
     {
       "id": "rule.1",
@@ -142,7 +142,7 @@
       "chapter": "personal-magic",
       "category": "Chapter guide",
       "name": "Personal spellcasting",
-      "effect": "Arcane and divine personal magic are limited to the tactical spell scale. Skill and talents govern spell access and Will; full casting and resistance mapping pending.",
+      "effect": "Personal arcane and divine casting use the same mechanics. Relevant Arts determine eligibility and proficiency; Discipline and optional reserve talents determine personal Will. Exact spell mappings and casting ceilings remain pending.",
       "status": "draft"
     },
     {
@@ -166,7 +166,7 @@
       "chapter": "war-magic",
       "category": "Chapter guide",
       "name": "Prepared battlefield rituals",
-      "effect": "Army-level magic uses preparation, ritual eligibility and appropriate external resources; effects may alter strategic outcomes or scenario setup. No unrestricted tactical Will from ley lines. Full spell list pending.",
+      "effect": "Prepared army-scale rituals require learned ritual, Arts, preparation and external power. Arcane draws on mebhaighl in nature or sources; divine draws on focused faith of a congregation. Exact access, costs, thresholds and logistics pending. No external power converts directly to tactical Will.",
       "status": "draft"
     },
     {
@@ -182,7 +182,7 @@
       "chapter": "realm-magic",
       "category": "Chapter guide",
       "name": "Realm spells and ley lines",
-      "effect": "True arcane and divine realm magic operates via eligible holdings, resources and regency; ley lines support source networks. Spell costs, casting and countermeasures pending.",
+      "effect": "Realm magic requires learned realm spell, eligible Arts, regency and appropriate holdings. Arcane uses sources and ley lines to channel mebhaighl; divine uses temple holdings and focused faith. RP channels and controls power, not its literal source. Exact spell costs and procedures pending.",
       "status": "draft"
     },
     {
@@ -626,7 +626,7 @@
       "chapter": "personal-magic",
       "category": "Calibration finding",
       "name": "Personal magic budget test",
-      "effect": "Candidate finite Will from Arcane or Divine Magic: skill 10–12 gives 2; 13–15 gives 3; 16–18 gives 4; 19–21 gives 5; 22–23 gives 6; 24–25 gives 7. Costs use unified DP formula. Discipline-based Will and magic-based Will do not stack by default; use higher pool. Equipment recurring Will separate. Repertoire, spell costs and casting values pending.",
+      "effect": "Candidate: Discipline and Determination talents provide shared personal Will as for noncasters. Learned reserve talents can additionally establish a finite magical pool based on strongest eligible learned personal spell Art total: 8–11 gives 2; 12–15 gives 3; 16–19 gives 4; 20–23 gives 5; 24–27 gives 6; 28+ gives 7. Use higher of Discipline pool and purchased magical pool, not sum. No pool from Arts alone; reserve prices and thresholds are draft. Equipment recurring Will separate.",
       "status": "draft"
     },
     {
@@ -642,8 +642,8 @@
       "chapter": "magic",
       "category": "Magic architecture",
       "name": "Arts and learned spells",
-      "effect": "Draft replaces spell-only advancement with five Techniques and ten Forms. Arts are separately purchased ratings, not attributes. A spell combines Technique and Form; spontaneous roleplay uses Arts, learned spells cost DP, tactical manifestations use defined MESBG powers. Arcane/Divine Magic retained provisionally as casting control and personal Will, not a substitute for Arts. Divine Arts use separate tradition-specific ratings and deity permission. No automatic tactical effect from Arts alone.",
-      "status": "draft"
+      "effect": "Five Techniques and ten Forms are the sole personal casting competencies. No general Arcane Magic or Divine Magic skill. Arts and learned spells cost DP. Each spell uses a Technique and Form; spontaneous roleplay and learned spells derive reliability from the relevant Arts. Tactical manifestations require a learned spell and verified MESBG mapping. Divine and arcane traditions share personal-scale resolution; eligibility and permitted Arts/effects differ.",
+      "status": "working"
     },
     {
       "id": "art.creo",
@@ -653,7 +653,9 @@
       "effect": "Create or restore",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Shared"
     },
     {
       "id": "art.intellego",
@@ -663,7 +665,9 @@
       "effect": "Perceive or understand",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Shared"
     },
     {
       "id": "art.muto",
@@ -673,7 +677,9 @@
       "effect": "Transform",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Restricted by deity"
     },
     {
       "id": "art.perdo",
@@ -683,7 +689,9 @@
       "effect": "Destroy or diminish",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Shared"
     },
     {
       "id": "art.rego",
@@ -693,7 +701,9 @@
       "effect": "Control or direct",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Shared"
     },
     {
       "id": "art.animal",
@@ -703,7 +713,9 @@
       "effect": "Animals",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Patron-dependent"
     },
     {
       "id": "art.aquam",
@@ -713,7 +725,9 @@
       "effect": "Liquids",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Patron-dependent"
     },
     {
       "id": "art.auram",
@@ -723,7 +737,9 @@
       "effect": "Air and weather",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Patron-dependent"
     },
     {
       "id": "art.corpus",
@@ -733,7 +749,9 @@
       "effect": "Humanoid bodies",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Shared"
     },
     {
       "id": "art.herbam",
@@ -743,7 +761,9 @@
       "effect": "Plants",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Patron-dependent"
     },
     {
       "id": "art.ignem",
@@ -753,7 +773,9 @@
       "effect": "Fire, light and heat",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Patron-dependent"
     },
     {
       "id": "art.imaginem",
@@ -763,7 +785,9 @@
       "effect": "Sensory impressions",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Restricted by deity"
     },
     {
       "id": "art.mentem",
@@ -773,7 +797,9 @@
       "effect": "Minds",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Shared"
     },
     {
       "id": "art.terram",
@@ -783,7 +809,9 @@
       "effect": "Earth and metal",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Patron-dependent"
     },
     {
       "id": "art.vim",
@@ -793,14 +821,16 @@
       "effect": "Magic and supernatural forces",
       "status": "draft",
       "costFormula": "C(L)=floor(L(L+1)/10)",
-      "prerequisite": "Eligible magical tradition; INT-based cap"
+      "prerequisite": "Eligible magical tradition; INT-based cap",
+      "arcane": "Available subject to tradition and spell eligibility",
+      "divine": "Shared; divine applications"
     },
     {
       "id": "magic.arts-cost",
       "chapter": "magic",
       "category": "Development",
       "name": "Arts cost and capacity",
-      "effect": "Arts use the same cumulative DP formula as skills; each learned Art has rating 1 or higher, training requires caster eligibility. Individual Art cap = effective contextual INT +5. Arts combination score = Technique + Form. Draft spell minimum is the listed combined score and each Art at least 1. Zero-cost low ratings do not confer magical eligibility.",
+      "effect": "Arts use the unified cumulative DP formula; individual Art cap = contextual INT +5. Combined Art score = Technique + Form. Each Art must be learned and at least 1; a zero-cost rating is not automatically learned. Each spell requires its complexity and tradition permission. Arcane and divine training are distinct traditions; no duplicate purchase for the same Art within a single tradition.",
       "status": "draft"
     },
     {
@@ -808,7 +838,7 @@
       "chapter": "roleplay",
       "category": "Magic resolution",
       "name": "Spontaneous roleplaying magic",
-      "effect": "Draft: GM assigns effect complexity 4 (minor), 8 (modest), 12 (demanding), 16 (major personal). Require combined Arts >= complexity; roll D20 under min(20, Arcane or Divine Magic, combined Arts minus complexity + 10), applying normal RPG difficulty. Learned spells instead roll under casting skill, subject to ordinary modifiers and prerequisites. Costs and fatigue/recovery require calibration. No spontaneous tactical attack, combat buff, free healing or army effect via roleplay loophole.",
+      "effect": "Draft D20 model: margin = Technique + Form − effect complexity. Require margin >=0 and both Arts learned. Spontaneous target = clamp(10 + margin,0,20); learned target = clamp(15 + margin,0,20). Apply relevant ordinary RPG modifiers before clamp. Trivial 2, minor 4, modest 8, demanding 12, major personal 16. No general casting skill. Resource/fatigue costs pending; no spontaneous tactical attack or buff, free healing, or army effect via roleplay loophole.",
       "status": "draft"
     },
     {
@@ -816,7 +846,7 @@
       "chapter": "magic",
       "category": "Spell acquisition",
       "name": "Learned spells",
-      "effect": "Learn individual formulaic spells with DP after meeting Arts and tradition prerequisites. Candidate cost = max(1,ceil(complexity/2)); no extra tactical talent purchase if spell already has a tactical mapping. Learned non-tactical spells are useful for reliable investigation, travel, craft and social effects; no automatic battlefield value. Spell-specific mastery talents optional.",
+      "effect": "Learn individual spells with DP after meeting Art and tradition prerequisites. Candidate cost = max(1,ceil(complexity/2)). Learned spells add +5 to the spontaneous roleplay target before clamp, and unlock their explicitly mapped tactical manifestation without a second purchase. Noncombat spells remain valuable. Optional spell mastery talents.",
       "status": "draft"
     },
     {
@@ -824,7 +854,7 @@
       "chapter": "personal-magic",
       "category": "Tactical resolution",
       "name": "Tactical spell manifestations",
-      "effect": "Only explicitly learned spells with a verified tactical mapping enter MESBG profile. Use native casting, range, resistance, duration and effect rules. Casting value and range are profile-specific; starter candidate 5+ with verified conservative range, improvements require calibration. Arts do not increase damage, area or range automatically. One attempt per activation per normal rules. Personal Will shared with resistance; no free reset when switching modes.",
+      "effect": "Only explicitly learned eligible spells with verified MESBG mapping enter the tactical profile. Native casting, range, resistance, duration and effects. Draft casting value: 5+ at margin 0–3, 4+ at 4–7, 3+ at 8+, always limited by the verified source power/profile range of casting values; no automatic effect or range improvement. Personal Will is shared across spells and resistance. One attempt per activation subject to native rules. No free reset on mode switch.",
       "status": "draft"
     },
     {
@@ -832,7 +862,7 @@
       "chapter": "magic",
       "category": "Setting boundary",
       "name": "Lesser and true magic",
-      "effect": "Lesser magicians and priests may use eligible personal-scale manifestations; allowing destructive lesser magic is a deliberate Birthright adaptation. True arcane magic requires appropriate bloodline or elven eligibility; realm casting additionally requires eligible regency and holdings. Divine powers require ordination and deity permission. Arts alone never unlock greater rituals, realm spells or blood powers.",
+      "effect": "Lesser magicians, true wizards and priests share personal resolution; available Arts and spell permissions vary by tradition. Limited destructive lesser magic is a deliberate setting adaptation. Greater arcane magic requires appropriate true-magic eligibility; divine greater magic requires ordination, deity permission and applicable bloodline eligibility for realm magic. Arts alone never unlock greater rituals, realm spells or blood powers.",
       "status": "draft"
     },
     {
@@ -1164,6 +1194,23 @@
       "tactical": "Black Dart",
       "castingValue": "Pending profile calibration",
       "range": "Pending profile calibration"
+    },
+    {
+      "id": "magic.tradition-access",
+      "chapter": "magic",
+      "category": "Tradition",
+      "name": "Art access matrix",
+      "effect": "Draft access: all fifteen Arts available to true arcane casters subject to specific spell and lesser-magic limits. Divine: Creo, Intellego, Perdo, Rego, Corpus, Mentem, Vim shared; Muto and Imaginem restricted to appropriate deity; Animal, Aquam, Auram, Herbam, Ignem, Terram patron-dependent. Shared Arts do not imply identical spell permissions. No holding or congregation check for ordinary personal spells.",
+      "status": "draft"
+    },
+    {
+      "id": "magic.external-power",
+      "chapter": "realm-magic",
+      "category": "Power sources",
+      "name": "Personal versus external power",
+      "effect": "Personal-scale magic uses personal arcane aptitude or faith with common mechanics, no required local source or congregation. Strategic magic beyond personal capacity uses nature/mebhaighl (arcane) or gathered worshippers/focused faith (divine). Realm spells require appropriate holdings, access and RP/GB where applicable. Source: Birthright.net BRCS realm magic (later adaptation, not original 2e authority).",
+      "status": "working",
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_seven/Realm_magic/Realm_spells"
     }
   ],
   "skills": [
@@ -1923,26 +1970,6 @@
         "INT",
         "DEX",
         "CON"
-      ],
-      "status": "draft",
-      "chapter": "skills"
-    },
-    {
-      "id": "skill.arcane-magic",
-      "name": "Arcane Magic",
-      "category": "Magic",
-      "attributes": [
-        "INT"
-      ],
-      "status": "draft",
-      "chapter": "skills"
-    },
-    {
-      "id": "skill.divine-magic",
-      "name": "Divine Magic",
-      "category": "Magic",
-      "attributes": [
-        "INT"
       ],
       "status": "draft",
       "chapter": "skills"
@@ -3097,8 +3124,8 @@
       "id": "talent.mastered-spell",
       "name": "Mastered Spell",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
+      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -3107,8 +3134,8 @@
       "id": "talent.expanded-reserves",
       "name": "Expanded Reserves",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
+      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -3117,8 +3144,8 @@
       "id": "talent.greater-reserves",
       "name": "Greater Reserves",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
+      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -3127,8 +3154,8 @@
       "id": "talent.master-caster",
       "name": "Master Caster",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
+      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -3137,8 +3164,8 @@
       "id": "talent.legendary-caster",
       "name": "Legendary Caster",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
+      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -4598,7 +4625,7 @@
       "verification": "Profile identified in 2025 source index; numerical profile not retrieved.",
       "status": "pending",
       "candidateSkills": [
-        "Divine Magic",
+        "Divine Arts (spell-specific)",
         "Discipline",
         "Theology"
       ],
@@ -4615,7 +4642,7 @@
       "verification": "Staff of Power recurring Will effect indexed; complete profile not retrieved.",
       "status": "pending",
       "candidateSkills": [
-        "Arcane Magic",
+        "Arcane Arts (spell-specific)",
         "Discipline"
       ],
       "limitations": "Separate recurring equipment Will from finite personal pool. Upper tactical benchmark, not typical human.",
@@ -4631,7 +4658,7 @@
       "verification": "Army-level reroll condition indexed; individual profile not retrieved.",
       "status": "pending",
       "candidateSkills": [
-        "Arcane Magic",
+        "Arcane Arts (spell-specific)",
         "Discipline"
       ],
       "limitations": "Separate army-list effects from innate casting talents.",
@@ -4647,7 +4674,7 @@
       "verification": "No current-edition profile verified.",
       "status": "pending",
       "candidateSkills": [
-        "Arcane Magic"
+        "Arcane Arts (spell-specific)"
       ],
       "limitations": "Supernatural creature benchmark; species and innate powers, not normal human DP.",
       "totalDP": null
@@ -4662,7 +4689,7 @@
       "verification": "Official legacy PDF search snippet only; full profile and page image not verified.",
       "status": "pending",
       "candidateSkills": [
-        "Arcane Magic"
+        "Arcane Arts (spell-specific)"
       ],
       "limitations": "Exceptional supernatural Will and persistence; do not generalize to mortal magicians. Legacy reference separated from core profiles.",
       "totalDP": null
