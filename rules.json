@@ -1,5 +1,5 @@
 {
-  "version": "0.2.27",
+  "version": "0.2.28",
   "rules": [
     {
       "id": "rule.1",
@@ -6480,6 +6480,14 @@
       "name": "Injury-adjusted tactical profile",
       "status": "working",
       "effect": "Recalculate tactical characteristics, casting values and active talent prerequisites from temporarily reduced effective skills. Permanent skill ratings, learned Arts and DP costs unchanged. Mortal/dead not combat eligible. Temporary and lasting penalties use strongest applicable penalty. Tactical combat integration and campaign persistence pending."
+    },
+    {
+      "id": "recovery.natural-mortality",
+      "chapter": "recovery",
+      "category": "Mortality",
+      "name": "Seasonal natural mortality",
+      "status": "working",
+      "effect": "After onset of age decline (biological age human/elf/half-elf/halfling 40, orc 28, dwarf 55), make one separate D20 check each season against lowest effective ordinary attribute STR/DEX/CON/INT/APP; exclude BLD. Apply strongest current wound or persistent injury penalty globally for mortality (-5 moderate or persistent flaw, -10 serious), clamp target 0–20. Roll at least 10 above target means natural death; lesser failure has no additional effect. No treatment or activity modifier on this separate check. Resolve immediate mortal wound first; seasonal mortality uses pre-seasonal-recovery wound status, then surviving characters resolve recovery. Duplicate check rejected. Death blocks combat. Long Life delays onset by biological age. No change to other check fumble conventions; campaign orchestration and succession pending."
     }
   ],
   "skills": [
