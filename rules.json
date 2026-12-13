@@ -1,5 +1,5 @@
 {
-  "version": "0.2.34",
+  "version": "0.2.35",
   "rules": [
     {
       "id": "rule.1",
@@ -7129,7 +7129,7 @@
       "category": "Treatment",
       "name": "Medical and magical recovery support",
       "status": "draft",
-      "effect": "Provisional care +5 or +10, highest medical/magic nonstacking, GM approved. Uncapped modified CON uses shared Pendragon D20 resolver, including critical bonus above 20. Actual treatment procedures pending. Negative modified CON expands the fumble range using the shared resolver."
+      "effect": "Provisional care +5 or +10, highest medical/magic nonstacking, GM approved. Uncapped modified CON uses shared Pendragon D20 resolver, including critical bonus above 20. Actual treatment procedures pending. Negative modified CON cannot succeed but fumbles only on natural 20."
     },
     {
       "id": "recovery.persistent-flaws",
@@ -7153,7 +7153,7 @@
       "category": "Mortality",
       "name": "Annual natural mortality",
       "status": "working",
-      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest unfloored age-adjusted STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending. Late-life curves ensure even exceptional innate ratings eventually have failure and fumble exposure. Negative modified targets expand the fatal fumble range by one die face per point below zero; ordinary targets 0–19 retain 5% fumble chance. Do not clamp the ageing-adjusted attribute or final mortality target to zero; previous temporary rejuvenation is excluded. At target -19 or lower death is certain."
+      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest unfloored age-adjusted STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending. Late-life curves ensure even exceptional innate ratings eventually have failure and fumble exposure. All targets below 20 have a flat 5% fatal fumble chance, including negative targets. Do not clamp the ageing-adjusted attribute or final mortality target to zero; previous temporary rejuvenation is excluded. At target zero or below rejuvenation is impossible; natural death remains 5% per annual check."
     },
     {
       "id": "roleplay.d20-resolution",
@@ -7161,7 +7161,7 @@
       "category": "Core resolution",
       "name": "Unified Pendragon D20 resolution",
       "status": "working",
-      "effect": "Use modified target including situational modifiers. Target 1–19: roll below success, equal critical, natural 20 fumble. Target >=20: add excess above 20 to die, cap adjusted roll at 20; 20 critical, otherwise success. Target <=0: no success; fumble on natural roll >= max(1,20+target), otherwise failure. Each point below zero adds 5 percentage points to fumble chance, capped at 100%. Negative-target extension is a Cerilian house rule. Shared resolver used for recovery and mortality; other RPG checks should call it. Annual experience improvement is separate.",
+      "effect": "Use modified target including situational modifiers. Target 1–19: roll below success, equal critical, natural 20 fumble. Target >=20: add excess above 20 to die, cap adjusted roll at 20; 20 critical, otherwise success. Target <=0: no success, natural 20 fumble, all other rolls failure. Maximum fumble probability 5% per D20 check regardless of negative target. Shared resolver used for recovery and mortality; other RPG checks should call it. Annual experience improvement is separate.",
       "source": "https://www.chaosium.com/pendragon-core-rulebook-hardcover/"
     }
   ],
