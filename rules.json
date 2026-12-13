@@ -1,5 +1,5 @@
 {
-  "version": "0.2.8",
+  "version": "0.2.9",
   "rules": [
     {
       "id": "rule.1",
@@ -880,7 +880,15 @@
       "range": null,
       "arcaneDP": 2,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "fire",
+      "divineMajor": [
+        "Laerme",
+        "Avani"
+      ],
+      "divineMinor": [
+        "Sera"
+      ]
     },
     {
       "id": "spell.fireball",
@@ -897,7 +905,12 @@
       "range": "Pending profile calibration",
       "arcaneDP": 4,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "fire",
+      "divineMajor": [
+        "Laerme"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.lantern",
@@ -914,7 +927,16 @@
       "range": "Pending profile calibration",
       "arcaneDP": 4,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "light",
+      "divineMajor": [
+        "Avani",
+        "Ruornil",
+        "Haelyn"
+      ],
+      "divineMinor": [
+        "Nesirie"
+      ]
     },
     {
       "id": "spell.extinguish",
@@ -931,7 +953,13 @@
       "range": null,
       "arcaneDP": 2,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "fire",
+      "divineMajor": [
+        "Laerme",
+        "Kriesha"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.find-water",
@@ -948,7 +976,16 @@
       "range": null,
       "arcaneDP": 4,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "travel",
+      "divineMajor": [
+        "Nesirie",
+        "Erik",
+        "Sera"
+      ],
+      "divineMinor": [
+        "Haelyn"
+      ]
     },
     {
       "id": "spell.read-trace",
@@ -965,7 +1002,13 @@
       "range": null,
       "arcaneDP": 4,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "magic",
+      "divineMajor": [
+        "Ruornil",
+        "Avani"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.mend",
@@ -982,7 +1025,13 @@
       "range": null,
       "arcaneDP": 4,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "craft",
+      "divineMajor": [
+        "Erik",
+        "Laerme"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.voice",
@@ -999,7 +1048,13 @@
       "range": null,
       "arcaneDP": 4,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle",
+        "Laerme"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.conceal",
@@ -1016,7 +1071,13 @@
       "range": null,
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "illusion",
+      "divineMajor": [
+        "Eloéle",
+        "Ruornil"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.calm",
@@ -1033,7 +1094,15 @@
       "range": null,
       "arcaneDP": 4,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "animals",
+      "divineMajor": [
+        "Erik",
+        "Nesirie"
+      ],
+      "divineMinor": [
+        "Sera"
+      ]
     },
     {
       "id": "spell.binding",
@@ -1050,7 +1119,14 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "restraint",
+      "divineMajor": [
+        "Haelyn",
+        "Belinik",
+        "Kriesha"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.command",
@@ -1067,7 +1143,13 @@
       "range": "Pending profile calibration",
       "arcaneDP": 8,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "authority",
+      "divineMajor": [
+        "Haelyn",
+        "Belinik"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.heal",
@@ -1084,7 +1166,13 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "healing",
+      "divineMajor": [
+        "Nesirie",
+        "Haelyn"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.ward",
@@ -1101,7 +1189,16 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "protection",
+      "divineMajor": [
+        "Haelyn",
+        "Nesirie",
+        "Ruornil",
+        "Avani",
+        "Kriesha"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.counter",
@@ -1118,7 +1215,13 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "magic",
+      "divineMajor": [
+        "Ruornil",
+        "Avani"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.wind",
@@ -1135,7 +1238,13 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "storm",
+      "divineMajor": [
+        "Cuiraécen",
+        "Nesirie"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.blast",
@@ -1152,7 +1261,12 @@
       "range": "Pending profile calibration",
       "arcaneDP": 8,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "storm",
+      "divineMajor": [
+        "Cuiraécen"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.vines",
@@ -1169,7 +1283,12 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "nature",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.courage",
@@ -1186,7 +1305,13 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "courage",
+      "divineMajor": [
+        "Haelyn",
+        "Cuiraécen"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.fear",
@@ -1203,7 +1328,13 @@
       "range": "Pending profile calibration",
       "arcaneDP": 6,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "terror",
+      "divineMajor": [
+        "Belinik",
+        "Kriesha"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.stone",
@@ -1220,7 +1351,12 @@
       "range": "Pending profile calibration",
       "arcaneDP": 8,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "earth",
+      "divineMajor": [
+        "Erik"
+      ],
+      "divineMinor": []
     },
     {
       "id": "spell.dart",
@@ -1237,7 +1373,13 @@
       "range": "Pending profile calibration",
       "arcaneDP": 8,
       "divineDP": 0,
-      "divinePermission": "Pending deity sphere audit; zero cost does not imply access"
+      "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
+      "sphere": "suffering",
+      "divineMajor": [
+        "Belinik",
+        "Kriesha"
+      ],
+      "divineMinor": []
     },
     {
       "id": "magic.tradition-access",
@@ -1582,7 +1724,14 @@
         "Valorous",
         "Honest"
       ],
-      "optional": "Merciful"
+      "optional": "Merciful",
+      "portfolio": [
+        "justice",
+        "war",
+        "protection",
+        "courage"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.cuiraecen",
@@ -1596,7 +1745,13 @@
         "Energetic",
         "Reckless"
       ],
-      "optional": "Honest"
+      "optional": "Honest",
+      "portfolio": [
+        "war",
+        "storm",
+        "courage"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.nesirie",
@@ -1610,7 +1765,14 @@
         "Forgiving",
         "Generous"
       ],
-      "optional": "Pious"
+      "optional": "Pious",
+      "portfolio": [
+        "healing",
+        "sea",
+        "protection",
+        "mercy"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.erik",
@@ -1624,7 +1786,13 @@
         "Prudent",
         "Energetic"
       ],
-      "optional": "Pious"
+      "optional": "Pious",
+      "portfolio": [
+        "nature",
+        "animals",
+        "earth"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.avani",
@@ -1638,7 +1806,14 @@
         "Prudent",
         "Temperate"
       ],
-      "optional": "Pious"
+      "optional": "Pious",
+      "portfolio": [
+        "sun",
+        "knowledge",
+        "magic",
+        "justice"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.sera",
@@ -1652,7 +1827,13 @@
         "Energetic",
         "Generous"
       ],
-      "optional": "Suspicious"
+      "optional": "Suspicious",
+      "portfolio": [
+        "luck",
+        "trade",
+        "travel"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.eloele",
@@ -1666,7 +1847,13 @@
         "Suspicious",
         "Prudent"
       ],
-      "optional": "Modest"
+      "optional": "Modest",
+      "portfolio": [
+        "illusion",
+        "night",
+        "trickery"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.ruornil",
@@ -1680,7 +1867,13 @@
         "Suspicious",
         "Temperate"
       ],
-      "optional": "Pious"
+      "optional": "Pious",
+      "portfolio": [
+        "magic",
+        "knowledge",
+        "moon"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.laerme",
@@ -1694,7 +1887,13 @@
         "Forgiving",
         "Lustful"
       ],
-      "optional": "Merciful"
+      "optional": "Merciful",
+      "portfolio": [
+        "fire",
+        "love",
+        "art"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.belinik",
@@ -1708,7 +1907,13 @@
         "Valorous",
         "Proud"
       ],
-      "optional": "Vengeful"
+      "optional": "Vengeful",
+      "portfolio": [
+        "terror",
+        "war",
+        "strength"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.kriesha",
@@ -1722,7 +1927,13 @@
         "Temperate",
         "Prudent"
       ],
-      "optional": "Suspicious"
+      "optional": "Suspicious",
+      "portfolio": [
+        "winter",
+        "suffering",
+        "protection"
+      ],
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     },
     {
       "id": "faith.balance",
@@ -1731,6 +1942,23 @@
       "name": "Faith and inspiration balance",
       "effect": "Free divine spells offset by portfolio constraints and situational faith tests. At rating 15, Passion test: 14 ordinary successes, 1 critical, 4 failures, 1 fumble. Gross expected bonus 0.8 Might (and Will for priest); expected suppression 0.2 plus 5% lockout risk, before pool constraints. Trait test: 1 critical and 1 fumble, net zero expected resource change for ratings 1–19 when pool available. No empirical playtest.",
       "status": "draft"
+    },
+    {
+      "id": "magic.portfolio-audit",
+      "chapter": "magic",
+      "category": "Tradition",
+      "name": "Explicit deity spell permissions",
+      "status": "draft",
+      "effect": "Each of 22 spells has major and minor deity grant lists. Default deny; Art knowledge alone cannot grant a forbidden spell. Portfolio mapping is an original adaptation informed by Birthright.net later BRCS deity descriptions, not a verified transcription of the 1997 Book of Priestcraft. Original sphere audit remains pending.",
+      "sourceUrl": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
+    },
+    {
+      "id": "magic.faith-risk-test",
+      "chapter": "personal-magic",
+      "category": "Calibration",
+      "name": "Faith test resource sensitivity",
+      "status": "draft",
+      "effect": "Passion 15: 14 normal successes, 1 critical, 4 failures, 1 fumble. With 4 remaining Will, expected usable Will change is (14+2-4-4)/20=+0.4 before context limitations; Might 2 gives +0.5. A Trait 15 test has +1 on 1 face and -1 on 1 face, expected zero at positive pool. No daily automatic faith checks. These are exact single-test expectations, not encounter simulations."
     }
   ],
   "skills": [
@@ -5213,6 +5441,181 @@
       ],
       "limitations": "Exceptional supernatural Will and persistence; do not generalize to mortal magicians. Legacy reference separated from core profiles.",
       "totalDP": null
+    },
+    {
+      "id": "balance.caster.arcane",
+      "chapter": "profiles",
+      "category": "Caster balance",
+      "name": "Arcane generalist",
+      "status": "draft",
+      "deity": "None",
+      "arts": [
+        "Creo 10",
+        "Rego 10",
+        "Intellego 8",
+        "Ignem 8",
+        "Corpus 8",
+        "Mentem 8",
+        "Vim 8"
+      ],
+      "artDP": 57,
+      "spellDP": 26,
+      "totalDP": 83,
+      "comparisonBudget": 90,
+      "unallocatedDP": 7,
+      "eligibleCombinations": 10,
+      "availableSpells": [
+        "Fireball",
+        "Read the Magical Trace",
+        "Binding Word",
+        "Restoring Touch",
+        "Ward Against Sorcery"
+      ],
+      "tacticalSpells": [
+        "Fireball (Flameburst)",
+        "Binding Word (Transfix)",
+        "Restoring Touch (Renew)",
+        "Ward Against Sorcery (Fortify Spirit)"
+      ],
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+    },
+    {
+      "id": "balance.caster.haelyn",
+      "chapter": "profiles",
+      "category": "Caster balance",
+      "name": "Haelyn protective priest",
+      "status": "draft",
+      "deity": "Haelyn",
+      "arts": [
+        "Creo 12",
+        "Rego 12",
+        "Corpus 12",
+        "Mentem 10",
+        "Vim 10",
+        "Ignem 8"
+      ],
+      "artDP": 74,
+      "spellDP": 0,
+      "totalDP": 74,
+      "comparisonBudget": 90,
+      "unallocatedDP": 16,
+      "eligibleCombinations": 9,
+      "availableSpells": [
+        "Lantern of Day",
+        "Binding Word",
+        "Commanding Word",
+        "Restoring Touch",
+        "Ward Against Sorcery",
+        "Heartening Word"
+      ],
+      "tacticalSpells": [
+        "Lantern of Day (Blinding Light)",
+        "Binding Word (Transfix)",
+        "Commanding Word (Compel)",
+        "Restoring Touch (Renew)",
+        "Ward Against Sorcery (Fortify Spirit)",
+        "Heartening Word (Aura of Command)"
+      ],
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+    },
+    {
+      "id": "balance.caster.nesirie",
+      "chapter": "profiles",
+      "category": "Caster balance",
+      "name": "Nesirie restorative priest",
+      "status": "draft",
+      "deity": "Nesirie",
+      "arts": [
+        "Creo 12",
+        "Rego 10",
+        "Intellego 10",
+        "Corpus 12",
+        "Vim 10",
+        "Aquam 8",
+        "Auram 6"
+      ],
+      "artDP": 74,
+      "spellDP": 0,
+      "totalDP": 74,
+      "comparisonBudget": 90,
+      "unallocatedDP": 16,
+      "eligibleCombinations": 7,
+      "availableSpells": [
+        "Find Water",
+        "Restoring Touch",
+        "Ward Against Sorcery",
+        "Gust of Wind"
+      ],
+      "tacticalSpells": [
+        "Restoring Touch (Renew)",
+        "Ward Against Sorcery (Fortify Spirit)",
+        "Gust of Wind (Call Winds)"
+      ],
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+    },
+    {
+      "id": "balance.caster.cuiraecen",
+      "chapter": "profiles",
+      "category": "Caster balance",
+      "name": "Cuiraécen battle priest",
+      "status": "draft",
+      "deity": "Cuiraécen",
+      "arts": [
+        "Creo 14",
+        "Rego 14",
+        "Auram 12",
+        "Mentem 10"
+      ],
+      "artDP": 68,
+      "spellDP": 0,
+      "totalDP": 68,
+      "comparisonBudget": 90,
+      "unallocatedDP": 22,
+      "eligibleCombinations": 5,
+      "availableSpells": [
+        "Gust of Wind",
+        "Hammer of Air",
+        "Heartening Word"
+      ],
+      "tacticalSpells": [
+        "Gust of Wind (Call Winds)",
+        "Hammer of Air (Sorcerous Blast)",
+        "Heartening Word (Aura of Command)"
+      ],
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
+    },
+    {
+      "id": "balance.caster.ruornil",
+      "chapter": "profiles",
+      "category": "Caster balance",
+      "name": "Ruornil mystical priest",
+      "status": "draft",
+      "deity": "Ruornil",
+      "arts": [
+        "Intellego 12",
+        "Rego 12",
+        "Perdo 10",
+        "Muto 8",
+        "Vim 12",
+        "Imaginem 8"
+      ],
+      "artDP": 70,
+      "spellDP": 0,
+      "totalDP": 70,
+      "comparisonBudget": 90,
+      "unallocatedDP": 20,
+      "eligibleCombinations": 5,
+      "availableSpells": [
+        "Read the Magical Trace",
+        "Veil of Appearance",
+        "Ward Against Sorcery",
+        "Unweave the Spell"
+      ],
+      "tacticalSpells": [
+        "Ward Against Sorcery (Fortify Spirit)",
+        "Unweave the Spell (Foil Magic)"
+      ],
+      "limitations": "Equal budget cap, unallocated DP retained. No complete profile, reserve costs, scenario utility or combat simulation; provisional permissions."
     }
   ],
   "parts": [
