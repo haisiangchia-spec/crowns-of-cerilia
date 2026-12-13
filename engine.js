@@ -9,14 +9,14 @@ const courage=s=>s>=20?4:s>=18?5:s>=15?6:s>=12?7:s>=9?8:s>=6?9:10;
 const intelligence=s=>s>=24?4:s>=19?5:s>=15?6:s>=10?7:s>=6?8:9;
 const keys=['STR','DEX','CON','INT','APP'];
 const ageModifiers=age=>age<6?null:age<10?[-6,-3,-4,-5,-3]:age<13?[-4,-2,-3,-3,-2]:age<16?[-3,-1,-2,-2,-1]:age<18?[-1,0,-1,-1,0]:age<40?[0,0,0,0,0]:age<50?[-1,-1,-1,0,0]:age<60?[-2,-2,-2,0,0]:age<70?[-4,-3,-4,0,0]:age<80?[-5,-4,-5,-1,0]:[-7,-6,-7,-2,-1];
-const backgroundBudget=(age,annual=8)=>Math.max(0,Math.floor(age<18?62*Math.max(0,age-6)/12:62+(age-18)*annual));
-const startingBudget=age=>backgroundBudget(age,8);
+const backgroundBudget=(age,annual=5)=>Math.max(0,Math.floor(age<18?125*Math.max(0,age-6)/12:125+(age-18)*annual));
+const startingBudget=age=>backgroundBudget(age,5);
 const budget=backgroundBudget;
 const melee=['Sword','Axe','Bludgeon','Dagger','Spear','Polearm','Great Weapon','Lance','Brawling'];
 const ranged=['Bow','Crossbow','Throwing'];
 function evaluate(c,rules,options={}){
  const creation=options.phase==='playerCreation';const earned=new Set(options.earnedMilestones||[]);const exceptional=new Set(['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster']);
- const errors=[],warnings=[],age=Number(c.age??18),annual=Number(c.annualDP??8),attrs={},effective={},skills={},ceilings={},arts={},active=[],inactive=[],unresolved=[];
+ const errors=[],warnings=[],age=Number(c.age??18),annual=Number(c.annualDP??5),attrs={},effective={},skills={},ceilings={},arts={},active=[],inactive=[],unresolved=[];
  const mods=ageModifiers(age);if(!Number.isInteger(age)||!mods||age>120)errors.push('Age must be 6–120');if(!Number.isFinite(annual)||annual<0||annual>32)errors.push('Annual DP must be 0–32');
  let origin=0,skillDP=0,artDP=0,talentDP=0,spellDP=0;
  for(const [i,k] of keys.entries()){let n=Number(c.attributes?.[k]??6);if(!Number.isInteger(n)||n<6||n>20)errors.push(k+' must be integer 6–20');attrs[k]=n;origin+=attributeCost(n);effective[k]=Math.max(0,n+(mods?.[i]??0));}
