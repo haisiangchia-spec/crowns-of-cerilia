@@ -1,5 +1,5 @@
 {
-  "version": "0.2.10",
+  "version": "0.2.11",
   "rules": [
     {
       "id": "rule.1",
@@ -3383,6 +3383,30 @@
       "category": "Conversion draft",
       "name": "Intelligence from learned skills",
       "effect": "Highest effective Awareness, Battle or Discipline: 0–5:9+, 6–9:8+, 10–14:7+, 15–18:6+, 19–23:5+, 24+:4+. Candidate for profile calibration; no temporary inspiration changes base Intelligence.",
+      "status": "draft"
+    },
+    {
+      "id": "lab.budget",
+      "chapter": "generation",
+      "category": "Character laboratory",
+      "name": "Experimental lifetime budgets",
+      "effect": "Foundation 100 DP; developmental allowance at age 18 is 70 DP; childhood interpolation from age 6; adult annual allowance selectable 0–32, default 15. Foundation restricts innate attributes and initial BLD, unused foundation available for other purchases. Not final progression or NPC distribution.",
+      "status": "draft"
+    },
+    {
+      "id": "lab.age",
+      "chapter": "progression",
+      "category": "Character laboratory",
+      "name": "Experimental age modifiers",
+      "effect": "Human age modifiers STR/DEX/CON/INT/APP: 6–9 -6/-3/-4/-5/-3; 10–12 -4/-2/-3/-3/-2; 13–15 -3/-1/-2/-2/-1; 16–17 -1/0/-1/-1/0; 18–39 zero; 40–49 -1/-1/-1/0/0; 50–59 -2/-2/-2/0/0; 60–69 -4/-3/-4/0/0; 70–79 -5/-4/-5/-1/0; 80+ -7/-6/-7/-2/-1. Learned ratings retained but effective skills and prerequisite-dependent talents decline. No refund.",
+      "status": "draft"
+    },
+    {
+      "id": "lab.engine",
+      "chapter": "generation",
+      "category": "Character laboratory",
+      "name": "Character calculation laboratory",
+      "effect": "Experimental human record evaluator supports DP, age, skill ceilings, 36 priced martial talents, Arts and spell permissions, Courage/Intelligence, inspiration resource outcomes. Alternative Martial Mastery prerequisites implemented as experiment only. Armour proxy, no species, blood powers, parameterized virtues, reserve talents, ordination checks or verified casting values. Sample records not guaranteed valid. No automatic random character generation or campaign persistence.",
       "status": "draft"
     }
   ],
