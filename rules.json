@@ -1,5 +1,5 @@
 {
-  "version": "0.2.30",
+  "version": "0.2.31",
   "rules": [
     {
       "id": "rule.1",
@@ -6330,7 +6330,7 @@
       "category": "Longevity",
       "name": "Chronological versus biological age",
       "status": "draft",
-      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth modifiers automatic; adult decline stages applied only via annual mortality outcome. Critical reverses one applied stage; failure catches up to eligible biological bracket. No innate agelessness. Chronological age governs DP; renewal pending.",
+      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
     },
     {
@@ -6487,7 +6487,7 @@
       "category": "Mortality",
       "name": "Annual natural mortality",
       "status": "working",
-      "effect": "At year end once biological ageing begins, use lowest effective STR/DEX/CON/INT/APP +10 plus worst annual injury modifier (0/-5/-10). Standard Pendragon D20: fumble death; failure applies current chronological biological-age bracket if not already applied, effective next year; success retains applied stage; critical reverses one applied decline bracket, minimum mature baseline. No chronological age reversal. Older legacy records without stage infer prior age bracket, newly ageing records start at stage zero. No failure-by-10 rule. Record yearly injury history. Annual campaign orchestration pending."
+      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest effective STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending."
     },
     {
       "id": "roleplay.d20-resolution",
