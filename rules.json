@@ -1,5 +1,5 @@
 {
-  "version": "0.2.17",
+  "version": "0.2.18",
   "rules": [
     {
       "id": "rule.1",
@@ -77,7 +77,7 @@
       "id": "rule.10",
       "category": "Time",
       "name": "Seasonal and dynastic play",
-      "effect": "Three monthly rounds per season; annual reckoning for ageing and family. Ordinary background development 5 DP/year after age 18. Active gameplay target 12–20 DP/year, not guaranteed; 4–6 DP per dedicated season remains candidate. No automatic background award during play.",
+      "effect": "Three monthly rounds per season; four seasons per year. Background 5 DP/year. Draft active seasonal awards 0–4 plus approved exceptional bonus up to 2; one primary personal activity. No automatic background awards during play.",
       "status": "working",
       "chapter": "troupe"
     },
@@ -4215,6 +4215,136 @@
           ],
           "meanSpend": 138,
           "meanUnused": 90
+        }
+      ]
+    },
+    {
+      "id": "progression.seasonal",
+      "chapter": "progression",
+      "category": "Development",
+      "name": "Seasonal development awards",
+      "status": "draft",
+      "effect": "One primary personal development activity per season: service 2 DP, practice 3, training/study/research/adventure 4, recovery 0. Completed activity only; training/study/research require approved access. Exceptional approved accomplishment +0–2 DP, never automatic. No duplicate award per season. Institutional monthly actions and delegation remain separate; personal activity commitments must be feasible. DP is general; focus recorded, purchase training requirements and time caps pending.",
+      "rates": {
+        "service": 2,
+        "practice": 3,
+        "training": 4,
+        "study": 4,
+        "research": 4,
+        "adventure": 4,
+        "recovery": 0
+      }
+    },
+    {
+      "id": "progression.annual-personality",
+      "chapter": "progression",
+      "category": "Development",
+      "name": "Annual personality checks",
+      "status": "draft",
+      "effect": "GM-approved check once per Trait pair or directed Passion per annual reckoning. D20 above current rating increases by 1, opposite Trait decreases by 1, max 20. No DP award or purchase. Conflicting checks require GM selection. Annual ledger persistence pending."
+    },
+    {
+      "id": "generation.npc-promotion",
+      "chapter": "generation",
+      "category": "Recruitment",
+      "name": "NPC background experience is not liquid DP",
+      "status": "draft",
+      "effect": "Secondary occupational life skills allocated within age budget; remaining background allowance is unallocated historical experience, not spendable on recruitment. On promotion freeze actual purchased DP as opening allowance; add only earned campaign DP. GM may flesh out omitted historical capabilities before promotion, not award unrestricted retroactive DP."
+    },
+    {
+      "id": "progression.career-test",
+      "chapter": "progression",
+      "category": "Calibration finding",
+      "name": "Seasonal career allowance scenarios",
+      "status": "draft",
+      "effect": "Executed 21-year deterministic activity schedules from age 18. Measures cumulative earned DP only, not skill purchase simulation or encounter outcomes. No background double count.",
+      "career": [
+        {
+          "name": "routine",
+          "annual": 9,
+          "age25": 188,
+          "age39": 314,
+          "ageCaptain": 30
+        },
+        {
+          "name": "mixed",
+          "annual": 14,
+          "age25": 223,
+          "age39": 419,
+          "ageCaptain": 26
+        },
+        {
+          "name": "focused",
+          "annual": 16,
+          "age25": 237,
+          "age39": 461,
+          "ageCaptain": 25
+        },
+        {
+          "name": "exceptional",
+          "annual": 18,
+          "age25": 251,
+          "age39": 503,
+          "ageCaptain": 24
+        },
+        {
+          "name": "injury",
+          "annual": 9,
+          "age25": 188,
+          "age39": 314,
+          "ageCaptain": 30
+        }
+      ],
+      "stats": [
+        {
+          "role": "levy",
+          "meanSpent": 125,
+          "meanUnused": 103
+        },
+        {
+          "role": "infantry",
+          "meanSpent": 165,
+          "meanUnused": 63
+        },
+        {
+          "role": "archer",
+          "meanSpent": 161,
+          "meanUnused": 67
+        },
+        {
+          "role": "captain",
+          "meanSpent": 221,
+          "meanUnused": 7
+        },
+        {
+          "role": "steward",
+          "meanSpent": 199,
+          "meanUnused": 29
+        },
+        {
+          "role": "merchant",
+          "meanSpent": 205,
+          "meanUnused": 24
+        },
+        {
+          "role": "law",
+          "meanSpent": 214,
+          "meanUnused": 15
+        },
+        {
+          "role": "scout",
+          "meanSpent": 209,
+          "meanUnused": 19
+        },
+        {
+          "role": "priest",
+          "meanSpent": 198,
+          "meanUnused": 30
+        },
+        {
+          "role": "wizard",
+          "meanSpent": 205,
+          "meanUnused": 23
         }
       ]
     }
