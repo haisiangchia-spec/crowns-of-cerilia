@@ -1,5 +1,5 @@
 {
-  "version": "0.2.41",
+  "version": "0.2.42",
   "rules": [
     {
       "id": "rule.1",
@@ -7169,6 +7169,14 @@
       "name": "Ordinary career talents and magical development",
       "status": "working",
       "effect": "Established and veteran NPCs may purchase ordinary profession-specific talents only when active prerequisites are met. Casters reserve up to 35% (established) or 50% (veteran/master) of the unused core-template budget for their existing Arts specialisations and compatible arcane spells. Divine access remains governed by deity grants. All spending remains within fixed 5 DP/adult year; no extra DP or automatic exceptional milestones. Unspent DP remains permissible."
+    },
+    {
+      "id": "generation.npc-exceptional-career",
+      "chapter": "generation",
+      "category": "NPC development",
+      "name": "Rare exceptional career achievements",
+      "status": "working",
+      "effect": "After 16 adult years, a seeded exceptional career opportunity has probability min(8%,1.5%+0.15 percentage points per additional adult year). At most one generated achievement; only profession-specific candidates with legal innate aptitude, active prerequisites and sufficient existing DP qualify. Milestones grant eligibility, never DP. The generator returns achievement evidence and explicit earnedMilestones options for re-evaluation and promotion; no automatic player-creation access. Rates are provisional."
     }
   ],
   "skills": [
