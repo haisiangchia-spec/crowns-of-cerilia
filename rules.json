@@ -1,5 +1,5 @@
 {
-  "version": "0.2.19",
+  "version": "0.2.20",
   "rules": [
     {
       "id": "rule.1",
@@ -4734,6 +4734,1158 @@
       "name": "Optional enhanced training",
       "status": "working",
       "effect": "Training not required to spend ordinary DP. Teachers and institutions may provide approved enhanced seasonal development (+1 or +2). Instructor-only bonuses require GM approval; no separate skill experience ledger. Restricted spells and secret knowledge retain access requirements."
+    },
+    {
+      "id": "progression.profile-milestones",
+      "chapter": "progression",
+      "category": "Heroic progression",
+      "name": "Exceptional tactical profile milestones",
+      "status": "draft",
+      "effect": "Learned weapon ratings can rise normally with DP; effective tactical Fight above 5 requires Exceptional Fight milestone for 6 and additionally Legendary Fight milestone for 7. Shoot 2+ requires Exceptional Shoot. No new training requirement. Canonical NPCs may have established milestones. Prevents academy-only legendary tactical profiles."
+    },
+    {
+      "id": "progression.purchase-simulation",
+      "chapter": "progression",
+      "category": "Calibration finding",
+      "name": "Season-by-season career purchase test",
+      "status": "draft",
+      "effect": "Twelve 32-year deterministic scenarios, two starting builds and six activity schedules. Each season actual incremental skill/Art and talent purchases evaluated. Illustrative achievement approvals at 8 and 20 adventure seasons are test assumptions only, never automatic live rules. No mortality, injuries beyond scheduled recovery, realm access constraints or complete spell validation simulated.",
+      "results": [
+        {
+          "scenario": "service",
+          "mode": "knight",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 30,
+              "season": 50,
+              "dp": 236,
+              "profile": {
+                "M": 6,
+                "F": 5,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 2,
+                "W": 2,
+                "C": "8+",
+                "I": "7+",
+                "Might": 2,
+                "Will": 1,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 70,
+          "age39": {
+            "age": 39,
+            "dp": 298,
+            "remaining": 16,
+            "profile": {
+              "M": 6,
+              "F": 5,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 2,
+              "W": 2,
+              "C": "8+",
+              "I": "6+",
+              "Might": 2,
+              "Will": 2,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          },
+          "age50": {
+            "age": 50,
+            "dp": 298,
+            "remaining": 115,
+            "profile": {
+              "M": 6,
+              "F": 5,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 2,
+              "W": 2,
+              "C": "8+",
+              "I": "6+",
+              "Might": 2,
+              "Will": 2,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          }
+        },
+        {
+          "scenario": "service",
+          "mode": "wizard",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 19,
+              "season": 7,
+              "dp": 141,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 4,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 11,
+          "age39": {
+            "age": 39,
+            "dp": 149,
+            "remaining": 165,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 4,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          },
+          "age50": {
+            "age": 50,
+            "dp": 149,
+            "remaining": 264,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 4,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          }
+        },
+        {
+          "scenario": "mixed",
+          "mode": "knight",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 26,
+              "season": 32,
+              "dp": 236,
+              "profile": {
+                "M": 6,
+                "F": 5,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 2,
+                "W": 2,
+                "C": "8+",
+                "I": "7+",
+                "Might": 2,
+                "Will": 1,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 2,
+              "age": 33,
+              "season": 60,
+              "dp": 334,
+              "profile": {
+                "M": 6,
+                "F": 6,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 3,
+                "W": 3,
+                "C": "8+",
+                "I": "6+",
+                "Might": 3,
+                "Will": 2,
+                "Fate": 2
+              },
+              "full": true
+            },
+            {
+              "stage": 3,
+              "age": 37,
+              "season": 78,
+              "dp": 380,
+              "profile": {
+                "M": 6,
+                "F": 7,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 3,
+                "W": 3,
+                "C": "8+",
+                "I": "5+",
+                "Might": 3,
+                "Will": 3,
+                "Fate": 3
+              },
+              "full": true
+            }
+          ],
+          "purchases": 84,
+          "age39": {
+            "age": 39,
+            "dp": 380,
+            "remaining": 39,
+            "profile": {
+              "M": 6,
+              "F": 7,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 3,
+              "W": 3,
+              "C": "8+",
+              "I": "5+",
+              "Might": 3,
+              "Will": 3,
+              "Fate": 3
+            },
+            "stage": 3,
+            "adventures": 21
+          },
+          "age50": {
+            "age": 50,
+            "dp": 380,
+            "remaining": 193,
+            "profile": {
+              "M": 6,
+              "F": 6,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 3,
+              "W": 2,
+              "C": "8+",
+              "I": "5+",
+              "Might": 3,
+              "Will": 2,
+              "Fate": 3
+            },
+            "stage": 3,
+            "adventures": 32
+          }
+        },
+        {
+          "scenario": "mixed",
+          "mode": "wizard",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 19,
+              "season": 5,
+              "dp": 141,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 4,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 2,
+              "age": 25,
+              "season": 30,
+              "dp": 174,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 6,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 3,
+              "age": 37,
+              "season": 78,
+              "dp": 206,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 7,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 18,
+          "age39": {
+            "age": 39,
+            "dp": 206,
+            "remaining": 213,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 21
+          },
+          "age50": {
+            "age": 50,
+            "dp": 206,
+            "remaining": 367,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 32
+          }
+        },
+        {
+          "scenario": "adventure",
+          "mode": "knight",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 25,
+              "season": 28,
+              "dp": 236,
+              "profile": {
+                "M": 6,
+                "F": 5,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 2,
+                "W": 2,
+                "C": "8+",
+                "I": "7+",
+                "Might": 2,
+                "Will": 1,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 2,
+              "age": 31,
+              "season": 53,
+              "dp": 334,
+              "profile": {
+                "M": 6,
+                "F": 6,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 3,
+                "W": 3,
+                "C": "8+",
+                "I": "6+",
+                "Might": 3,
+                "Will": 2,
+                "Fate": 2
+              },
+              "full": true
+            },
+            {
+              "stage": 3,
+              "age": 34,
+              "season": 64,
+              "dp": 380,
+              "profile": {
+                "M": 6,
+                "F": 7,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 3,
+                "W": 3,
+                "C": "8+",
+                "I": "5+",
+                "Might": 3,
+                "Will": 3,
+                "Fate": 3
+              },
+              "full": true
+            }
+          ],
+          "purchases": 84,
+          "age39": {
+            "age": 39,
+            "dp": 380,
+            "remaining": 81,
+            "profile": {
+              "M": 6,
+              "F": 7,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 3,
+              "W": 3,
+              "C": "8+",
+              "I": "5+",
+              "Might": 3,
+              "Will": 3,
+              "Fate": 3
+            },
+            "stage": 3,
+            "adventures": 84
+          },
+          "age50": {
+            "age": 50,
+            "dp": 380,
+            "remaining": 257,
+            "profile": {
+              "M": 6,
+              "F": 6,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 3,
+              "W": 2,
+              "C": "8+",
+              "I": "5+",
+              "Might": 3,
+              "Will": 2,
+              "Fate": 3
+            },
+            "stage": 3,
+            "adventures": 128
+          }
+        },
+        {
+          "scenario": "adventure",
+          "mode": "wizard",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 19,
+              "season": 4,
+              "dp": 141,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 4,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 2,
+              "age": 21,
+              "season": 13,
+              "dp": 174,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 6,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 3,
+              "age": 23,
+              "season": 21,
+              "dp": 206,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 7,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 18,
+          "age39": {
+            "age": 39,
+            "dp": 206,
+            "remaining": 255,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 84
+          },
+          "age50": {
+            "age": 50,
+            "dp": 206,
+            "remaining": 431,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 128
+          }
+        },
+        {
+          "scenario": "academy",
+          "mode": "knight",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 22,
+              "season": 19,
+              "dp": 236,
+              "profile": {
+                "M": 6,
+                "F": 5,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 2,
+                "W": 2,
+                "C": "8+",
+                "I": "7+",
+                "Might": 2,
+                "Will": 1,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 70,
+          "age39": {
+            "age": 39,
+            "dp": 298,
+            "remaining": 331,
+            "profile": {
+              "M": 6,
+              "F": 5,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 2,
+              "W": 2,
+              "C": "8+",
+              "I": "6+",
+              "Might": 2,
+              "Will": 2,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          },
+          "age50": {
+            "age": 50,
+            "dp": 298,
+            "remaining": 595,
+            "profile": {
+              "M": 6,
+              "F": 5,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 2,
+              "W": 2,
+              "C": "8+",
+              "I": "6+",
+              "Might": 2,
+              "Will": 2,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          }
+        },
+        {
+          "scenario": "academy",
+          "mode": "wizard",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 18,
+              "season": 3,
+              "dp": 141,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 4,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 11,
+          "age39": {
+            "age": 39,
+            "dp": 149,
+            "remaining": 480,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 4,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          },
+          "age50": {
+            "age": 50,
+            "dp": 149,
+            "remaining": 744,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 4,
+              "Fate": 0
+            },
+            "stage": 1,
+            "adventures": 0
+          }
+        },
+        {
+          "scenario": "hybrid",
+          "mode": "knight",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 23,
+              "season": 23,
+              "dp": 236,
+              "profile": {
+                "M": 6,
+                "F": 5,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 2,
+                "W": 2,
+                "C": "8+",
+                "I": "7+",
+                "Might": 2,
+                "Will": 1,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 2,
+              "age": 28,
+              "season": 43,
+              "dp": 334,
+              "profile": {
+                "M": 6,
+                "F": 6,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 3,
+                "W": 3,
+                "C": "8+",
+                "I": "6+",
+                "Might": 3,
+                "Will": 2,
+                "Fate": 2
+              },
+              "full": true
+            },
+            {
+              "stage": 3,
+              "age": 31,
+              "season": 52,
+              "dp": 380,
+              "profile": {
+                "M": 6,
+                "F": 7,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 3,
+                "W": 3,
+                "C": "8+",
+                "I": "5+",
+                "Might": 3,
+                "Will": 3,
+                "Fate": 3
+              },
+              "full": true
+            }
+          ],
+          "purchases": 84,
+          "age39": {
+            "age": 39,
+            "dp": 380,
+            "remaining": 165,
+            "profile": {
+              "M": 6,
+              "F": 7,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 3,
+              "W": 3,
+              "C": "8+",
+              "I": "5+",
+              "Might": 3,
+              "Will": 3,
+              "Fate": 3
+            },
+            "stage": 3,
+            "adventures": 42
+          },
+          "age50": {
+            "age": 50,
+            "dp": 380,
+            "remaining": 385,
+            "profile": {
+              "M": 6,
+              "F": 6,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 3,
+              "W": 2,
+              "C": "8+",
+              "I": "5+",
+              "Might": 3,
+              "Will": 2,
+              "Fate": 3
+            },
+            "stage": 3,
+            "adventures": 64
+          }
+        },
+        {
+          "scenario": "hybrid",
+          "mode": "wizard",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 19,
+              "season": 4,
+              "dp": 141,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 4,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 2,
+              "age": 21,
+              "season": 14,
+              "dp": 174,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 6,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 3,
+              "age": 27,
+              "season": 38,
+              "dp": 206,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 7,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 18,
+          "age39": {
+            "age": 39,
+            "dp": 206,
+            "remaining": 339,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 42
+          },
+          "age50": {
+            "age": 50,
+            "dp": 206,
+            "remaining": 559,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 64
+          }
+        },
+        {
+          "scenario": "injury",
+          "mode": "knight",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 30,
+              "season": 51,
+              "dp": 236,
+              "profile": {
+                "M": 6,
+                "F": 5,
+                "Sv": "6+",
+                "S": 4,
+                "D": 3,
+                "A": 2,
+                "W": 2,
+                "C": "8+",
+                "I": "7+",
+                "Might": 2,
+                "Will": 1,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 74,
+          "age39": {
+            "age": 39,
+            "dp": 314,
+            "remaining": 0,
+            "profile": {
+              "M": 6,
+              "F": 6,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 2,
+              "W": 2,
+              "C": "8+",
+              "I": "6+",
+              "Might": 3,
+              "Will": 2,
+              "Fate": 2
+            },
+            "stage": 1,
+            "adventures": 21
+          },
+          "age50": {
+            "age": 50,
+            "dp": 324,
+            "remaining": 89,
+            "profile": {
+              "M": 6,
+              "F": 6,
+              "Sv": "6+",
+              "S": 4,
+              "D": 3,
+              "A": 3,
+              "W": 2,
+              "C": "8+",
+              "I": "6+",
+              "Might": 3,
+              "Will": 2,
+              "Fate": 2
+            },
+            "stage": 1,
+            "adventures": 32
+          }
+        },
+        {
+          "scenario": "injury",
+          "mode": "wizard",
+          "reached": [
+            {
+              "stage": 1,
+              "age": 20,
+              "season": 8,
+              "dp": 141,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 4,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 2,
+              "age": 26,
+              "season": 32,
+              "dp": 174,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 6,
+                "Fate": 0
+              },
+              "full": true
+            },
+            {
+              "stage": 3,
+              "age": 38,
+              "season": 80,
+              "dp": 206,
+              "profile": {
+                "M": 6,
+                "F": 2,
+                "Sv": "6+",
+                "S": 2,
+                "D": 3,
+                "A": 1,
+                "W": 1,
+                "C": "8+",
+                "I": "8+",
+                "Might": 0,
+                "Will": 7,
+                "Fate": 0
+              },
+              "full": true
+            }
+          ],
+          "purchases": 18,
+          "age39": {
+            "age": 39,
+            "dp": 206,
+            "remaining": 108,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 21
+          },
+          "age50": {
+            "age": 50,
+            "dp": 206,
+            "remaining": 207,
+            "profile": {
+              "M": 6,
+              "F": 2,
+              "Sv": "6+",
+              "S": 2,
+              "D": 3,
+              "A": 1,
+              "W": 1,
+              "C": "8+",
+              "I": "8+",
+              "Might": 0,
+              "Will": 7,
+              "Fate": 0
+            },
+            "stage": 3,
+            "adventures": 32
+          }
+        }
+      ]
     }
   ],
   "skills": [
