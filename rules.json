@@ -1,5 +1,5 @@
 {
-  "version": "0.2.15",
+  "version": "0.2.16",
   "rules": [
     {
       "id": "rule.1",
@@ -626,7 +626,7 @@
       "chapter": "personal-magic",
       "category": "Calibration finding",
       "name": "Personal magic budget test",
-      "effect": "Candidate: Discipline and Determination talents provide shared personal Will as for noncasters. Learned reserve talents can additionally establish a finite magical pool based on strongest eligible learned or granted personal spell Art total: 8–11 gives 2; 12–15 gives 3; 16–19 gives 4; 20–23 gives 5; 24–27 gives 6; 28+ gives 7. Use higher of Discipline pool and purchased magical pool, not sum. No pool from Arts alone; reserve prices and thresholds are draft. Equipment recurring Will separate.",
+      "effect": "Six cumulative reserve tiers: Art total 8/12/16/20/24/28, DP 3/5/8/10/15/20, Will 2/3/4/5/6/7. Greater and Legendary tiers gameplay-only. Highest eligible known/granted spell total; shared pool max of magical and Discipline, never sum. Draft prices implemented.",
       "status": "draft"
     },
     {
@@ -3448,6 +3448,22 @@
       "name": "Revised age budget tests",
       "status": "working",
       "effect": "125 at age 18, 230 at age 39, 360 at 65. Executed 15 builds and seven regression assertions. High-potential knight can buy innate potential and limited skills. Attempted full young captain package exceeds budget; Fight 6 and exceptional talent attempts rejected. These are budget and engine tests, not encounter balance. Blood powers, virtues, reserves remain pending."
+    },
+    {
+      "id": "lab.virtues",
+      "chapter": "creation",
+      "category": "Character laboratory",
+      "name": "Contextual virtue implementation",
+      "status": "draft",
+      "effect": "Affinity +2, Legendary Affinity +3 (gameplay milestone), Deficient Aptitude −2 skill ceiling; Puissant +2 RPG check only; Great/Weak Attribute ±1 effective attribute; Magical Prodigy +2 all Art ceilings. Duplicate identical target disallowed; strongest positive and negative contextual modifiers combine. Creation costs only; later GM-awarded changes free, trusted ledger options required. No BLD adjustment."
+    },
+    {
+      "id": "lab.blood-purchase",
+      "chapter": "blood",
+      "category": "Character laboratory",
+      "name": "Blood power purchase validation",
+      "status": "draft",
+      "effect": "Minor 1 BLD/5 DP, Major 10/10, Great 20/20. One tier per power family, multiple different powers allowed. Known tier and derivation required; where canonical mapping missing explicit GM approval required. Great powers temporarily gameplay-gated for starting balance; no effect implemented until verified. Upgrade cost and lineage audit pending."
     }
   ],
   "skills": [
@@ -5398,7 +5414,7 @@
       "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
       "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
-      "status": "pending",
+      "status": "superseded",
       "chapter": "talents"
     },
     {
@@ -5408,7 +5424,7 @@
       "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
       "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
       "dp": null,
-      "status": "pending",
+      "status": "superseded",
       "chapter": "talents"
     },
     {
@@ -5504,6 +5520,82 @@
       "dp": null,
       "status": "pending",
       "chapter": "talents"
+    },
+    {
+      "id": "talent.magical-reserves-i",
+      "name": "Magical Reserves I",
+      "chapter": "talents",
+      "category": "Magic learned",
+      "status": "draft",
+      "dp": 3,
+      "prerequisite": "Eligible personal spell Art total 8",
+      "effect": "Personal Will pool 2",
+      "creationAllowed": true
+    },
+    {
+      "id": "talent.magical-reserves-ii",
+      "name": "Magical Reserves II",
+      "chapter": "talents",
+      "category": "Magic learned",
+      "status": "draft",
+      "dp": 5,
+      "prerequisite": "Eligible personal spell Art total 12; Magical Reserves I",
+      "effect": "Personal Will pool 3",
+      "creationAllowed": true
+    },
+    {
+      "id": "talent.magical-reserves-iii",
+      "name": "Magical Reserves III",
+      "chapter": "talents",
+      "category": "Magic learned",
+      "status": "draft",
+      "dp": 8,
+      "prerequisite": "Eligible personal spell Art total 16; Magical Reserves II",
+      "effect": "Personal Will pool 4",
+      "creationAllowed": true
+    },
+    {
+      "id": "talent.greater-reserves-i",
+      "name": "Greater Reserves I",
+      "chapter": "talents",
+      "category": "Magic learned",
+      "status": "draft",
+      "dp": 10,
+      "prerequisite": "Eligible personal spell Art total 20; Magical Reserves III",
+      "effect": "Personal Will pool 5",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.greater-reserves-ii",
+      "name": "Greater Reserves II",
+      "chapter": "talents",
+      "category": "Magic learned",
+      "status": "draft",
+      "dp": 15,
+      "prerequisite": "Eligible personal spell Art total 24; Greater Reserves I",
+      "effect": "Personal Will pool 6",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.legendary-reserves",
+      "name": "Legendary Reserves",
+      "chapter": "talents",
+      "category": "Magic learned",
+      "status": "draft",
+      "dp": 20,
+      "prerequisite": "Eligible personal spell Art total 28; Greater Reserves II",
+      "effect": "Personal Will pool 7",
+      "creationAllowed": false
+    },
+    {
+      "id": "talent.magical-prodigy",
+      "name": "Magical Prodigy",
+      "chapter": "talents",
+      "category": "Virtue",
+      "status": "draft",
+      "dp": 3,
+      "prerequisite": "None",
+      "effect": "+2 contextual INT for Art ceilings only"
     }
   ],
   "blood": [
