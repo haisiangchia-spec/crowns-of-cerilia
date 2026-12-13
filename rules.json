@@ -1,5 +1,5 @@
 {
-  "version": "0.2.36",
+  "version": "0.2.37",
   "rules": [
     {
       "id": "rule.1",
@@ -7153,7 +7153,7 @@
       "category": "Mortality",
       "name": "Annual natural mortality",
       "status": "working",
-      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest unfloored age-adjusted STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble death; failure full default ageing; success reduce default decline by one bracket for following year only; critical remove all ageing penalties for following year only. Relief expires and never accumulates. Record yearly wound history. No chronological age reversal. Annual campaign orchestration pending. Late-life curves ensure even exceptional innate ratings eventually have failure and fumble exposure. All targets below 20 have a flat 5% fatal fumble chance, including negative targets. Do not clamp the ageing-adjusted attribute or final mortality target to zero; previous temporary rejuvenation is excluded. At target zero or below rejuvenation is impossible; natural death remains 5% per annual check."
+      "effect": "At year end once biological ageing begins, first calculate full default biological-age penalties, ignoring previous annual relief. Roll D20 against lowest unfloored age-adjusted STR/DEX/CON/INT/APP plus worst annual injury modifier (0/-5/-10); no +10. Fumble causes natural death only if the final modified target is 5 or below; otherwise a fumble retains full default ageing without death. Failure retains full default ageing; success reduces default decline by one bracket for the following year only; critical removes all ageing penalties for the following year only. Relief expires and never accumulates. Record yearly wound history, including recovered wounds from that year only. No chronological age reversal. Annual campaign orchestration pending. Targets 6–19 retain a 5% nonfatal fumble chance; targets 20 or above retain standard Pendragon resolution. Targets 5 or below have a 5% fatal fumble chance, including negative targets. Do not clamp the ageing-adjusted attribute or final mortality target to zero. At target zero or below rejuvenation is impossible. Injuries may temporarily enable fatal fumbles but never increase their probability above 5%. No mortality check before racial ageing onset."
     },
     {
       "id": "roleplay.d20-resolution",
