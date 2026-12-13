@@ -1,5 +1,5 @@
 {
-  "version": "0.2.40",
+  "version": "0.2.41",
   "rules": [
     {
       "id": "rule.1",
@@ -7161,6 +7161,14 @@
       "name": "Career development within fixed background DP",
       "status": "working",
       "effect": "Generated NPCs retain exactly 5 DP per adult background year. From six adult years, seeded profession-specific primary and supporting skill development supplements the core template; established, veteran and master stages broaden plausible targets without exceeding innate aptitude or available DP. Retry ordinary template talents when prerequisites are met. No additional DP, automatic exceptional milestones or compulsory budget exhaustion. Unspent background DP is discarded on promotion."
+    },
+    {
+      "id": "generation.npc-career-magic-talents",
+      "chapter": "generation",
+      "category": "NPC development",
+      "name": "Ordinary career talents and magical development",
+      "status": "working",
+      "effect": "Established and veteran NPCs may purchase ordinary profession-specific talents only when active prerequisites are met. Casters reserve up to 35% (established) or 50% (veteran/master) of the unused core-template budget for their existing Arts specialisations and compatible arcane spells. Divine access remains governed by deity grants. All spending remains within fixed 5 DP/adult year; no extra DP or automatic exceptional milestones. Unspent DP remains permissible."
     }
   ],
   "skills": [
