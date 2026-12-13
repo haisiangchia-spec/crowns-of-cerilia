@@ -1,5 +1,5 @@
 {
-  "version": "0.2.20",
+  "version": "0.2.21",
   "rules": [
     {
       "id": "rule.1",
@@ -936,7 +936,8 @@
       ],
       "divineMinor": [
         "Nesirie"
-      ]
+      ],
+      "castingFloor": 2
     },
     {
       "id": "spell.extinguish",
@@ -1126,7 +1127,8 @@
         "Belinik",
         "Kriesha"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 3
     },
     {
       "id": "spell.command",
@@ -1149,7 +1151,8 @@
         "Haelyn",
         "Belinik"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 3
     },
     {
       "id": "spell.heal",
@@ -1172,7 +1175,8 @@
         "Nesirie",
         "Haelyn"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 3
     },
     {
       "id": "spell.ward",
@@ -1198,7 +1202,8 @@
         "Avani",
         "Kriesha"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 3
     },
     {
       "id": "spell.counter",
@@ -1221,7 +1226,8 @@
         "Ruornil",
         "Avani"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 4
     },
     {
       "id": "spell.wind",
@@ -1266,7 +1272,8 @@
       "divineMajor": [
         "Cuiraécen"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 5
     },
     {
       "id": "spell.vines",
@@ -3997,7 +4004,8 @@
         "Theology": 14,
         "Discipline": 12,
         "Medicine": 10,
-        "Leadership": 10
+        "Leadership": 10,
+        "Divine Magic": 12
       },
       "equipment": [
         "gear.clothes",
@@ -4036,7 +4044,8 @@
         "Arcane Lore": 14,
         "Mebhaighl Lore": 12,
         "Discipline": 12,
-        "Scholarship": 10
+        "Scholarship": 10,
+        "Arcane Magic": 12
       },
       "equipment": [
         "gear.clothes",
@@ -4378,7 +4387,9 @@
           "RP": 0,
           "seasons": 1,
           "seats": 2,
-          "upkeepGB": 1
+          "upkeepGB": 1,
+          "externalFeeGB": 0.5,
+          "householdFeeGB": 0.25
         },
         {
           "tier": 2,
@@ -4388,7 +4399,9 @@
           "RP": 3,
           "seasons": 2,
           "seats": 4,
-          "upkeepGB": 2
+          "upkeepGB": 2,
+          "externalFeeGB": 1,
+          "householdFeeGB": 0.5
         },
         {
           "tier": 3,
@@ -4398,7 +4411,9 @@
           "RP": 6,
           "seasons": 3,
           "seats": 6,
-          "upkeepGB": 3
+          "upkeepGB": 3,
+          "externalFeeGB": 2,
+          "householdFeeGB": 1
         }
       ],
       "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
@@ -4432,7 +4447,9 @@
           "RP": 0,
           "seasons": 1,
           "seats": 2,
-          "upkeepGB": 1
+          "upkeepGB": 1,
+          "externalFeeGB": 0.5,
+          "householdFeeGB": 0.25
         },
         {
           "tier": 2,
@@ -4442,7 +4459,9 @@
           "RP": 3,
           "seasons": 2,
           "seats": 4,
-          "upkeepGB": 2
+          "upkeepGB": 2,
+          "externalFeeGB": 1,
+          "householdFeeGB": 0.5
         },
         {
           "tier": 3,
@@ -4452,7 +4471,9 @@
           "RP": 6,
           "seasons": 3,
           "seats": 6,
-          "upkeepGB": 3
+          "upkeepGB": 3,
+          "externalFeeGB": 2,
+          "householdFeeGB": 1
         }
       ],
       "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
@@ -4485,7 +4506,9 @@
           "RP": 0,
           "seasons": 1,
           "seats": 2,
-          "upkeepGB": 1
+          "upkeepGB": 1,
+          "externalFeeGB": 0.5,
+          "householdFeeGB": 0.25
         },
         {
           "tier": 2,
@@ -4495,7 +4518,9 @@
           "RP": 3,
           "seasons": 2,
           "seats": 4,
-          "upkeepGB": 2
+          "upkeepGB": 2,
+          "externalFeeGB": 1,
+          "householdFeeGB": 0.5
         },
         {
           "tier": 3,
@@ -4505,7 +4530,9 @@
           "RP": 6,
           "seasons": 3,
           "seats": 6,
-          "upkeepGB": 3
+          "upkeepGB": 3,
+          "externalFeeGB": 2,
+          "householdFeeGB": 1
         }
       ],
       "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
@@ -4539,7 +4566,9 @@
           "RP": 0,
           "seasons": 1,
           "seats": 2,
-          "upkeepGB": 1
+          "upkeepGB": 1,
+          "externalFeeGB": 0.5,
+          "householdFeeGB": 0.25
         },
         {
           "tier": 2,
@@ -4549,7 +4578,9 @@
           "RP": 3,
           "seasons": 2,
           "seats": 4,
-          "upkeepGB": 2
+          "upkeepGB": 2,
+          "externalFeeGB": 1,
+          "householdFeeGB": 0.5
         },
         {
           "tier": 3,
@@ -4559,7 +4590,9 @@
           "RP": 6,
           "seasons": 3,
           "seats": 6,
-          "upkeepGB": 3
+          "upkeepGB": 3,
+          "externalFeeGB": 2,
+          "householdFeeGB": 1
         }
       ],
       "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
@@ -4592,7 +4625,9 @@
           "RP": 0,
           "seasons": 1,
           "seats": 2,
-          "upkeepGB": 1
+          "upkeepGB": 1,
+          "externalFeeGB": 0.5,
+          "householdFeeGB": 0.25
         },
         {
           "tier": 2,
@@ -4602,7 +4637,9 @@
           "RP": 3,
           "seasons": 2,
           "seats": 4,
-          "upkeepGB": 2
+          "upkeepGB": 2,
+          "externalFeeGB": 1,
+          "householdFeeGB": 0.5
         },
         {
           "tier": 3,
@@ -4612,7 +4649,9 @@
           "RP": 6,
           "seasons": 3,
           "seats": 6,
-          "upkeepGB": 3
+          "upkeepGB": 3,
+          "externalFeeGB": 2,
+          "householdFeeGB": 1
         }
       ],
       "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
@@ -4645,7 +4684,9 @@
           "RP": 0,
           "seasons": 1,
           "seats": 2,
-          "upkeepGB": 1
+          "upkeepGB": 1,
+          "externalFeeGB": 0.5,
+          "householdFeeGB": 0.25
         },
         {
           "tier": 2,
@@ -4655,7 +4696,9 @@
           "RP": 3,
           "seasons": 2,
           "seats": 4,
-          "upkeepGB": 2
+          "upkeepGB": 2,
+          "externalFeeGB": 1,
+          "householdFeeGB": 0.5
         },
         {
           "tier": 3,
@@ -4665,7 +4708,9 @@
           "RP": 6,
           "seasons": 3,
           "seats": 6,
-          "upkeepGB": 3
+          "upkeepGB": 3,
+          "externalFeeGB": 2,
+          "householdFeeGB": 1
         }
       ],
       "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
@@ -4694,7 +4739,9 @@
           "RP": 0,
           "seasons": 1,
           "seats": 2,
-          "upkeepGB": 1
+          "upkeepGB": 1,
+          "externalFeeGB": 0.5,
+          "householdFeeGB": 0.25
         },
         {
           "tier": 2,
@@ -4704,7 +4751,9 @@
           "RP": 3,
           "seasons": 2,
           "seats": 4,
-          "upkeepGB": 2
+          "upkeepGB": 2,
+          "externalFeeGB": 1,
+          "householdFeeGB": 0.5
         },
         {
           "tier": 3,
@@ -4714,7 +4763,9 @@
           "RP": 6,
           "seasons": 3,
           "seats": 6,
-          "upkeepGB": 3
+          "upkeepGB": 3,
+          "externalFeeGB": 2,
+          "householdFeeGB": 1
         }
       ],
       "effect": "Construct or upgrade with Build realm action; staffed, funded facilities provide optional seasonal development access, not automatic DP or elite recruitment."
@@ -5886,6 +5937,22 @@
           }
         }
       ]
+    },
+    {
+      "id": "magic.general-proficiency",
+      "chapter": "magic",
+      "category": "Development",
+      "name": "Arcane and Divine Magic proficiency",
+      "status": "working",
+      "effect": "General Magic skill uses normal DP and INT+5 ceiling. Arts determine spell eligibility; tactical candidate uses worst of general skill, Art margin, and provisional spell floor. Reserves require Magic 8/10/12/15/18/20. Divine granted spells remain free; no discounts to Arts or reserve costs. RPG casting integration and verified per-spell native effects pending."
+    },
+    {
+      "id": "realm.attendance-fees",
+      "chapter": "realm",
+      "category": "Institution economics",
+      "name": "Seasonal attendance fees",
+      "status": "draft",
+      "effect": "Basic/Advanced/Master external fees 0.5/1/2 GB, household fees 0.25/0.5/1 GB. Per-student per-season in addition to upkeep. Seat allocation debits supplied payer balance, household membership determined by GM ledger, no automatic treasury persistence. Fee levels pending full economy calibration."
     }
   ],
   "skills": [
@@ -6731,6 +6798,26 @@
         "APP"
       ],
       "status": "draft",
+      "chapter": "skills"
+    },
+    {
+      "id": "skill.arcane-magic",
+      "name": "Arcane Magic",
+      "category": "Magic",
+      "attributes": [
+        "INT"
+      ],
+      "status": "working",
+      "chapter": "skills"
+    },
+    {
+      "id": "skill.divine-magic",
+      "name": "Divine Magic",
+      "category": "Magic",
+      "attributes": [
+        "INT"
+      ],
+      "status": "working",
       "chapter": "skills"
     }
   ],
@@ -7950,7 +8037,7 @@
       "category": "Magic learned",
       "status": "draft",
       "dp": 3,
-      "prerequisite": "Eligible personal spell Art total 8",
+      "prerequisite": "Eligible personal spell Art total 8; appropriate Magic skill 8",
       "effect": "Personal Will pool 2",
       "creationAllowed": true
     },
@@ -7961,7 +8048,7 @@
       "category": "Magic learned",
       "status": "draft",
       "dp": 5,
-      "prerequisite": "Eligible personal spell Art total 12; Magical Reserves I",
+      "prerequisite": "Eligible personal spell Art total 12; Magical Reserves I; appropriate Magic skill 10",
       "effect": "Personal Will pool 3",
       "creationAllowed": true
     },
@@ -7972,7 +8059,7 @@
       "category": "Magic learned",
       "status": "draft",
       "dp": 8,
-      "prerequisite": "Eligible personal spell Art total 16; Magical Reserves II",
+      "prerequisite": "Eligible personal spell Art total 16; Magical Reserves II; appropriate Magic skill 12",
       "effect": "Personal Will pool 4",
       "creationAllowed": true
     },
@@ -7983,7 +8070,7 @@
       "category": "Magic learned",
       "status": "draft",
       "dp": 10,
-      "prerequisite": "Eligible personal spell Art total 20; Magical Reserves III",
+      "prerequisite": "Eligible personal spell Art total 20; Magical Reserves III; appropriate Magic skill 15",
       "effect": "Personal Will pool 5",
       "creationAllowed": false
     },
@@ -7994,7 +8081,7 @@
       "category": "Magic learned",
       "status": "draft",
       "dp": 15,
-      "prerequisite": "Eligible personal spell Art total 24; Greater Reserves I",
+      "prerequisite": "Eligible personal spell Art total 24; Greater Reserves I; appropriate Magic skill 18",
       "effect": "Personal Will pool 6",
       "creationAllowed": false
     },
@@ -8005,7 +8092,7 @@
       "category": "Magic learned",
       "status": "draft",
       "dp": 20,
-      "prerequisite": "Eligible personal spell Art total 28; Greater Reserves II",
+      "prerequisite": "Eligible personal spell Art total 28; Greater Reserves II; appropriate Magic skill 20",
       "effect": "Personal Will pool 7",
       "creationAllowed": false
     },
@@ -11155,6 +11242,130 @@
       "warnings": [
         "Inactive talents: Supreme Martial Mastery"
       ]
+    },
+    {
+      "id": "benchmark.2024.aragorn-strider",
+      "chapter": "profiles",
+      "category": "MESBG reference audit",
+      "name": "Aragorn Strider",
+      "status": "draft",
+      "points": 160,
+      "special": [
+        "Mighty Hero",
+        "Horse Lord",
+        "Resistant to Magic"
+      ],
+      "equipment": [
+        "Ring of Barahir",
+        "hand-and-a-half weapon"
+      ],
+      "source": "https://mesbgarmybook.com/army/return-of-the-king/",
+      "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
+    },
+    {
+      "id": "benchmark.2024.boromir-captain-of-white-tower",
+      "chapter": "profiles",
+      "category": "MESBG reference audit",
+      "name": "Boromir Captain of White Tower",
+      "status": "draft",
+      "points": 160,
+      "special": [],
+      "equipment": [],
+      "source": "https://mesbgarmybook.com/army/minas-tirith/",
+      "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
+    },
+    {
+      "id": "benchmark.2024.gandalf-grey",
+      "chapter": "profiles",
+      "category": "MESBG reference audit",
+      "name": "Gandalf Grey",
+      "status": "draft",
+      "points": 170,
+      "special": [],
+      "equipment": [
+        "Staff of Power",
+        "Glamdring",
+        "Narya"
+      ],
+      "source": "https://mesbgarmybook.com/army/the-white-council/",
+      "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
+    },
+    {
+      "id": "benchmark.2024.saruman-white",
+      "chapter": "profiles",
+      "category": "MESBG reference audit",
+      "name": "Saruman White",
+      "status": "draft",
+      "points": 170,
+      "special": [
+        "Voice of Curunir",
+        "Consuming Rivalry",
+        "Lord of the Istari"
+      ],
+      "equipment": [
+        "Staff of Power"
+      ],
+      "source": "https://mesbgarmybook.com/army/the-white-council/",
+      "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
+    },
+    {
+      "id": "benchmark.2024.radagast",
+      "chapter": "profiles",
+      "category": "MESBG reference audit",
+      "name": "Radagast",
+      "status": "draft",
+      "points": 145,
+      "special": [
+        "Mountain Dweller",
+        "Stalk Unseen",
+        "Woodland Creature",
+        "Master of Birds"
+      ],
+      "equipment": [
+        "Staff of Power",
+        "Sebastian"
+      ],
+      "source": "https://mesbgarmybook.com/army/the-white-council/",
+      "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
+    },
+    {
+      "id": "benchmark.2024.elrond",
+      "chapter": "profiles",
+      "category": "MESBG reference audit",
+      "name": "Elrond",
+      "status": "draft",
+      "points": 170,
+      "special": [
+        "Expert Rider",
+        "Terror",
+        "Woodland Creature",
+        "Foresight of the Eldar",
+        "Lord of the West"
+      ],
+      "equipment": [
+        "Hadhafang",
+        "Vilya"
+      ],
+      "source": "https://mesbgarmybook.com/army/the-white-council/",
+      "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
+    },
+    {
+      "id": "benchmark.2024.saruman-isengard",
+      "chapter": "profiles",
+      "category": "MESBG reference audit",
+      "name": "Saruman Isengard",
+      "status": "draft",
+      "points": 170,
+      "special": [
+        "Voice of Curunir",
+        "Saruman's Deceit"
+      ],
+      "equipment": [
+        "Staff of Power",
+        "Palantir"
+      ],
+      "source": "https://mesbgarmybook.com/army/army-of-the-white-hand/",
+      "effect": "Reference benchmark only; included wargear not priced as personal DP. Special rule and heroic action conversion not complete."
     }
   ],
   "parts": [
