@@ -1,5 +1,5 @@
 {
-  "version": "0.2.6",
+  "version": "0.2.7",
   "rules": [
     {
       "id": "rule.1",
@@ -1292,6 +1292,440 @@
       "category": "Magic balance",
       "name": "Divine versus arcane validation",
       "effect": "Test paired casters with equal DP and equal personal Will across combat, investigation, travel, diplomacy, recovery and seasonal research. Track eligible spells, successful casts, scenario utility and opportunity costs. Compare restricted divine repertoire against broad arcane spontaneous magic and invention. No empirical playtest yet; tune deity access and spell cost before imposing further restrictions.",
+      "status": "draft"
+    },
+    {
+      "id": "trait.chaste",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Chaste / Lustful",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Chaste",
+        "Lustful"
+      ]
+    },
+    {
+      "id": "trait.energetic",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Energetic / Lazy",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Energetic",
+        "Lazy"
+      ]
+    },
+    {
+      "id": "trait.forgiving",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Forgiving / Vengeful",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Forgiving",
+        "Vengeful"
+      ]
+    },
+    {
+      "id": "trait.generous",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Generous / Selfish",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Generous",
+        "Selfish"
+      ]
+    },
+    {
+      "id": "trait.honest",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Honest / Deceitful",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Honest",
+        "Deceitful"
+      ]
+    },
+    {
+      "id": "trait.just",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Just / Arbitrary",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Just",
+        "Arbitrary"
+      ]
+    },
+    {
+      "id": "trait.merciful",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Merciful / Cruel",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Merciful",
+        "Cruel"
+      ]
+    },
+    {
+      "id": "trait.modest",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Modest / Proud",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Modest",
+        "Proud"
+      ]
+    },
+    {
+      "id": "trait.pious",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Pious / Worldly",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Pious",
+        "Worldly"
+      ]
+    },
+    {
+      "id": "trait.prudent",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Prudent / Reckless",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Prudent",
+        "Reckless"
+      ]
+    },
+    {
+      "id": "trait.temperate",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Temperate / Indulgent",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Temperate",
+        "Indulgent"
+      ]
+    },
+    {
+      "id": "trait.trusting",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Trusting / Suspicious",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Trusting",
+        "Suspicious"
+      ]
+    },
+    {
+      "id": "trait.valorous",
+      "chapter": "creation",
+      "category": "Personality trait",
+      "name": "Valorous / Cowardly",
+      "effect": "Paired ratings sum to 20; baseline 10/10, modified by upbringing and significant conduct. Neither is purchased with professional DP.",
+      "status": "draft",
+      "pair": [
+        "Valorous",
+        "Cowardly"
+      ]
+    },
+    {
+      "id": "passion.love",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Love",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "passion.loyalty",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Loyalty",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "passion.devotion",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Devotion",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "passion.honour",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Honour",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "passion.hate",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Hate",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "passion.fear",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Fear",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "passion.ambition",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Ambition",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "passion.hospitality",
+      "chapter": "creation",
+      "category": "Passion",
+      "name": "Hospitality",
+      "effect": "Rating 1–20; directed passions specify subject. Acquired and developed through narrative and annual checks; not ordinary DP.",
+      "status": "draft"
+    },
+    {
+      "id": "personality.resolution",
+      "chapter": "roleplay",
+      "category": "Personality",
+      "name": "Trait decisions and Passion inspiration",
+      "effect": "GM-approved meaningful crisis or relevant subject, choose relevant Passion and intended action before roll. D20: below rating success, equal critical, above failure, natural 20 fumble if rating below 20. Normal success +5 to one relevant skill or Trait for scene/task, critical +10. Critical Trait test may grant +5 to one subsequent relevant check, not stack. Temporary modifiers never alter skill ceilings or derived profiles. Draft above-20 resolution pending. Failure triggers crisis; fumble also reduces Passion 1. One voluntary inspiration attempt per character per day across all modes (stricter adaptation than Pendragon's per-Passion limit).",
+      "status": "draft",
+      "sourceUrl": "https://pendragonwiki.chaosium.com/rules/traits-and-passions.html"
+    },
+    {
+      "id": "personality.tactical",
+      "chapter": "combat",
+      "category": "Personality",
+      "name": "Contextual heroic inspiration",
+      "effect": "Before relevant action, GM-approved Passion test; success grants 1 temporary context-restricted Might, critical 2, expires end of encounter or when objective ends. One inspiration attempt per character per day across modes. Does not grant Heroic Actions not already known, cannot transfer or replenish pool, no stacking with another inspiration. May modify eligible native rolls or pay known Heroic Action directly serving declared objective. Applies to named characters and individually tracked grogs; mass troops use leader's inspiration only for leader's own actions. Critical Trait test may instead grant 1 restricted Might (same attempt limit); ordinary Trait success no Might. Failure crisis, fumble also -1 Passion. Draft balance.",
+      "status": "draft"
+    },
+    {
+      "id": "personality.crisis",
+      "chapter": "recovery",
+      "category": "Personality",
+      "name": "Passion crisis",
+      "effect": "When failed inspiration or serious narrative reversal occurs, resolve crisis after immediate action: draft failure no bonus and -5 on one directly related RPG check OR tactical character cannot invoke inspiration again (already limited); fumble loses 1 Passion and causes temporary distress, GM adjudicates withdrawal or recovery. No automatic loss of player control for ordinary failure. Detailed crisis table and durations pending.",
+      "status": "draft"
+    },
+    {
+      "id": "personality.progression",
+      "chapter": "progression",
+      "category": "Personality",
+      "name": "Personality development",
+      "effect": "Significant conduct and critical tests award Trait or Passion checks. Annual roll D20 above checked rating increases it by 1 (paired opposite decreases); maximum 20 initially. New passions and exceptional changes granted narratively. No DP purchase. Faith reviews use permanent ratings, not temporary bonuses.",
+      "status": "draft"
+    },
+    {
+      "id": "faith.requirements",
+      "chapter": "magic",
+      "category": "Faith",
+      "name": "Priestly personality requirements",
+      "effect": "Each deity has three core Traits, provisional entry/maintenance minima 13 each and Devotion(deity) 15. At significant breach or seasonal review, if a rating is below threshold or grave conduct violates creed, GM records strained faith. Strained priest retains personal gifts but cannot newly access higher-scale or newly qualified spells until reconciliation. Persistent or severe deliberate breach may suspend granted magic after explicit GM adjudication. One failed personality roll does not revoke magic. Restore by atonement and meeting thresholds; no DP. Free spell grants remain conditional on deity sphere and Arts eligibility.",
+      "status": "draft"
+    },
+    {
+      "id": "faith.haelyn",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Haelyn",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Just",
+        "Valorous",
+        "Honest"
+      ],
+      "optional": "Merciful",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.cuiraecen",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Cuiraécen",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Valorous",
+        "Energetic",
+        "Reckless"
+      ],
+      "optional": "Honest",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.nesirie",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Nesirie",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Merciful",
+        "Forgiving",
+        "Generous"
+      ],
+      "optional": "Pious",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.erik",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Erik",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Temperate",
+        "Prudent",
+        "Energetic"
+      ],
+      "optional": "Pious",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.avani",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Avani",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Honest",
+        "Prudent",
+        "Temperate"
+      ],
+      "optional": "Pious",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.sera",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Sera",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Prudent",
+        "Energetic",
+        "Generous"
+      ],
+      "optional": "Suspicious",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.eloele",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Eloéle",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Deceitful",
+        "Suspicious",
+        "Prudent"
+      ],
+      "optional": "Modest",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.ruornil",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Ruornil",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Prudent",
+        "Suspicious",
+        "Temperate"
+      ],
+      "optional": "Pious",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.laerme",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Laerme",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Generous",
+        "Forgiving",
+        "Lustful"
+      ],
+      "optional": "Merciful",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.belinik",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Belinik",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Cruel",
+        "Valorous",
+        "Proud"
+      ],
+      "optional": "Vengeful",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.kriesha",
+      "chapter": "magic",
+      "category": "Priesthood personality",
+      "name": "Kriesha",
+      "effect": "Proposed personality adaptation inspired by deity portfolio, not canonical numerical requirements. Core Traits >=13; Devotion >=15. Optional sect emphasis may replace one core trait with GM approval.",
+      "status": "draft",
+      "traits": [
+        "Cruel",
+        "Temperate",
+        "Prudent"
+      ],
+      "optional": "Suspicious",
+      "devotionMinimum": 15
+    },
+    {
+      "id": "faith.balance",
+      "chapter": "profiles",
+      "category": "Calibration",
+      "name": "Faith and inspiration balance",
+      "effect": "Free divine spells offset by portfolio constraints and meaningful conduct obligations, not random casting penalties. Passion bonuses available to all characters. Compare equal-DP builds and scenario utility; tactical inspiration test at rating 15 yields expected 0.8 temporary Might before context expiry (14 ordinary successes + 1 critical on D20). No empirical playtest.",
       "status": "draft"
     }
   ],
