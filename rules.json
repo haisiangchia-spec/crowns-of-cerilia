@@ -1,5 +1,5 @@
 {
-  "version": "0.2.53",
+  "version": "0.2.54",
   "rules": [
     {
       "id": "creation.guide",
@@ -7456,6 +7456,14 @@
       "name": "Source-based established NPCs",
       "status": "working",
       "effect": "Convert significant NPCs from Birthright sources, using MESBG tactical comparators for martial characters. Record sources, assumptions and GM approval. Retrospective DP costing ignores routine background allowance as a hard ceiling but retains normal foundation, eligibility and prerequisite rules. Implied adult annual DP is diagnostic, not a restriction."
+    },
+    {
+      "id": "skills.scope",
+      "chapter": "skills",
+      "category": "Skill use",
+      "name": "Skill scope and related abilities",
+      "status": "working",
+      "effect": "Each skill has a distinct scope. Use one relevant skill for a single uncertain action; separate checks only for distinct obstacles. Alternative governing attributes are OR pathways. Broad occupational skills do not replace specific skills. Language, Literacy, Area Lore, Craft and Profession retain a single mechanical rating with narrative scope; priced specialisations deferred."
     }
   ],
   "skills": [
@@ -7468,7 +7476,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight with a one-handed sword; does not cover every bladed weapon."
     },
     {
       "id": "skill.axe",
@@ -7479,7 +7488,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight with a hand axe or battleaxe."
     },
     {
       "id": "skill.bludgeon",
@@ -7490,7 +7500,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight with maces, clubs, hammers and similar one-handed impact weapons."
     },
     {
       "id": "skill.dagger",
@@ -7500,7 +7511,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight with a dagger or similar short blade."
     },
     {
       "id": "skill.spear",
@@ -7511,7 +7523,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight with a spear, including thrusting and supporting formation use."
     },
     {
       "id": "skill.polearm",
@@ -7522,7 +7535,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight with a halberd or other long hafted polearm."
     },
     {
       "id": "skill.great-weapon",
@@ -7532,7 +7546,8 @@
         "STR"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight with weapons whose primary use requires two hands and strength; use the weapon's listed skill."
     },
     {
       "id": "skill.lance",
@@ -7543,7 +7558,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Use a lance from horseback, particularly in a charge."
     },
     {
       "id": "skill.brawling",
@@ -7554,7 +7570,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Fight unarmed, wrestle or grapple."
     },
     {
       "id": "skill.bow",
@@ -7565,7 +7582,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Shoot with a hand-drawn bow."
     },
     {
       "id": "skill.crossbow",
@@ -7576,7 +7594,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Operate and aim a crossbow."
     },
     {
       "id": "skill.throwing",
@@ -7587,7 +7606,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Throw weapons accurately; ordinary lifting or throwing objects uses Athletics."
     },
     {
       "id": "skill.shield",
@@ -7598,7 +7618,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Use a shield defensively and in coordinated formations."
     },
     {
       "id": "skill.riding",
@@ -7608,7 +7629,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Control a mount while travelling or manoeuvring; attacks use the weapon skill."
     },
     {
       "id": "skill.siege-engines",
@@ -7618,7 +7640,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Operate and aim siege machinery; construction and siege planning are separate."
     },
     {
       "id": "skill.battle",
@@ -7628,7 +7651,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Read and direct an immediate battle, recognising formations and local tactical opportunities."
     },
     {
       "id": "skill.athletics",
@@ -7639,7 +7663,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Climb, jump, run, lift and perform feats of physical exertion."
     },
     {
       "id": "skill.endurance",
@@ -7649,7 +7674,8 @@
         "CON"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Sustain exertion and resist physical fatigue or hardship."
     },
     {
       "id": "skill.discipline",
@@ -7659,7 +7685,8 @@
         "CON"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Maintain mental composure, concentration and resolve under pressure."
     },
     {
       "id": "skill.awareness",
@@ -7669,7 +7696,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Notice threats, clues and changes in one's immediate surroundings."
     },
     {
       "id": "skill.stealth",
@@ -7679,7 +7707,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Move quietly, conceal oneself and avoid detection."
     },
     {
       "id": "skill.hunting",
@@ -7690,7 +7719,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Track, stalk and pursue quarry; includes hunting with trained animals."
     },
     {
       "id": "skill.survival",
@@ -7701,7 +7731,8 @@
         "CON"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Find shelter, food and water and endure wilderness conditions."
     },
     {
       "id": "skill.navigation",
@@ -7711,7 +7742,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Determine position, direction and routes by land or water."
     },
     {
       "id": "skill.animal-handling",
@@ -7722,7 +7754,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Handle, calm, train and care for ordinary animals."
     },
     {
       "id": "skill.swimming",
@@ -7733,7 +7766,8 @@
         "CON"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Move and remain afloat in water."
     },
     {
       "id": "skill.boating",
@@ -7744,7 +7778,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Handle small craft, including rowing and river travel."
     },
     {
       "id": "skill.seamanship",
@@ -7755,7 +7790,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Operate and manage a sailing vessel and its crew."
     },
     {
       "id": "skill.first-aid",
@@ -7766,7 +7802,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Provide immediate care for wounds and emergencies; use the recovery rules for results."
     },
     {
       "id": "skill.medicine",
@@ -7776,7 +7813,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Diagnose and treat illness or injury over time; not supernatural healing."
     },
     {
       "id": "skill.legerdemain",
@@ -7786,7 +7824,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Pick pockets, perform sleight of hand and manipulate small mechanisms such as locks."
     },
     {
       "id": "skill.courtesy",
@@ -7797,7 +7836,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Observe etiquette, precedence, manners and local social customs."
     },
     {
       "id": "skill.diplomacy",
@@ -7808,7 +7848,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Negotiate agreements and reconcile competing interests."
     },
     {
       "id": "skill.orate",
@@ -7818,7 +7859,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Address an audience and persuade or inspire through public speech."
     },
     {
       "id": "skill.intrigue",
@@ -7829,7 +7871,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand and manoeuvre within personal or courtly schemes."
     },
     {
       "id": "skill.deception",
@@ -7840,7 +7883,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Mislead through lies, disguises or false representations."
     },
     {
       "id": "skill.intimidation",
@@ -7851,7 +7895,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Coerce through credible threats or displays of authority."
     },
     {
       "id": "skill.folk-ken",
@@ -7862,7 +7907,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Interpret motives, emotions and social behaviour."
     },
     {
       "id": "skill.leadership",
@@ -7873,7 +7919,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Direct and motivate people who are expected to follow one's instructions."
     },
     {
       "id": "skill.romance",
@@ -7883,7 +7930,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Court another person and navigate romantic conventions; cannot compel affection."
     },
     {
       "id": "skill.fashion",
@@ -7894,7 +7942,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Choose and interpret appropriate clothing, appearance and presentation."
     },
     {
       "id": "skill.recognise",
@@ -7904,7 +7953,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Identify a person from appearance, reputation or prior encounters."
     },
     {
       "id": "skill.folk-lore",
@@ -7914,7 +7964,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Recall customary stories, beliefs, festivals and common traditions."
     },
     {
       "id": "skill.performance",
@@ -7925,7 +7976,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Entertain through music, singing, dancing, recitation or acting."
     },
     {
       "id": "skill.composition",
@@ -7935,7 +7987,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Create songs, poems, speeches and other artistic works."
     },
     {
       "id": "skill.gaming",
@@ -7946,7 +7999,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Play games of chance or strategy and understand their conventions."
     },
     {
       "id": "skill.administration",
@@ -7957,7 +8011,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Organise offices, records, personnel and implementation of policy."
     },
     {
       "id": "skill.stewardship",
@@ -7967,7 +8022,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Manage an estate's land, tenants, harvest and domestic resources."
     },
     {
       "id": "skill.law",
@@ -7977,7 +8033,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Interpret legal rights, obligations, procedures and disputes."
     },
     {
       "id": "skill.commerce",
@@ -7988,7 +8045,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Negotiate purchases, sales and commercial arrangements."
     },
     {
       "id": "skill.finance",
@@ -7998,7 +8056,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Manage accounts, credit, budgets and treasury obligations."
     },
     {
       "id": "skill.statecraft",
@@ -8009,7 +8068,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Formulate political policy and understand relations between institutions."
     },
     {
       "id": "skill.espionage",
@@ -8020,7 +8080,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Organise intelligence gathering, agents and covert operations."
     },
     {
       "id": "skill.engineering",
@@ -8031,7 +8092,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Design and oversee construction, machinery and practical works."
     },
     {
       "id": "skill.logistics",
@@ -8041,7 +8103,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Plan movement, provisioning and supply for households or armies."
     },
     {
       "id": "skill.strategy",
@@ -8051,7 +8114,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Plan campaigns, objectives and the disposition of armies over time."
     },
     {
       "id": "skill.siegecraft",
@@ -8061,7 +8125,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Plan the defence, reduction or assault of fortified positions."
     },
     {
       "id": "skill.drill",
@@ -8072,7 +8137,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Train troops in formations, discipline and coordinated manoeuvres."
     },
     {
       "id": "skill.history",
@@ -8082,7 +8148,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Recall recorded events, dynasties and historical circumstances."
     },
     {
       "id": "skill.heraldry",
@@ -8092,7 +8159,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Interpret arms, titles, lineages and heraldic conventions."
     },
     {
       "id": "skill.area-lore",
@@ -8102,7 +8170,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Recall geography, settlements and notable people of a region."
     },
     {
       "id": "skill.language",
@@ -8113,7 +8182,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Communicate in a learned language; record relevant languages in the character's background."
     },
     {
       "id": "skill.literacy",
@@ -8123,7 +8193,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Read and write a known language or script; record relevant scripts in the background."
     },
     {
       "id": "skill.scholarship",
@@ -8133,7 +8204,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Conduct learned research, interpret texts and use scholarly methods."
     },
     {
       "id": "skill.natural-lore",
@@ -8143,7 +8215,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand plants, animals, weather and natural phenomena."
     },
     {
       "id": "skill.theology",
@@ -8153,7 +8226,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand religious doctrine, rites and institutions."
     },
     {
       "id": "skill.arcane-lore",
@@ -8163,7 +8237,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Identify magical traditions, phenomena and theoretical principles."
     },
     {
       "id": "skill.bloodline-lore",
@@ -8173,7 +8248,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand divine descent, blood powers and inheritance."
     },
     {
       "id": "skill.shadow-lore",
@@ -8183,7 +8259,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand the Shadow World, its denizens and supernatural dangers."
     },
     {
       "id": "skill.teaching",
@@ -8194,7 +8271,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Instruct pupils and organise effective learning."
     },
     {
       "id": "skill.craft",
@@ -8205,7 +8283,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Make, maintain or repair goods in a named trade."
     },
     {
       "id": "skill.profession",
@@ -8217,7 +8296,8 @@
         "CON"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Perform the customary duties of a named occupation."
     },
     {
       "id": "skill.ritual-magic",
@@ -8228,7 +8308,8 @@
         "CON"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand and undertake prepared large-scale magical rites when eligible."
     },
     {
       "id": "skill.realm-magic",
@@ -8238,7 +8319,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand and perform realm spellcasting when eligible."
     },
     {
       "id": "skill.mebhaighl-lore",
@@ -8248,7 +8330,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand the land's magical power and the nature of sources."
     },
     {
       "id": "skill.ley-line-craft",
@@ -8258,7 +8341,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Understand and manipulate ley lines under the applicable realm rules."
     },
     {
       "id": "skill.enchantment",
@@ -8269,7 +8353,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Create or analyse enchanted objects under the magic rules."
     },
     {
       "id": "skill.alchemy",
@@ -8280,7 +8365,8 @@
         "DEX"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Prepare and analyse substances, reagents and alchemical products."
     },
     {
       "id": "skill.divination",
@@ -8290,7 +8376,8 @@
         "INT"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Interpret supernatural signs and conduct eligible divinatory practices."
     },
     {
       "id": "skill.investiture",
@@ -8301,7 +8388,8 @@
         "APP"
       ],
       "status": "draft",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Conduct or understand rites transferring divine or political authority."
     },
     {
       "id": "skill.arcane-magic",
@@ -8311,7 +8399,8 @@
         "INT"
       ],
       "status": "working",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Personal arcane casting proficiency; use with the Arts and spell rules."
     },
     {
       "id": "skill.divine-magic",
@@ -8321,7 +8410,8 @@
         "INT"
       ],
       "status": "working",
-      "chapter": "skills"
+      "chapter": "skills",
+      "effect": "Personal divine casting proficiency; use with the Arts and deity permissions."
     }
   ],
   "talents": [
@@ -14826,6 +14916,641 @@
               "Progression, ageing and succession",
               "progression"
             ]
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "intro": "Use skills to resolve uncertain actions in personal adventures and to establish the capabilities available to your household, army and domain. All characters use the same learned ratings and aptitude rules.",
+      "sections": [
+        {
+          "title": "1. Skills and aptitude",
+          "paragraphs": [
+            "Skills measure learned capabilities. Each skill has one or more governing attributes. Buy its learned rating using the DP cost formula. Use the highest eligible attribute, rather than adding the attributes together, to determine the aptitude ceiling. Applicable Virtues and Flaws modify this ceiling.",
+            "The effective rating is the lesser of the learned rating and the current aptitude ceiling. Ageing, injury and other conditions may reduce effectiveness without erasing purchased knowledge. Temporary check bonuses modify the roll target, not learned ratings or derived tactical statistics."
+          ],
+          "formula": "C(n) = floor[n(n + 1)/10]. Skill ceiling = highest eligible attribute + 5, modified by aptitude.",
+          "example": "Sword 17 costs 30 DP. STR 12 and DEX 14 give a ceiling of 19. If the highest effective attribute later falls to 10, effective Sword becomes 15. Improving Sword from 17 to 18 costs 4 DP.",
+          "links": [
+            [
+              "Character creation",
+              "creation"
+            ],
+            [
+              "Talents, Virtues and Flaws",
+              "talents"
+            ]
+          ]
+        },
+        {
+          "title": "2. Making a skill check",
+          "paragraphs": [
+            "The GM calls for a check when the outcome is uncertain and consequential. Select the skill that matches the intended action, apply relevant modifiers to its effective rating and roll a D20. A skill does not grant access to restricted magic, secret knowledge or actions that are impossible in the circumstances.",
+            "Use the same resolution for all ordinary personal skill checks. For targets above 20, add the excess to the die and cap the adjusted result at 20. A modified target of zero or less cannot succeed. Fumbles never exceed a 5% chance. The roleplaying chapter governs opposed checks, assistance and consequences; tactical and realm actions use their own procedures."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Modified target",
+                "Critical",
+                "Success",
+                "Failure",
+                "Fumble"
+              ],
+              "rows": [
+                [
+                  "1–19",
+                  "Roll equals target",
+                  "Roll below target",
+                  "Roll above target, except 20",
+                  "Natural 20"
+                ],
+                [
+                  "20+",
+                  "Adjusted roll 20",
+                  "Other rolls",
+                  "—",
+                  "—"
+                ],
+                [
+                  "0 or less",
+                  "—",
+                  "—",
+                  "1–19",
+                  "Natural 20"
+                ]
+              ]
+            }
+          ],
+          "example": "A character with effective Diplomacy 14 and a +5 inspiration bonus has target 19. A roll of 19 is critical, 1–18 succeeds and 20 fumbles. At target 23, natural rolls 17–20 are critical and all others succeed.",
+          "links": [
+            [
+              "Roleplaying resolution",
+              "roleplay"
+            ],
+            [
+              "Tactical combat",
+              "combat"
+            ],
+            [
+              "Realm actions",
+              "realm"
+            ]
+          ]
+        },
+        {
+          "title": "3. Choosing between related skills",
+          "paragraphs": [
+            "Use the skill corresponding to the scale and purpose of the action. Do not require several rolls for the same task simply because it touches multiple skills. Separate checks are appropriate for genuinely separate obstacles.",
+            "Where a realm action lists alternative skills, choose the one justified by the approach, rather than adding ratings together. A broad Profession or Craft skill does not replace a more specific skill when the task directly falls within that skill's scope."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Related skills",
+                "Distinction"
+              ],
+              "rows": [
+                [
+                  "Battle / Strategy / Drill",
+                  "Immediate tactics / campaign planning / troop training"
+                ],
+                [
+                  "Engineering / Siegecraft / Siege Engines",
+                  "Construction / siege planning / operating weapons"
+                ],
+                [
+                  "Courtesy / Diplomacy / Orate",
+                  "Etiquette / negotiation / public address"
+                ],
+                [
+                  "Intrigue / Espionage / Deception",
+                  "Political schemes / intelligence networks / direct misrepresentation"
+                ],
+                [
+                  "First Aid / Medicine",
+                  "Immediate emergency care / diagnosis and continuing treatment"
+                ],
+                [
+                  "Administration / Stewardship / Finance",
+                  "Office management / estate management / accounts and treasury"
+                ],
+                [
+                  "Hunting / Survival / Natural Lore",
+                  "Pursuit / practical wilderness needs / theoretical knowledge"
+                ],
+                [
+                  "Boating / Seamanship / Navigation",
+                  "Small craft / sailing vessels / finding routes"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "4. Skill reference",
+          "paragraphs": [
+            "The following catalogue lists each skill, its governing attributes and its scope. Language, Literacy, Craft, Profession and Area Lore should be accompanied by a description of the character's relevant background. The current system uses one purchased rating per listed skill; separate mechanically priced specialisations are not introduced here. The GM should not assume knowledge of every language, region or trade solely from a high rating."
+          ]
+        },
+        {
+          "title": "Martial skills",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Skill",
+                "Attributes",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Sword",
+                  "STR / DEX",
+                  "Fight with a one-handed sword; does not cover every bladed weapon."
+                ],
+                [
+                  "Axe",
+                  "STR / DEX",
+                  "Fight with a hand axe or battleaxe."
+                ],
+                [
+                  "Bludgeon",
+                  "STR / DEX",
+                  "Fight with maces, clubs, hammers and similar one-handed impact weapons."
+                ],
+                [
+                  "Dagger",
+                  "DEX",
+                  "Fight with a dagger or similar short blade."
+                ],
+                [
+                  "Spear",
+                  "STR / DEX",
+                  "Fight with a spear, including thrusting and supporting formation use."
+                ],
+                [
+                  "Polearm",
+                  "STR / DEX",
+                  "Fight with a halberd or other long hafted polearm."
+                ],
+                [
+                  "Great Weapon",
+                  "STR",
+                  "Fight with weapons whose primary use requires two hands and strength; use the weapon's listed skill."
+                ],
+                [
+                  "Lance",
+                  "STR / DEX",
+                  "Use a lance from horseback, particularly in a charge."
+                ],
+                [
+                  "Brawling",
+                  "STR / DEX",
+                  "Fight unarmed, wrestle or grapple."
+                ],
+                [
+                  "Bow",
+                  "STR / DEX",
+                  "Shoot with a hand-drawn bow."
+                ],
+                [
+                  "Crossbow",
+                  "DEX / INT",
+                  "Operate and aim a crossbow."
+                ],
+                [
+                  "Throwing",
+                  "STR / DEX",
+                  "Throw weapons accurately; ordinary lifting or throwing objects uses Athletics."
+                ],
+                [
+                  "Shield",
+                  "STR / DEX",
+                  "Use a shield defensively and in coordinated formations."
+                ],
+                [
+                  "Riding",
+                  "DEX",
+                  "Control a mount while travelling or manoeuvring; attacks use the weapon skill."
+                ],
+                [
+                  "Siege Engines",
+                  "INT",
+                  "Operate and aim siege machinery; construction and siege planning are separate."
+                ],
+                [
+                  "Battle",
+                  "INT",
+                  "Read and direct an immediate battle, recognising formations and local tactical opportunities."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Adventure skills",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Skill",
+                "Attributes",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Athletics",
+                  "STR / DEX",
+                  "Climb, jump, run, lift and perform feats of physical exertion."
+                ],
+                [
+                  "Endurance",
+                  "CON",
+                  "Sustain exertion and resist physical fatigue or hardship."
+                ],
+                [
+                  "Discipline",
+                  "CON",
+                  "Maintain mental composure, concentration and resolve under pressure."
+                ],
+                [
+                  "Awareness",
+                  "INT",
+                  "Notice threats, clues and changes in one's immediate surroundings."
+                ],
+                [
+                  "Stealth",
+                  "DEX",
+                  "Move quietly, conceal oneself and avoid detection."
+                ],
+                [
+                  "Hunting",
+                  "INT / DEX",
+                  "Track, stalk and pursue quarry; includes hunting with trained animals."
+                ],
+                [
+                  "Survival",
+                  "INT / CON",
+                  "Find shelter, food and water and endure wilderness conditions."
+                ],
+                [
+                  "Navigation",
+                  "INT",
+                  "Determine position, direction and routes by land or water."
+                ],
+                [
+                  "Animal Handling",
+                  "APP / INT",
+                  "Handle, calm, train and care for ordinary animals."
+                ],
+                [
+                  "Swimming",
+                  "STR / CON",
+                  "Move and remain afloat in water."
+                ],
+                [
+                  "Boating",
+                  "STR / DEX",
+                  "Handle small craft, including rowing and river travel."
+                ],
+                [
+                  "Seamanship",
+                  "INT / DEX",
+                  "Operate and manage a sailing vessel and its crew."
+                ],
+                [
+                  "First Aid",
+                  "INT / DEX",
+                  "Provide immediate care for wounds and emergencies; use the recovery rules for results."
+                ],
+                [
+                  "Medicine",
+                  "INT",
+                  "Diagnose and treat illness or injury over time; not supernatural healing."
+                ],
+                [
+                  "Legerdemain",
+                  "DEX",
+                  "Pick pockets, perform sleight of hand and manipulate small mechanisms such as locks."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Court skills",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Skill",
+                "Attributes",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Courtesy",
+                  "APP / INT",
+                  "Observe etiquette, precedence, manners and local social customs."
+                ],
+                [
+                  "Diplomacy",
+                  "APP / INT",
+                  "Negotiate agreements and reconcile competing interests."
+                ],
+                [
+                  "Orate",
+                  "APP",
+                  "Address an audience and persuade or inspire through public speech."
+                ],
+                [
+                  "Intrigue",
+                  "INT / APP",
+                  "Understand and manoeuvre within personal or courtly schemes."
+                ],
+                [
+                  "Deception",
+                  "APP / INT",
+                  "Mislead through lies, disguises or false representations."
+                ],
+                [
+                  "Intimidation",
+                  "STR / APP",
+                  "Coerce through credible threats or displays of authority."
+                ],
+                [
+                  "Folk Ken",
+                  "INT / APP",
+                  "Interpret motives, emotions and social behaviour."
+                ],
+                [
+                  "Leadership",
+                  "APP / INT",
+                  "Direct and motivate people who are expected to follow one's instructions."
+                ],
+                [
+                  "Romance",
+                  "APP",
+                  "Court another person and navigate romantic conventions; cannot compel affection."
+                ],
+                [
+                  "Fashion",
+                  "APP / INT",
+                  "Choose and interpret appropriate clothing, appearance and presentation."
+                ],
+                [
+                  "Recognise",
+                  "INT",
+                  "Identify a person from appearance, reputation or prior encounters."
+                ],
+                [
+                  "Folk Lore",
+                  "INT",
+                  "Recall customary stories, beliefs, festivals and common traditions."
+                ],
+                [
+                  "Performance",
+                  "APP / DEX",
+                  "Entertain through music, singing, dancing, recitation or acting."
+                ],
+                [
+                  "Composition",
+                  "INT",
+                  "Create songs, poems, speeches and other artistic works."
+                ],
+                [
+                  "Gaming",
+                  "INT / DEX",
+                  "Play games of chance or strategy and understand their conventions."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Domain skills",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Skill",
+                "Attributes",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Administration",
+                  "INT / APP",
+                  "Organise offices, records, personnel and implementation of policy."
+                ],
+                [
+                  "Stewardship",
+                  "INT",
+                  "Manage an estate's land, tenants, harvest and domestic resources."
+                ],
+                [
+                  "Law",
+                  "INT",
+                  "Interpret legal rights, obligations, procedures and disputes."
+                ],
+                [
+                  "Commerce",
+                  "INT / APP",
+                  "Negotiate purchases, sales and commercial arrangements."
+                ],
+                [
+                  "Finance",
+                  "INT",
+                  "Manage accounts, credit, budgets and treasury obligations."
+                ],
+                [
+                  "Statecraft",
+                  "INT / APP",
+                  "Formulate political policy and understand relations between institutions."
+                ],
+                [
+                  "Espionage",
+                  "INT / APP",
+                  "Organise intelligence gathering, agents and covert operations."
+                ],
+                [
+                  "Engineering",
+                  "INT / DEX",
+                  "Design and oversee construction, machinery and practical works."
+                ],
+                [
+                  "Logistics",
+                  "INT",
+                  "Plan movement, provisioning and supply for households or armies."
+                ],
+                [
+                  "Strategy",
+                  "INT",
+                  "Plan campaigns, objectives and the disposition of armies over time."
+                ],
+                [
+                  "Siegecraft",
+                  "INT",
+                  "Plan the defence, reduction or assault of fortified positions."
+                ],
+                [
+                  "Drill",
+                  "APP / INT",
+                  "Train troops in formations, discipline and coordinated manoeuvres."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Scholarship skills",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Skill",
+                "Attributes",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "History",
+                  "INT",
+                  "Recall recorded events, dynasties and historical circumstances."
+                ],
+                [
+                  "Heraldry",
+                  "INT",
+                  "Interpret arms, titles, lineages and heraldic conventions."
+                ],
+                [
+                  "Area Lore",
+                  "INT",
+                  "Recall geography, settlements and notable people of a region."
+                ],
+                [
+                  "Language",
+                  "INT / APP",
+                  "Communicate in a learned language; record relevant languages in the character's background."
+                ],
+                [
+                  "Literacy",
+                  "INT",
+                  "Read and write a known language or script; record relevant scripts in the background."
+                ],
+                [
+                  "Scholarship",
+                  "INT",
+                  "Conduct learned research, interpret texts and use scholarly methods."
+                ],
+                [
+                  "Natural Lore",
+                  "INT",
+                  "Understand plants, animals, weather and natural phenomena."
+                ],
+                [
+                  "Theology",
+                  "INT",
+                  "Understand religious doctrine, rites and institutions."
+                ],
+                [
+                  "Arcane Lore",
+                  "INT",
+                  "Identify magical traditions, phenomena and theoretical principles."
+                ],
+                [
+                  "Bloodline Lore",
+                  "INT",
+                  "Understand divine descent, blood powers and inheritance."
+                ],
+                [
+                  "Shadow Lore",
+                  "INT",
+                  "Understand the Shadow World, its denizens and supernatural dangers."
+                ],
+                [
+                  "Teaching",
+                  "INT / APP",
+                  "Instruct pupils and organise effective learning."
+                ],
+                [
+                  "Craft",
+                  "DEX / INT",
+                  "Make, maintain or repair goods in a named trade."
+                ],
+                [
+                  "Profession",
+                  "INT / DEX / CON",
+                  "Perform the customary duties of a named occupation."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Magic skills",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Skill",
+                "Attributes",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Ritual Magic",
+                  "INT / CON",
+                  "Understand and undertake prepared large-scale magical rites when eligible."
+                ],
+                [
+                  "Realm Magic",
+                  "INT",
+                  "Understand and perform realm spellcasting when eligible."
+                ],
+                [
+                  "Mebhaighl Lore",
+                  "INT",
+                  "Understand the land's magical power and the nature of sources."
+                ],
+                [
+                  "Ley Line Craft",
+                  "INT",
+                  "Understand and manipulate ley lines under the applicable realm rules."
+                ],
+                [
+                  "Enchantment",
+                  "INT / DEX",
+                  "Create or analyse enchanted objects under the magic rules."
+                ],
+                [
+                  "Alchemy",
+                  "INT / DEX",
+                  "Prepare and analyse substances, reagents and alchemical products."
+                ],
+                [
+                  "Divination",
+                  "INT",
+                  "Interpret supernatural signs and conduct eligible divinatory practices."
+                ],
+                [
+                  "Investiture",
+                  "INT / APP",
+                  "Conduct or understand rites transferring divine or political authority."
+                ],
+                [
+                  "Arcane Magic",
+                  "INT",
+                  "Personal arcane casting proficiency; use with the Arts and spell rules."
+                ],
+                [
+                  "Divine Magic",
+                  "INT",
+                  "Personal divine casting proficiency; use with the Arts and deity permissions."
+                ]
+              ]
+            }
           ]
         }
       ]
