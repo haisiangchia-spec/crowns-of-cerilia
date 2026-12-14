@@ -1,5 +1,5 @@
 {
-  "version": "0.2.51",
+  "version": "0.2.52",
   "rules": [
     {
       "id": "creation.guide",
@@ -7,14 +7,14 @@
       "category": "Creation procedure",
       "name": "Character creation — start here",
       "status": "working",
-      "effect": "Follow the numbered steps below in sequence. The agreed 5/6/7 troupe rates, racial adulthood, common foundation and scale-based magic rules are authoritative for creation. Catalogues with draft or pending effects remain provisional."
+      "effect": "Follow the numbered steps below in sequence. The agreed 3/4/5 troupe rates, racial adulthood, common foundation and scale-based magic rules are authoritative for creation. Catalogues with draft or pending effects remain provisional."
     },
     {
       "id": "creation.step.01",
       "chapter": "creation",
       "category": "Creation procedure",
       "name": "01. Choose troupe role, race and age",
-      "effect": "Grog 5, companion 6, main 7 DP per adult year. Any supported race and adult age; no gameplay upper age or total DP ceiling. Maturity/base: human, half-elf, halfling 18/125; orc 12/125; dwarf 30/125; elf 6/100. Budget = base + rate × adult years.",
+      "effect": "Grog 3, companion 4, main 5 DP per adult year. Choose any supported race and adult age; no upper age or total DP ceiling. All races receive 100 DP at maturity: human, half-elf, halfling 18; orc 12; dwarf 30; elf 6. Starting DP = 100 + rate × adult years.",
       "status": "working"
     },
     {
@@ -181,7 +181,7 @@
       "id": "rule.10",
       "category": "Time",
       "name": "Seasonal and dynastic play",
-      "effect": "Three monthly rounds per season; four seasons per year. Background 5 DP/year. Draft active seasonal awards 0–4 plus approved exceptional bonus up to 2; one primary personal activity. No automatic background awards during play.",
+      "effect": "Three monthly rounds per season; four seasons per year. Background development uses 3/4/5 DP per adult year by troupe role. During play, one primary activity earns 0–2 DP plus at most one approved bonus, maximum 3 per season. Winter is normally rest; no automatic background awards during play.",
       "status": "working",
       "chapter": "troupe"
     },
@@ -206,7 +206,7 @@
       "chapter": "generation",
       "category": "Chapter guide",
       "name": "Shared generation engine",
-      "effect": "Main characters, companions and grogs use the same six attributes, nonlinear costs and talent framework. Troupe background rates are 7/6/5 respectively. Bloodline is independent of troupe role. Significant NPCs are source-derived and costed retrospectively.",
+      "effect": "Main characters, companions and grogs use the same six attributes, nonlinear costs and talent framework. Troupe background rates are 5/4/3 respectively. Bloodline is independent of troupe role. Significant NPCs are source-derived and costed retrospectively.",
       "status": "working"
     },
     {
@@ -575,7 +575,7 @@
       "category": "Calibration finding",
       "name": "Directed martial progression",
       "status": "draft",
-      "effect": "No mandatory training or per-skill advancement time limits. Optional enhanced development 5–6 DP per season; ordinary DP expenditure subject to existing aptitude and talent gates only."
+      "effect": "No mandatory training or per-skill advancement time limits. Optional enhanced development up to 3 DP per season; ordinary DP expenditure subject to existing aptitude and talent gates only."
     },
     {
       "id": "calibration.might",
@@ -3501,7 +3501,7 @@
       "chapter": "generation",
       "category": "Character laboratory",
       "name": "Troupe starting budgets",
-      "effect": "Troupe starting guidelines: grog 5, companion 6, main character 7 DP per adult year. Human/half-elf/halfling/orc/dwarf begin with 125 DP at maturity (18/18/18/12/30); elves begin with 100 at maturity 6. No gameplay upper starting age or universal total DP ceiling. Existing age effects and innate foundation ceiling apply.",
+      "effect": "All races receive 100 DP at maturity. Grogs gain 3, companions 4 and main characters 5 DP per adult background year. Maturity: human/half-elf/halfling 18, orc 12, dwarf 30, elf 6. No universal age or total DP ceiling; 100 DP innate foundation ceiling remains.",
       "status": "draft"
     },
     {
@@ -3557,7 +3557,7 @@
       "chapter": "generation",
       "category": "Calibration finding",
       "name": "Revised age budget tests",
-      "status": "working",
+      "status": "superseded",
       "effect": "125 at age 18, 230 at age 39, 360 at 65. Executed 15 builds and seven regression assertions. High-potential knight can buy innate potential and limited skills. Attempted full young captain package exceeds budget; Fight 6 and exceptional talent attempts rejected. These are budget and engine tests, not encounter balance. Blood powers, virtues, reserves remain pending."
     },
     {
@@ -4176,7 +4176,7 @@
       "chapter": "generation",
       "category": "Calibration finding",
       "name": "Seeded NPC generation test",
-      "status": "draft",
+      "status": "superseded",
       "effect": "600 generated human NPC records, 10 professions × 6 ages × 10 seeds. All passed implemented budget/validation checks. Profession targets deliberately leave DP unallocated rather than granting universal mastery; no exceptional achievements assigned. Draft equipment prices not economic calibration.",
       "stats": [
         {
@@ -4337,7 +4337,7 @@
       "category": "Development",
       "name": "Seasonal development awards",
       "status": "draft",
-      "effect": "One primary personal seasonal activity. Service 2, practice 3, ordinary training/study/research/adventure 4, recovery 0. Enhanced instruction or facilities optionally add 1–2 DP with approved access. Exceptional accomplishment +1–2, does not stack with enhancement; take higher, maximum 6 per season. DP may be spent on ordinary skills and talents without mandatory training or skill-specific experience counters; aptitude, costs, talent prerequisites and restricted knowledge access remain.",
+      "effect": "Choose one primary personal activity per season. Service or routine practice 1 DP; dedicated training, study, research or adventure 2 DP; rest or recovery 0 DP. Enhanced instruction or exceptional accomplishment may add 1 DP with approval, not both. Maximum 3 DP per season. Winter is normally reserved for rest and annual reckoning, but active winter seasons earn normal awards. Ordinary DP expenditure does not require mandatory training; aptitude and knowledge restrictions remain.",
       "rates": {
         "service": 2,
         "practice": 3,
@@ -4369,7 +4369,7 @@
       "chapter": "progression",
       "category": "Calibration finding",
       "name": "Seasonal career allowance scenarios",
-      "status": "draft",
+      "status": "superseded",
       "effect": "Executed 21-year deterministic activity schedules from age 18. Measures cumulative earned DP only, not skill purchase simulation or encounter outcomes. No background double count.",
       "career": [
         {
@@ -4510,7 +4510,7 @@
         {
           "tier": 3,
           "name": "Master",
-          "bonus": 2,
+          "bonus": 1,
           "GB": 8,
           "RP": 6,
           "seasons": 3,
@@ -4570,7 +4570,7 @@
         {
           "tier": 3,
           "name": "Master",
-          "bonus": 2,
+          "bonus": 1,
           "GB": 8,
           "RP": 6,
           "seasons": 3,
@@ -4629,7 +4629,7 @@
         {
           "tier": 3,
           "name": "Master",
-          "bonus": 2,
+          "bonus": 1,
           "GB": 8,
           "RP": 6,
           "seasons": 3,
@@ -4689,7 +4689,7 @@
         {
           "tier": 3,
           "name": "Master",
-          "bonus": 2,
+          "bonus": 1,
           "GB": 8,
           "RP": 6,
           "seasons": 3,
@@ -4748,7 +4748,7 @@
         {
           "tier": 3,
           "name": "Master",
-          "bonus": 2,
+          "bonus": 1,
           "GB": 8,
           "RP": 6,
           "seasons": 3,
@@ -4807,7 +4807,7 @@
         {
           "tier": 3,
           "name": "Master",
-          "bonus": 2,
+          "bonus": 1,
           "GB": 8,
           "RP": 6,
           "seasons": 3,
@@ -4862,7 +4862,7 @@
         {
           "tier": 3,
           "name": "Master",
-          "bonus": 2,
+          "bonus": 1,
           "GB": 8,
           "RP": 6,
           "seasons": 3,
@@ -4888,7 +4888,7 @@
       "category": "Development",
       "name": "Optional enhanced training",
       "status": "working",
-      "effect": "Training not required to spend ordinary DP. Teachers and institutions may provide approved enhanced seasonal development (+1 or +2). Instructor-only bonuses require GM approval; no separate skill experience ledger. Restricted spells and secret knowledge retain access requirements."
+      "effect": "Training not required to spend ordinary DP. Teachers and institutions may provide approved enhanced seasonal development (+1 DP, non-stacking with exceptional achievement). Instructor-only bonuses require GM approval; no separate skill experience ledger. Restricted spells and secret knowledge retain access requirements."
     },
     {
       "id": "progression.profile-milestones",
@@ -4903,7 +4903,7 @@
       "chapter": "progression",
       "category": "Calibration finding",
       "name": "Season-by-season career purchase test",
-      "status": "draft",
+      "status": "superseded",
       "effect": "Twelve 32-year deterministic scenarios, two starting builds and six activity schedules. Each season actual incremental skill/Art and talent purchases evaluated. Illustrative achievement approvals at 8 and 20 adventure seasons are test assumptions only, never automatic live rules. No mortality, injuries beyond scheduled recovery, realm access constraints or complete spell validation simulated.",
       "results": [
         {
@@ -7264,7 +7264,7 @@
       "category": "NPC development",
       "name": "Career development within background DP",
       "status": "working",
-      "effect": "Routine grogs use 5 and companions 6 DP per adult year; significant NPCs use source-based builds and retrospective cost accounting. From six adult years, seeded profession-specific primary and supporting skill development supplements the core template; established, veteran and master stages broaden plausible targets without exceeding innate aptitude or available DP. Retry ordinary template talents when prerequisites are met. No additional DP, automatic exceptional milestones or compulsory budget exhaustion. Unspent background DP is discarded on promotion."
+      "effect": "Routine grogs use 3 and companions 4 DP per adult year; significant NPCs use source-based builds and retrospective cost accounting. From six adult years, seeded profession-specific primary and supporting skill development supplements the core template; established, veteran and master stages broaden plausible targets without exceeding innate aptitude or available DP. Retry ordinary template talents when prerequisites are met. No additional DP, automatic exceptional milestones or compulsory budget exhaustion. Unspent background DP is discarded on promotion."
     },
     {
       "id": "generation.npc-career-magic-talents",
@@ -7407,7 +7407,7 @@
       "category": "Worked examples",
       "name": "Human household infantryman",
       "status": "working",
-      "effect": "human, age 24, grog; 120/155 DP, 35 remaining. Foundation 45, skills 73, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
+      "effect": "human, age 25, grog; 120/121 DP, 1 remaining. Foundation 45, skills 73, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
     },
     {
       "id": "creation.example.1",
@@ -7415,7 +7415,7 @@
       "category": "Worked examples",
       "name": "Dwarven veteran",
       "status": "working",
-      "effect": "dwarf, age 48, grog; 161/215 DP, 54 remaining. Foundation 55, skills 104, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
+      "effect": "dwarf, age 51, grog; 161/163 DP, 2 remaining. Foundation 55, skills 104, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
     },
     {
       "id": "creation.example.2",
@@ -7423,7 +7423,7 @@
       "category": "Worked examples",
       "name": "Halfling scout",
       "status": "working",
-      "effect": "halfling, age 30, companion; 171/197 DP, 26 remaining. Foundation 58, skills 113, Arts 0, talents 0, spells 0. Noncaster. Full editable record available in character laboratory."
+      "effect": "halfling, age 36, companion; 171/172 DP, 1 remaining. Foundation 58, skills 113, Arts 0, talents 0, spells 0. Noncaster. Full editable record available in character laboratory."
     },
     {
       "id": "creation.example.3",
@@ -7431,7 +7431,7 @@
       "category": "Worked examples",
       "name": "Elven magician",
       "status": "working",
-      "effect": "elf, age 28, companion; 192/232 DP, 40 remaining. Foundation 55, skills 65, Arts 58, talents 0, spells 14. magician. Full editable record available in character laboratory."
+      "effect": "elf, age 29, companion; 192/192 DP, 0 remaining. Foundation 55, skills 65, Arts 58, talents 0, spells 14. magician. Full editable record available in character laboratory."
     },
     {
       "id": "creation.example.4",
@@ -7439,7 +7439,7 @@
       "category": "Worked examples",
       "name": "Human blooded knight",
       "status": "working",
-      "effect": "human, age 30, main; 182/209 DP, 27 remaining. Foundation 78, skills 102, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
+      "effect": "human, age 35, main; 182/185 DP, 3 remaining. Foundation 78, skills 102, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
     },
     {
       "id": "creation.example.5",
@@ -7447,7 +7447,7 @@
       "category": "Worked examples",
       "name": "Half-elven priest",
       "status": "working",
-      "effect": "half-elf, age 30, main; 185/209 DP, 24 remaining. Foundation 59, skills 90, Arts 36, talents 0, spells 0. priest. Full editable record available in character laboratory."
+      "effect": "half-elf, age 35, main; 185/185 DP, 0 remaining. Foundation 59, skills 90, Arts 36, talents 0, spells 0. priest. Full editable record available in character laboratory."
     }
   ],
   "skills": [
@@ -13668,7 +13668,7 @@
       "record": {
         "name": "Human household infantryman",
         "species": "human",
-        "age": 24,
+        "age": 25,
         "troupeRole": "grog",
         "mode": "retainer",
         "attributes": {
@@ -13720,8 +13720,8 @@
         "virtues": 0,
         "bloodPowers": 0,
         "total": 120,
-        "budget": 155,
-        "remaining": 35
+        "budget": 121,
+        "remaining": 1
       },
       "profile": {
         "M": 6,
@@ -13744,7 +13744,7 @@
       "record": {
         "name": "Dwarven veteran",
         "species": "dwarf",
-        "age": 48,
+        "age": 51,
         "troupeRole": "grog",
         "mode": "retainer",
         "attributes": {
@@ -13812,8 +13812,8 @@
         "virtues": 0,
         "bloodPowers": 0,
         "total": 161,
-        "budget": 215,
-        "remaining": 54
+        "budget": 163,
+        "remaining": 2
       },
       "profile": {
         "M": 6,
@@ -13836,7 +13836,7 @@
       "record": {
         "name": "Halfling scout",
         "species": "halfling",
-        "age": 30,
+        "age": 36,
         "troupeRole": "companion",
         "mode": "retainer",
         "attributes": {
@@ -13885,8 +13885,8 @@
         "virtues": 0,
         "bloodPowers": 0,
         "total": 171,
-        "budget": 197,
-        "remaining": 26
+        "budget": 172,
+        "remaining": 1
       },
       "profile": {
         "M": 6,
@@ -13909,7 +13909,7 @@
       "record": {
         "name": "Elven magician",
         "species": "elf",
-        "age": 28,
+        "age": 29,
         "troupeRole": "companion",
         "mode": "retainer",
         "attributes": {
@@ -13971,8 +13971,8 @@
         "virtues": 0,
         "bloodPowers": 0,
         "total": 192,
-        "budget": 232,
-        "remaining": 40
+        "budget": 192,
+        "remaining": 0
       },
       "profile": {
         "M": 6,
@@ -13995,7 +13995,7 @@
       "record": {
         "name": "Human blooded knight",
         "species": "human",
-        "age": 30,
+        "age": 35,
         "troupeRole": "main",
         "mode": "blooded",
         "attributes": {
@@ -14048,8 +14048,8 @@
         "virtues": 0,
         "bloodPowers": 0,
         "total": 182,
-        "budget": 209,
-        "remaining": 27
+        "budget": 185,
+        "remaining": 3
       },
       "profile": {
         "M": 6,
@@ -14072,7 +14072,7 @@
       "record": {
         "name": "Half-elven priest",
         "species": "half-elf",
-        "age": 30,
+        "age": 35,
         "troupeRole": "main",
         "mode": "retainer",
         "attributes": {
@@ -14131,8 +14131,8 @@
         "virtues": 0,
         "bloodPowers": 0,
         "total": 185,
-        "budget": 209,
-        "remaining": 24
+        "budget": 185,
+        "remaining": 0
       },
       "profile": {
         "M": 6,
@@ -14170,15 +14170,15 @@
               "rows": [
                 [
                   "Grog",
-                  5
+                  3
                 ],
                 [
                   "Companion",
-                  6
+                  4
                 ],
                 [
                   "Main character",
-                  7
+                  5
                 ]
               ]
             },
@@ -14192,17 +14192,17 @@
                 [
                   "Human, half-elf, halfling",
                   18,
-                  125
+                  100
                 ],
                 [
                   "Orc",
                   12,
-                  125
+                  100
                 ],
                 [
                   "Dwarf",
                   30,
-                  125
+                  100
                 ],
                 [
                   "Sidhelien (elf)",
@@ -14212,8 +14212,8 @@
               ]
             }
           ],
-          "formula": "Starting DP = maturity allowance + (starting age − maturity age) × annual DP rate.",
-          "example": "A human main character aged 28 receives 125 + 10 × 7 = 195 DP."
+          "formula": "Starting DP = 100 + (starting age − maturity age) × annual DP rate.",
+          "example": "A human main character aged 28 receives 100 + 10 × 5 = 150 DP."
         },
         {
           "title": "2. Buy innate attributes",
@@ -14593,7 +14593,7 @@
           "title": "10. Finalise your character",
           "paragraphs": [
             "Confirm that all purchased capabilities meet their prerequisites and that total expenditure fits the starting allowance. Record your attributes, learned and effective skills, talents, blood powers, Arts and spells, Traits, Passions, possessions, cash and any GM approvals. Record your starting age, troupe role, original allowance and actual DP spent.",
-            "Once play begins, add only DP earned through campaign activities. Do not grant another automatic background award each year. A promoted NPC instead begins with actual purchased DP; unused historical allowance is discarded."
+            "Once play begins, add only DP earned through campaign activities: ordinarily 1 for service or routine practice, 2 for dedicated training, study, research or adventure, and 0 for rest. Approved exceptional achievement or enhanced instruction adds at most 1 DP, without stacking. Winter is normally rest. A promoted NPC instead begins with actual purchased DP; unused historical allowance is discarded."
           ],
           "links": [
             [
@@ -14606,45 +14606,45 @@
       "examples": [
         [
           "Human household infantryman",
-          24,
+          25,
           "grog",
           120,
-          155
+          121
         ],
         [
           "Dwarven veteran",
-          48,
+          51,
           "grog",
           161,
-          215
+          163
         ],
         [
           "Halfling scout",
-          30,
+          36,
           "companion",
           171,
-          197
+          172
         ],
         [
           "Elven magician",
-          28,
+          29,
           "companion",
           192,
-          232
+          192
         ],
         [
           "Human blooded knight",
-          30,
+          35,
           "main",
           182,
-          209
+          185
         ],
         [
           "Half-elven priest",
-          30,
+          35,
           "main",
           185,
-          209
+          185
         ]
       ]
     }
