@@ -1,0 +1,181 @@
+{
+  "version": "0.2.87",
+  "seed": 81377,
+  "trialsPerBuild": 10000,
+  "opponent": {
+    "F": 4,
+    "S": 3,
+    "D": 5,
+    "A": 1,
+    "W": 1
+  },
+  "assumptions": [
+    "One-on-one repeated ordinary fights, 20-round cap; no Might, spells, heroic actions, equipment specials, blood powers or retreat effects.",
+    "Fate spent automatically; Lord of the West one Duel and one failed wound reroll for the advanced warrior.",
+    "Simplified simulation using engine wound function, not full encounter engine."
+  ],
+  "results": [
+    {
+      "archetype": "warrior",
+      "budget": 100,
+      "spent": 79,
+      "win": 66.47,
+      "loss": 33.19,
+      "draw": 0.34,
+      "rounds": 3.99
+    },
+    {
+      "archetype": "warrior",
+      "budget": 185,
+      "spent": 169,
+      "win": 99.12,
+      "loss": 0.88,
+      "draw": 0,
+      "rounds": 2.36
+    },
+    {
+      "archetype": "warrior",
+      "budget": 300,
+      "spent": 251,
+      "win": 99.96,
+      "loss": 0.04,
+      "draw": 0,
+      "rounds": 1.4
+    },
+    {
+      "archetype": "scion",
+      "budget": 100,
+      "spent": 72,
+      "win": 66.66,
+      "loss": 33.06,
+      "draw": 0.28,
+      "rounds": 3.99
+    },
+    {
+      "archetype": "scion",
+      "budget": 185,
+      "spent": 175,
+      "win": 99.18,
+      "loss": 0.82,
+      "draw": 0,
+      "rounds": 2.42
+    },
+    {
+      "archetype": "scion",
+      "budget": 300,
+      "spent": 268,
+      "win": 99.56,
+      "loss": 0.44,
+      "draw": 0,
+      "rounds": 2.4
+    },
+    {
+      "archetype": "magician",
+      "budget": 100,
+      "spent": 78,
+      "win": 25.94,
+      "loss": 73.85,
+      "draw": 0.21,
+      "rounds": 3.76
+    },
+    {
+      "archetype": "magician",
+      "budget": 185,
+      "spent": 160,
+      "win": 26.53,
+      "loss": 73.22,
+      "draw": 0.25,
+      "rounds": 3.83
+    },
+    {
+      "archetype": "magician",
+      "budget": 300,
+      "spent": 294,
+      "win": 26.48,
+      "loss": 73.29,
+      "draw": 0.23,
+      "rounds": 3.8
+    },
+    {
+      "archetype": "mage",
+      "budget": 100,
+      "spent": 78,
+      "win": 25.69,
+      "loss": 74.11,
+      "draw": 0.2,
+      "rounds": 3.79
+    },
+    {
+      "archetype": "mage",
+      "budget": 185,
+      "spent": 164,
+      "win": 26.86,
+      "loss": 72.92,
+      "draw": 0.22,
+      "rounds": 3.78
+    },
+    {
+      "archetype": "mage",
+      "budget": 300,
+      "spent": 289,
+      "win": 25.22,
+      "loss": 74.57,
+      "draw": 0.21,
+      "rounds": 3.75
+    },
+    {
+      "archetype": "priest",
+      "budget": 100,
+      "spent": 80,
+      "win": 25.99,
+      "loss": 73.82,
+      "draw": 0.19,
+      "rounds": 3.8
+    },
+    {
+      "archetype": "priest",
+      "budget": 185,
+      "spent": 167,
+      "win": 33.01,
+      "loss": 66.76,
+      "draw": 0.23,
+      "rounds": 4.02
+    },
+    {
+      "archetype": "priest",
+      "budget": 300,
+      "spent": 287,
+      "win": 33.57,
+      "loss": 66.18,
+      "draw": 0.25,
+      "rounds": 4.02
+    },
+    {
+      "archetype": "commander",
+      "budget": 100,
+      "spent": 97,
+      "win": 58.48,
+      "loss": 41.11,
+      "draw": 0.41,
+      "rounds": 4.2
+    },
+    {
+      "archetype": "commander",
+      "budget": 185,
+      "spent": 185,
+      "win": 86.25,
+      "loss": 13.75,
+      "draw": 0,
+      "rounds": 2.4
+    },
+    {
+      "archetype": "commander",
+      "budget": 300,
+      "spent": 282,
+      "win": 97.51,
+      "loss": 2.49,
+      "draw": 0,
+      "rounds": 1.67
+    }
+  ]
+}
