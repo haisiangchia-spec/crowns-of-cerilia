@@ -1,5 +1,5 @@
 {
-  "version": "0.2.56",
+  "version": "0.2.57",
   "rules": [
     {
       "id": "creation.guide",
@@ -4880,7 +4880,7 @@
       "category": "Realm action extension",
       "name": "Construct and upgrade training institutions",
       "status": "draft",
-      "effect": "Build action supports three successive tiers. Incremental costs and durations are draft, annual upkeep; facility must be completed, staffed and funded. Seats allocated per season; relevant approved activity only. Basic provides access, Advanced +1 DP, Master +2 DP. Benefits never stack. Elite recruitment traditions remain separate and may share the same facilities. Actual treasury, construction queue and persistent staffing integration pending."
+      "effect": "Build action supports three successive tiers. Incremental costs and durations are draft, annual upkeep; facility must be completed, staffed and funded. Seats allocated per season; relevant approved activity only. Basic provides access, Advanced +1 DP, Master +1 DP. Benefits never stack. Elite recruitment traditions remain separate and may share the same facilities. Actual treasury, construction queue and persistent staffing integration pending."
     },
     {
       "id": "progression.optional-instruction",
@@ -7480,6 +7480,15 @@
       "name": "Seasonal learning advantages",
       "status": "working",
       "effect": "Apply these only during completed, approved seasonal activities. Apt Student requires instruction, Book Learner requires suitable texts, and Free Study requires independent research. A Good Teacher must spend the season teaching; the GM confirms the instructor, subject and pupils. The pupil receives the bonus only for approved instruction. A positive learning bonus does not stack with achievement or facility bonuses. Take the highest applicable bonus, to a maximum seasonal award of 3 DP. Apply Slow Learner after positive bonuses; its penalty cannot be cancelled merely by choosing enhanced instruction. Rest and ordinary service are unaffected. These prices are Crowns adaptations, not the original Ars Magica experience-point rules."
+    },
+    {
+      "id": "talents.domain-specialisation",
+      "chapter": "talents",
+      "category": "Domain and professional talents",
+      "name": "Specialisation checks",
+      "status": "working",
+      "effect": "These learned talents improve a narrowly defined task rather than the underlying skill. Use the listed bonus only when the character personally performs an eligible uncertain check using the specified skill. The character must have the authority, staff, facilities or other resources normally required for that task. A talent does not supply those resources. Apply the highest applicable specialisation bonus, not their sum. Puissant and a domain specialisation do not stack on the same check; take the higher bonus. Other situational modifiers use their own rules. These talents never grant extra actions, automatic success on checks, additional RP or GB, reduced fixed costs or extra seasonal DP. If the action requires no check, no bonus applies. The DP costs, skill thresholds and bonuses are Crowns adaptations inspired by Birthright domain action and feat distinctions. The realm and strategic warfare chapters will determine the underlying action procedures; this catalogue does not replace them.",
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_one/Feats/New_feat_descriptions"
     }
   ],
   "skills": [
@@ -9377,161 +9386,360 @@
       "id": "talent.experienced-steward",
       "name": "Experienced Steward",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Stewardship 14",
+      "effect": "+2 to applicable Stewardship checks: Managing provincial or estate development.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Experienced Steward",
+        "skill": "Stewardship",
+        "rating": 14,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "rule-province"
+        ],
+        "description": "Managing provincial or estate development.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-administrator",
       "name": "Master Administrator",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Administration 18",
+      "effect": "+3 to applicable Administration checks: Administering an existing province or holding.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Administrator",
+        "skill": "Administration",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "rule-province",
+          "rule-law",
+          "rule-guild",
+          "rule-temple"
+        ],
+        "description": "Administering an existing province or holding.",
+        "previous": null
+      }
     },
     {
       "id": "talent.eminent-jurist",
       "name": "Eminent Jurist",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Law 16",
+      "effect": "+2 to applicable Law checks: Legal administration and decrees.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Eminent Jurist",
+        "skill": "Law",
+        "rating": 16,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "rule-law",
+          "decree"
+        ],
+        "description": "Legal administration and decrees.",
+        "previous": null
+      }
     },
     {
       "id": "talent.trusted-envoy",
       "name": "Trusted Envoy",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Diplomacy 14",
+      "effect": "+2 to applicable Diplomacy checks: Negotiations on behalf of an authorised principal.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Trusted Envoy",
+        "skill": "Diplomacy",
+        "rating": 14,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "diplomacy"
+        ],
+        "description": "Negotiations on behalf of an authorised principal.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-diplomat",
       "name": "Master Diplomat",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Diplomacy 18; Trusted Envoy",
+      "effect": "+3 to applicable Diplomacy checks: Advanced formal negotiations.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Diplomat",
+        "skill": "Diplomacy",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "diplomacy"
+        ],
+        "description": "Advanced formal negotiations.",
+        "previous": "Trusted Envoy"
+      }
     },
     {
       "id": "talent.merchant-network",
       "name": "Merchant Network",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Commerce 16",
+      "effect": "+2 to applicable Commerce checks: Trade and guild operations using an established network.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Merchant Network",
+        "skill": "Commerce",
+        "rating": 16,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "rule-guild",
+          "create-or-contest-trade-route"
+        ],
+        "description": "Trade and guild operations using an established network.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-financier",
       "name": "Master Financier",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Finance 18",
+      "effect": "+3 to applicable Finance checks: Financial operations requiring an uncertain check.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Financier",
+        "skill": "Finance",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "finance"
+        ],
+        "description": "Financial operations requiring an uncertain check.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-spymaster",
       "name": "Master Spymaster",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Espionage 18",
+      "effect": "+3 to applicable Espionage checks: Intelligence operations using available agents.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Spymaster",
+        "skill": "Espionage",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "espionage"
+        ],
+        "description": "Intelligence operations using available agents.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-builder",
       "name": "Master Builder",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Engineering 18",
+      "effect": "+3 to applicable Engineering checks: Construction or fortification checks, not automatic construction progress.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Builder",
+        "skill": "Engineering",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "build",
+          "fortify"
+        ],
+        "description": "Construction or fortification checks, not automatic construction progress.",
+        "previous": null
+      }
     },
     {
       "id": "talent.quartermaster",
       "name": "Quartermaster",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Logistics 14",
+      "effect": "+2 to applicable Logistics checks: Mustering and supply checks.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Quartermaster",
+        "skill": "Logistics",
+        "rating": 14,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "muster",
+          "supply"
+        ],
+        "description": "Mustering and supply checks.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-strategist",
       "name": "Master Strategist",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Strategy 18",
+      "effect": "+3 to applicable Strategy checks: Campaign-level planning checks, not individual combat.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Strategist",
+        "skill": "Strategy",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "strategic-campaign"
+        ],
+        "description": "Campaign-level planning checks, not individual combat.",
+        "previous": null
+      }
     },
     {
       "id": "talent.drillmaster",
       "name": "Drillmaster",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Drill 16",
+      "effect": "+2 to applicable Drill checks: Troop training checks.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Drillmaster",
+        "skill": "Drill",
+        "rating": 16,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "train-troops"
+        ],
+        "description": "Troop training checks.",
+        "previous": null
+      }
     },
     {
       "id": "talent.renowned-tutor",
       "name": "Renowned Tutor",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Teaching 16",
+      "effect": "+2 to applicable Teaching checks: Checks to instruct pupils; no automatic seasonal DP bonus.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Renowned Tutor",
+        "skill": "Teaching",
+        "rating": 16,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "teach"
+        ],
+        "description": "Checks to instruct pupils; no automatic seasonal DP bonus.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-physician",
       "name": "Master Physician",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Medicine 18",
+      "effect": "+3 to applicable Medicine checks: Medical treatment skill checks; not Constitution recovery rolls.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Physician",
+        "skill": "Medicine",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "medical-treatment"
+        ],
+        "description": "Medical treatment skill checks; not Constitution recovery rolls.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-craftsman",
       "name": "Master Craftsman",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Craft 18",
+      "effect": "+3 to applicable Craft checks: Checks in the character's established craft.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Craftsman",
+        "skill": "Craft",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "craft"
+        ],
+        "description": "Checks in the character's established craft.",
+        "previous": null
+      }
     },
     {
       "id": "talent.master-scholar",
       "name": "Master Scholar",
       "category": "Domain learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Scholarship 18",
+      "effect": "+3 to applicable Scholarship checks: Scholarly research checks.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Scholar",
+        "skill": "Scholarship",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "research"
+        ],
+        "description": "Scholarly research checks.",
+        "previous": null
+      }
     },
     {
       "id": "talent.cautious-caster",
@@ -16178,6 +16386,123 @@
             "Record family reputation, patrons, enemies, debts, dependants, oaths and succession disputes directly on the character and household records. These create real opportunities or obligations in play, but do not automatically grant or cost DP. Equipment and companion animals use the relevant possession and animal rules.",
             "Use existing attribute and skill Virtues or Flaws for general aptitudes and weaknesses. Long Life is a blood power, not a second purchasable longevity Virtue. Specific injuries and supernatural limitations use their own rules when those effects are defined."
           ]
+        },
+        {
+          "title": "Domain and professional specialisations",
+          "paragraphs": [
+            "These learned talents improve a narrowly defined task rather than the underlying skill. Use the listed bonus only when the character personally performs an eligible uncertain check using the specified skill. The character must have the authority, staff, facilities or other resources normally required for that task. A talent does not supply those resources.",
+            "Apply the highest applicable specialisation bonus, not their sum. Puissant and a domain specialisation do not stack on the same check; take the higher bonus. Other situational modifiers use their own rules. These talents never grant extra actions, automatic success on checks, additional RP or GB, reduced fixed costs or extra seasonal DP. If the action requires no check, no bonus applies.",
+            "The DP costs, skill thresholds and bonuses are Crowns adaptations inspired by Birthright domain action and feat distinctions. The realm and strategic warfare chapters will determine the underlying action procedures; this catalogue does not replace them."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Talent",
+                "DP",
+                "Prerequisite",
+                "Check bonus and scope"
+              ],
+              "rows": [
+                [
+                  "Experienced Steward",
+                  3,
+                  "Stewardship 14",
+                  "+2. Managing provincial or estate development."
+                ],
+                [
+                  "Master Administrator",
+                  5,
+                  "Administration 18",
+                  "+3. Administering an existing province or holding."
+                ],
+                [
+                  "Eminent Jurist",
+                  3,
+                  "Law 16",
+                  "+2. Legal administration and decrees."
+                ],
+                [
+                  "Trusted Envoy",
+                  3,
+                  "Diplomacy 14",
+                  "+2. Negotiations on behalf of an authorised principal."
+                ],
+                [
+                  "Master Diplomat",
+                  5,
+                  "Diplomacy 18; Trusted Envoy",
+                  "+3. Advanced formal negotiations."
+                ],
+                [
+                  "Merchant Network",
+                  3,
+                  "Commerce 16",
+                  "+2. Trade and guild operations using an established network."
+                ],
+                [
+                  "Master Financier",
+                  5,
+                  "Finance 18",
+                  "+3. Financial operations requiring an uncertain check."
+                ],
+                [
+                  "Master Spymaster",
+                  5,
+                  "Espionage 18",
+                  "+3. Intelligence operations using available agents."
+                ],
+                [
+                  "Master Builder",
+                  5,
+                  "Engineering 18",
+                  "+3. Construction or fortification checks, not automatic construction progress."
+                ],
+                [
+                  "Quartermaster",
+                  3,
+                  "Logistics 14",
+                  "+2. Mustering and supply checks."
+                ],
+                [
+                  "Master Strategist",
+                  5,
+                  "Strategy 18",
+                  "+3. Campaign-level planning checks, not individual combat."
+                ],
+                [
+                  "Drillmaster",
+                  3,
+                  "Drill 16",
+                  "+2. Troop training checks."
+                ],
+                [
+                  "Renowned Tutor",
+                  3,
+                  "Teaching 16",
+                  "+2. Checks to instruct pupils; no automatic seasonal DP bonus."
+                ],
+                [
+                  "Master Physician",
+                  5,
+                  "Medicine 18",
+                  "+3. Medical treatment skill checks; not Constitution recovery rolls."
+                ],
+                [
+                  "Master Craftsman",
+                  5,
+                  "Craft 18",
+                  "+3. Checks in the character's established craft."
+                ],
+                [
+                  "Master Scholar",
+                  5,
+                  "Scholarship 18",
+                  "+3. Scholarly research checks."
+                ]
+              ]
+            }
+          ],
+          "example": "A diplomat with Diplomacy 18, Trusted Envoy and Master Diplomat has paid 8 DP for both talents. On an eligible diplomacy check the target increases by 3, not 5. The same character receives no talent bonus when using Courtesy."
         }
       ]
     }
