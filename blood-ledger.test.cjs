@@ -127,3 +127,18 @@ const ap=E.tacticalProfileAudit(audited,rules);assert.equal(ap.profile.C,'5+');a
 assert.equal(E.tacticalProfileAudit(explorer,rules).readyForFootProfile,false);
 assert.equal(E.tacticalProfileAudit(drowning.record,rules).readyForFootProfile,false);
 assert.equal(E.evaluate(magician,rules).spells.find(s=>s.id==='spell.kindle').castingCandidate,4);
+
+let enc=E.startTacticalEncounter({id:'gate',day:1,sides:['players','gm']});
+enc=E.tacticalPriorityRoll(enc,[3,3]);assert.equal(enc.chooser,null);
+enc=E.tacticalPriorityRoll(enc,[5,2]);assert.equal(enc.chooser,'players');
+enc=E.chooseTacticalPriority(enc,'players','gm');assert.equal(enc.priority,'gm');
+enc=E.advanceTacticalPhase(enc,{approved:true,endPriorityResolved:true});assert.equal(enc.activeSide,'gm');
+assert.throws(()=>E.finishTacticalSide(enc,'players',true));
+enc=E.finishTacticalSide(enc,'gm',true);enc=E.finishTacticalSide(enc,'players',true);
+enc=E.advanceTacticalPhase(enc,{approved:true,phaseEffectsResolved:true});assert.equal(enc.phase,'shoot');
+enc=E.finishTacticalSide(enc,'gm',true);enc=E.finishTacticalSide(enc,'players',true);
+enc=E.advanceTacticalPhase(enc,{approved:true,phaseEffectsResolved:true});assert.equal(enc.phase,'fight');
+enc=E.advanceTacticalPhase(enc,{approved:true,phaseEffectsResolved:true,engagementsResolved:true});
+enc=E.advanceTacticalPhase(enc,{approved:true,endEffectsResolved:true,objectivesChecked:true});
+enc=E.tacticalPriorityRoll(enc,[4,4]);assert.equal(enc.chooser,'gm');assert.equal(enc.round,2);
+assert.equal(E.tacticalEncounterClock(enc).battle,'gate');

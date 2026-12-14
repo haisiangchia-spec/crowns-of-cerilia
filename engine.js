@@ -765,5 +765,57 @@ function tacticalProfileAudit(record,rules,options={}){
  return {profile,permanentProfile:x.permanentProfile||profile,dp:x.dp,issues,readyForFootProfile:issues.length===0,specialRules:special,blood:x.specialRules.blood,spells:x.tacticalSpells||x.spells,heroicResources:{Might:profile.Might,Will:profile.Will,Fate:profile.Fate},unverifiedCombatExecution:true};
 }
 
-const engine={tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+const tacticalPhases=Object.freeze(['priority','move','shoot','fight','end']);
+function startTacticalEncounter({id,day,sides}){
+ if(typeof id!=='string'||!id.trim()||!Number.isSafeInteger(day)||day<1||!Array.isArray(sides)||sides.length!==2||sides.some(s=>typeof s!=='string'||!s.trim())||new Set(sides).size!==2)throw Error('Unique encounter and two distinct sides required');
+ return {id,day,sides:[...sides],round:1,phase:'priority',status:'active',priority:null,previousChooser:null,chooser:null,activeSide:null,completedSides:[],priorityRolls:null};
+}
+function requireTacticalPhase(state,phase){
+ if(!state||state.status!=='active'||state.phase!==phase)throw Error('Wrong encounter phase');
+}
+function tacticalPriorityRoll(state,rolls){
+ requireTacticalPhase(state,'priority');
+ if(state.chooser!==null)throw Error('Priority choice already established');
+ if(!Array.isArray(rolls)||rolls.length!==2||rolls.some(r=>!Number.isInteger(r)||r<1||r>6))throw Error('Two D6 rolls required');
+ const [a,b]=rolls;
+ const chooser=a>b?state.sides[0]:b>a?state.sides[1]:state.round===1?null:state.sides.find(s=>s!==state.previousChooser);
+ return {...state,chooser,priorityRolls:[...rolls]};
+}
+function chooseTacticalPriority(state,chooser,side){
+ requireTacticalPhase(state,'priority');
+ if(!state.chooser||state.chooser!==chooser||state.priority!==null||!state.sides.includes(side))throw Error('Invalid Priority choice');
+ return {...state,priority:side};
+}
+function advanceTacticalPhase(state,request={}){
+ if(state.status!=='active'||request.approved!==true)throw Error('Approved active encounter required');
+ if(state.phase==='priority'){
+ if(!state.priority||request.endPriorityResolved!==true)throw Error('Resolve Priority and its effects first');
+ return {...state,phase:'move',activeSide:state.priority,completedSides:[]};
+ }
+ if(['move','shoot'].includes(state.phase)){
+ if(state.completedSides.length!==2||request.phaseEffectsResolved!==true)throw Error('Both sides and phase effects must finish');
+ return {...state,phase:state.phase==='move'?'shoot':'fight',activeSide:state.phase==='move'?state.priority:null,completedSides:[]};
+ }
+ if(state.phase==='fight'){
+ if(request.engagementsResolved!==true||request.phaseEffectsResolved!==true)throw Error('Resolve engagements and effects first');
+ return {...state,phase:'end',activeSide:null};
+ }
+ if(state.phase==='end'){
+ if(request.endEffectsResolved!==true||request.objectivesChecked!==true)throw Error('Resolve end effects and objectives first');
+ if(request.terminate===true)return {...state,status:'finished',result:request.result??null};
+ return {...state,round:state.round+1,phase:'priority',previousChooser:state.chooser,chooser:null,priority:null,priorityRolls:null,activeSide:null,completedSides:[]};
+ }
+ throw Error('Unknown phase');
+}
+function finishTacticalSide(state,side,approved=false){
+ if(state.status!=='active'||!['move','shoot'].includes(state.phase)||approved!==true||state.activeSide!==side||state.completedSides.includes(side))throw Error('Invalid side completion');
+ const completedSides=[...state.completedSides,side];
+ return {...state,completedSides,activeSide:state.sides.find(s=>!completedSides.includes(s))??null};
+}
+function tacticalEncounterClock(state,minute){
+ return bloodClock({day:state.day,minute,battle:state.status==='active'?state.id:null,round:state.status==='active'?state.round:null});
+}
+
+const engine={startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);

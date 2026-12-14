@@ -1,5 +1,5 @@
 {
-  "version": "0.2.78",
+  "version": "0.2.79",
   "rules": [
     {
       "id": "creation.guide",
@@ -7624,6 +7624,30 @@
       "effect": "Before casting, declare scope, targets, resistance and consequences. If a hostile effect permits resistance, use the ordinary opposed D20 procedure against the appropriate effective resistance skill, normally Discipline; ties preserve the status quo. A resisted spell still spends Will. Critical success does not automatically increase damage, duration or targets. A fumble wastes the Will and causes a GM-adjudicated magical complication. No personal casting during tactical combat or carryover of personal effects as tactical buffs. Verified MESBG powers use their own casting and resistance procedure in combat.",
       "chapter": "roleplay",
       "category": "Magic resolution",
+      "status": "working"
+    },
+    {
+      "id": "combat.priority",
+      "name": "Priority",
+      "effect": "Each side rolls D6. Higher roller chooses which side has Priority. First-turn ties reroll both dice; later ties give the choice to the side that did not choose in the previous turn, regardless of who actually had Priority. Record chooser and Priority separately. Resolve applicable Priority effects before movement.",
+      "chapter": "combat",
+      "category": "Turn procedure",
+      "status": "working"
+    },
+    {
+      "id": "combat.turn-sequence",
+      "name": "Turn sequence",
+      "effect": "Priority, Move, Shoot, Fight, End. During Move and Shoot the Priority side completes its normal actions before the opposing side; native Heroic Actions and specific special rules may interrupt this sequence when implemented. Fight is a shared phase of paired engagements, not a separate attack turn for each side. End resolves temporary effects, recovery and scenario objectives before starting the next turn.",
+      "chapter": "combat",
+      "category": "Turn procedure",
+      "status": "working"
+    },
+    {
+      "id": "combat.troupe",
+      "name": "Troupe encounters and objectives",
+      "effect": "Normally combine all cooperating players and retainers into one side and GM opponents into the other. Players agree activation order within their side. Do not roll personal initiative. Independent third factions require a separate scenario ruling. Define victory, retreat and termination conditions before battle; do not automatically import matched-play scoring or army break thresholds into every RPG encounter. No resource refresh on phase change or encounter entry.",
+      "chapter": "combat",
+      "category": "Turn procedure",
       "status": "working"
     }
   ],
@@ -18944,6 +18968,61 @@
               "Blood powers",
               "blood"
             ]
+          ]
+        }
+      ]
+    },
+    "combat": {
+      "intro": "Use MESBG tactical phases, with Crowns adaptations for troupe control, shared resources and scenario objectives.",
+      "sections": [
+        {
+          "title": "1. Priority",
+          "paragraphs": [
+            "Each side rolls D6. Higher roller chooses which side has Priority. First-turn ties reroll both dice; later ties give the choice to the side that did not choose in the previous turn, regardless of who actually had Priority. Record chooser and Priority separately. Resolve applicable Priority effects before movement."
+          ],
+          "example": "The players win the roll and give the GM Priority. Next round the dice tie: the GM chooses, because the players made the previous choice, even though the GM had Priority."
+        },
+        {
+          "title": "2. Turn sequence",
+          "paragraphs": [
+            "Priority, Move, Shoot, Fight, End. During Move and Shoot the Priority side completes its normal actions before the opposing side; native Heroic Actions and specific special rules may interrupt this sequence when implemented. Fight is a shared phase of paired engagements, not a separate attack turn for each side. End resolves temporary effects, recovery and scenario objectives before starting the next turn."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Phase",
+                "Procedure"
+              ],
+              "rows": [
+                [
+                  "Priority",
+                  "Roll, choose, resolve effects"
+                ],
+                [
+                  "Move",
+                  "Priority side, then opposing side"
+                ],
+                [
+                  "Shoot",
+                  "Priority side, then opposing side"
+                ],
+                [
+                  "Fight",
+                  "Resolve paired engagements"
+                ],
+                [
+                  "End",
+                  "Effects, recovery, objectives, next turn or finish"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "3. Troupe play",
+          "paragraphs": [
+            "Normally combine all cooperating players and retainers into one side and GM opponents into the other. Players agree activation order within their side. Do not roll personal initiative. Independent third factions require a separate scenario ruling. Define victory, retreat and termination conditions before battle; do not automatically import matched-play scoring or army break thresholds into every RPG encounter. No resource refresh on phase change or encounter entry.",
+            "The encounter identifier and round feed the shared blood ability clock. Character records and spent resources persist across encounters. The phase engine does not yet execute movement, attacks, Heroic interrupts or end-phase effects; the GM confirms these when complete."
           ]
         }
       ]
