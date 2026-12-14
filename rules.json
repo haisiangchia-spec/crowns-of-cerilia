@@ -1,5 +1,5 @@
 {
-  "version": "0.2.59",
+  "version": "0.2.60",
   "rules": [
     {
       "id": "creation.guide",
@@ -10219,7 +10219,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Uncanny awareness of approaching danger.",
+      "effect": "Always receive an Awareness check against personal surprise, even when surprise would ordinarily be automatic. Add +5 to that check only.",
       "chapter": "blood",
       "derivations": [
         "Azrai",
@@ -10230,7 +10230,13 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": "Awareness",
+        "effect": "Always receive an Awareness check against personal surprise, even when surprise would ordinarily be automatic. Add +5 to that check only."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.alter-appearance",
@@ -10301,7 +10307,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Access to inherited ancestral memories.",
+      "effect": "Concentrate for ten minutes to recall an event witnessed by a direct ancestor before the next generation's birth. Roll History with +5 if the memory could exist. One attempt per distinct question; no knowledge of events outside the inherited memory.",
       "chapter": "blood",
       "derivations": [
         "Brenna",
@@ -10311,7 +10317,13 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": "History",
+        "effect": "Concentrate for ten minutes to recall an event witnessed by a direct ancestor before the next generation's birth. Roll History with +5 if the memory could exist. One attempt per distinct question; no knowledge of events outside the inherited memory."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.bloodmark",
@@ -10320,7 +10332,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Recognisable hereditary sign with social significance.",
+      "effect": "A visible hereditary mark recognised by the observer grants +2 on initial Courtesy checks where the lineage commands respect. No automatic loyalty or recognition; concealment removes the benefit.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10334,7 +10346,13 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": "Courtesy",
+        "effect": "A visible hereditary mark recognised by the observer grants +2 on initial Courtesy checks where the lineage commands respect. No automatic loyalty or recognition; concealment removes the benefit."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.character-reading",
@@ -10343,7 +10361,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Supernatural insight into another person's intentions.",
+      "effect": "After direct conversation, roll a secret D20 against target 18 to discern present motives and sincerity. One attempt per person per encounter unless circumstances materially change. Magical concealment can prevent reading; not mind reading or moral alignment detection.",
       "chapter": "blood",
       "derivations": [
         "Basaia",
@@ -10353,7 +10371,14 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": null,
+        "effect": "After direct conversation, roll a secret D20 against target 18 to discern present motives and sincerity. One attempt per person per encounter unless circumstances materially change. Magical concealment can prevent reading; not mind reading or moral alignment detection.",
+        "target": 18
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.courage",
@@ -10381,7 +10406,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Discern spoken falsehood.",
+      "effect": "Concentrate on one speaker for up to ten minutes. Discern deliberate spoken lies, not mistakes, omissions or objective truth. Subject to supernatural concealment and resistance where appropriate.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10394,7 +10419,13 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": 1,
+        "check": null,
+        "effect": "Concentrate on one speaker for up to ten minutes. Discern deliberate spoken lies, not mistakes, omissions or objective truth. Subject to supernatural concealment and resistance where appropriate."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.detect-illusion",
@@ -10403,7 +10434,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Recognise deceptive visual magic.",
+      "effect": "Receive a secret Awareness check when encountering a false visual image, with +4 when actively scrutinising it. One check per illusion unless new evidence appears. Does not detect invisibility or nonvisual effects.",
       "chapter": "blood",
       "derivations": [
         "Azrai",
@@ -10416,7 +10447,13 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": "Awareness",
+        "effect": "Receive a secret Awareness check when encountering a false visual image, with +4 when actively scrutinising it. One check per illusion unless new evidence appears. Does not detect invisibility or nonvisual effects."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.direction-sense",
@@ -10425,7 +10462,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Supernatural orientation in the appropriate environment.",
+      "effect": "Know the bearing of a known destination and retrace a route. Reynir: wilderness and rural settings only; Masela: navigation at sea and ordinary bearings. Does not reveal an unknown destination or safe route.",
       "chapter": "blood",
       "derivations": [
         "Masela",
@@ -10434,7 +10471,13 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": null,
+        "effect": "Know the bearing of a known destination and retrace a route. Reynir: wilderness and rural settings only; Masela: navigation at sea and ordinary bearings. Does not reveal an unknown destination or safe route."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.divine-aura",
@@ -10506,7 +10549,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Derivation-specific supernatural perception.",
+      "effect": "Derivation determines supernatural senses; see the separate table. Only applies to personal scenes; no tactical range or accuracy modifier.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10520,7 +10563,7 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true,
+      "effectPending": false,
       "derivationsByTier": {
         "Minor": [
           "Anduiras",
@@ -10538,7 +10581,50 @@
           "Masela",
           "Vorynn"
         ]
-      }
+      },
+      "personalEffect": {
+        "uses": null,
+        "check": null,
+        "effect": "Derivation determines supernatural senses; see the separate table. Only applies to personal scenes; no tactical range or accuracy modifier."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results.",
+      "senseEffects": [
+        [
+          "Anduiras",
+          "Sense supernatural malevolence three times daily.",
+          "At will."
+        ],
+        [
+          "Azrai",
+          "See in dim light and gain +5 Awareness to spot concealment in shadows.",
+          "Also sense undead, necromancy and nearby Shadow World crossings on a successful Awareness check; no entry granted."
+        ],
+        [
+          "Basaia",
+          "Resolve distant visual details up to ten times ordinary distance.",
+          "Once daily see through ordinary or magical darkness up to 18 m for ten minutes."
+        ],
+        [
+          "Brenna",
+          "See in darkness up to 9 m; +2 Awareness against surprise.",
+          "—"
+        ],
+        [
+          "Masela",
+          "See through weather obscurement up to 36 m; hearing unaffected by weather.",
+          "Breathe underwater for ten minutes daily (provisional adaptation)."
+        ],
+        [
+          "Reynir",
+          "Track in wilderness with +5 Hunting; +5 Awareness against wilderness surprise.",
+          "—"
+        ],
+        [
+          "Vorynn",
+          "Once daily ask for an omen about a proposed course of action.",
+          "Also receive a secret target-12 check for spontaneous warnings of serious unknown danger."
+        ]
+      ]
     },
     {
       "id": "blood.fear",
@@ -10626,7 +10712,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Supernatural suggestion through speech.",
+      "effect": "Once daily, speak a reasonable suggestion to a creature that understands the language. It may resist with Discipline; success or critical resists, failure or fumble accepts the suggestion for the scene. No suicidal, impossible or inherently opposed command; no direct tactical or realm action modifier.",
       "chapter": "blood",
       "derivations": [
         "Azrai",
@@ -10635,7 +10721,13 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": 1,
+        "check": null,
+        "effect": "Once daily, speak a reasonable suggestion to a creature that understands the language. It may resist with Discipline; success or critical resists, failure or fumble accepts the suggestion for the scene. No suicidal, impossible or inherently opposed command; no direct tactical or realm action modifier."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.poison-sense",
@@ -10644,7 +10736,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Sense nearby harmful substances.",
+      "effect": "Automatically receive a secret check when a harmful substance is present within one metre (target 18), or within three metres (target 5). One check per exposure; no immunity or identification of exact toxin.",
       "chapter": "blood",
       "derivations": [
         "Azrai",
@@ -10653,7 +10745,13 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": null,
+        "effect": "Automatically receive a secret check when a harmful substance is present within one metre (target 18), or within three metres (target 5). One check per exposure; no immunity or identification of exact toxin."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.protection-from-evil",
@@ -10784,7 +10882,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Protection against supernatural reading of thoughts.",
+      "effect": "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10798,7 +10896,13 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "personalEffect": {
+        "uses": null,
+        "check": null,
+        "effect": "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented."
+      },
+      "implementation": "Personal adjudication; numeric checks and daily use helper implemented; GM supplies circumstances and narrates results."
     },
     {
       "id": "blood.mebhaighl-sense",
@@ -16933,7 +17037,7 @@
           "paragraphs": [
             "Purchase each power individually using DP. Meet both its tier's minimum BLD and its derivation restrictions. A power family can have only one active tier. Great powers require a recorded gameplay milestone and are not available to starting players.",
             "Blood abilities are separate from Arts and spells. Minor and Major powers do not directly modify MESBG combat; Great powers may have tactical effects if specifically defined. Their narrative and strategic applications are otherwise governed by the relevant rules.",
-            "The original Birthright random acquisition system is replaced by our DP system. The table below lists original core abilities, plus our adopted Long Life rule. Except for Long Life, these descriptions identify the powers' scope; their adapted resolution and use limits still require completion."
+            "The original Birthright random acquisition system is replaced by our DP system. The reference lists original core abilities and our adopted Long Life rule. Detailed personal effects are given below; remaining powers are scope descriptions until their resolution rules are completed."
           ],
           "tables": [
             {
@@ -16980,7 +17084,7 @@
                   "Alertness",
                   "Minor",
                   "Azrai, Basaia, Brenna, Reynir",
-                  "Uncanny awareness of approaching danger."
+                  "Always receive an Awareness check against personal surprise, even when surprise would ordinarily be automatic. Add +5 to that check only."
                 ],
                 [
                   "Alter Appearance",
@@ -17004,19 +17108,19 @@
                   "Blood History",
                   "Minor",
                   "Brenna, Masela, Vorynn",
-                  "Access to inherited ancestral memories."
+                  "Concentrate for ten minutes to recall an event witnessed by a direct ancestor before the next generation's birth. Roll History with +5 if the memory could exist. One attempt per distinct question; no knowledge of events outside the inherited memory."
                 ],
                 [
                   "Bloodmark",
                   "Minor",
                   "All",
-                  "Recognisable hereditary sign with social significance."
+                  "A visible hereditary mark recognised by the observer grants +2 on initial Courtesy checks where the lineage commands respect. No automatic loyalty or recognition; concealment removes the benefit."
                 ],
                 [
                   "Character Reading",
                   "Major",
                   "Basaia, Brenna, Vorynn",
-                  "Supernatural insight into another person's intentions."
+                  "After direct conversation, roll a secret D20 against target 18 to discern present motives and sincerity. One attempt per person per encounter unless circumstances materially change. Magical concealment can prevent reading; not mind reading or moral alignment detection."
                 ],
                 [
                   "Courage",
@@ -17028,19 +17132,19 @@
                   "Detect Lie",
                   "Minor",
                   "Anduiras, Basaia, Brenna, Masela, Reynir, Vorynn",
-                  "Discern spoken falsehood."
+                  "Concentrate on one speaker for up to ten minutes. Discern deliberate spoken lies, not mistakes, omissions or objective truth. Subject to supernatural concealment and resistance where appropriate."
                 ],
                 [
                   "Detect Illusion",
                   "Minor",
                   "Azrai, Basaia, Brenna, Masela, Reynir, Vorynn",
-                  "Recognise deceptive visual magic."
+                  "Receive a secret Awareness check when encountering a false visual image, with +4 when actively scrutinising it. One check per illusion unless new evidence appears. Does not detect invisibility or nonvisual effects."
                 ],
                 [
                   "Direction Sense",
                   "Minor",
                   "Masela, Reynir",
-                  "Supernatural orientation in the appropriate environment."
+                  "Know the bearing of a known destination and retrace a route. Reynir: wilderness and rural settings only; Masela: navigation at sea and ordinary bearings. Does not reveal an unknown destination or safe route."
                 ],
                 [
                   "Divine Aura",
@@ -17064,7 +17168,7 @@
                   "Enhanced Sense",
                   "Minor / Major",
                   "Minor: all; Major: except Brenna and Reynir",
-                  "Derivation-specific supernatural perception."
+                  "Derivation determines supernatural senses; see the separate table. Only applies to personal scenes; no tactical range or accuracy modifier."
                 ],
                 [
                   "Fear",
@@ -17094,13 +17198,13 @@
                   "Persuasion",
                   "Major",
                   "Azrai, Brenna",
-                  "Supernatural suggestion through speech."
+                  "Once daily, speak a reasonable suggestion to a creature that understands the language. It may resist with Discipline; success or critical resists, failure or fumble accepts the suggestion for the scene. No suicidal, impossible or inherently opposed command; no direct tactical or realm action modifier."
                 ],
                 [
                   "Poison Sense",
                   "Minor",
                   "Azrai, Reynir",
-                  "Sense nearby harmful substances."
+                  "Automatically receive a secret check when a harmful substance is present within one metre (target 18), or within three metres (target 5). One check per exposure; no immunity or identification of exact toxin."
                 ],
                 [
                   "Protection from Evil",
@@ -17142,7 +17246,120 @@
                   "Unreadable Thoughts",
                   "Minor",
                   "All",
-                  "Protection against supernatural reading of thoughts."
+                  "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Personal perception, ancestry and influence",
+          "paragraphs": [
+            "These powers are supernatural, not spells. They do not spend personal Will or grant tactical modifiers. Use only in the circumstances described. A GM may roll secretly to avoid revealing hidden information; failed checks supply no reliable answer. Do not repeat a check without changed circumstances. Daily powers recover at the next campaign day; record use even if the target resists.",
+            "The numerical checks and fixed durations below adapt the original AD&D abilities to our D20 system. Where effects depend on hidden facts, recognition, valid memories or magical concealment, the GM adjudicates those facts before resolving the power."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Power",
+                "Use"
+              ],
+              "rows": [
+                [
+                  "Alertness",
+                  "Always receive an Awareness check against personal surprise, even when surprise would ordinarily be automatic. Add +5 to that check only."
+                ],
+                [
+                  "Blood History",
+                  "Concentrate for ten minutes to recall an event witnessed by a direct ancestor before the next generation's birth. Roll History with +5 if the memory could exist. One attempt per distinct question; no knowledge of events outside the inherited memory."
+                ],
+                [
+                  "Bloodmark",
+                  "A visible hereditary mark recognised by the observer grants +2 on initial Courtesy checks where the lineage commands respect. No automatic loyalty or recognition; concealment removes the benefit."
+                ],
+                [
+                  "Character Reading",
+                  "After direct conversation, roll a secret D20 against target 18 to discern present motives and sincerity. One attempt per person per encounter unless circumstances materially change. Magical concealment can prevent reading; not mind reading or moral alignment detection."
+                ],
+                [
+                  "Detect Lie",
+                  "Concentrate on one speaker for up to ten minutes. Discern deliberate spoken lies, not mistakes, omissions or objective truth. Subject to supernatural concealment and resistance where appropriate."
+                ],
+                [
+                  "Detect Illusion",
+                  "Receive a secret Awareness check when encountering a false visual image, with +4 when actively scrutinising it. One check per illusion unless new evidence appears. Does not detect invisibility or nonvisual effects."
+                ],
+                [
+                  "Direction Sense",
+                  "Know the bearing of a known destination and retrace a route. Reynir: wilderness and rural settings only; Masela: navigation at sea and ordinary bearings. Does not reveal an unknown destination or safe route."
+                ],
+                [
+                  "Poison Sense",
+                  "Automatically receive a secret check when a harmful substance is present within one metre (target 18), or within three metres (target 5). One check per exposure; no immunity or identification of exact toxin."
+                ],
+                [
+                  "Unreadable Thoughts",
+                  "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented."
+                ],
+                [
+                  "Persuasion",
+                  "Once daily, speak a reasonable suggestion to a creature that understands the language. It may resist with Discipline; success or critical resists, failure or fumble accepts the suggestion for the scene. No suicidal, impossible or inherently opposed command; no direct tactical or realm action modifier."
+                ],
+                [
+                  "Enhanced Sense",
+                  "Derivation determines supernatural senses; see the separate table. Only applies to personal scenes; no tactical range or accuracy modifier."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Enhanced Sense by derivation",
+          "paragraphs": [
+            "Major Enhanced Sense includes the Minor benefits unless the description replaces a limit. Use personal scenes only. Record daily uses and apply the stated sensory scope; GM adjudicates omens, crossings and magical concealment."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Derivation",
+                "Minor",
+                "Major"
+              ],
+              "rows": [
+                [
+                  "Anduiras",
+                  "Sense supernatural malevolence three times daily.",
+                  "At will."
+                ],
+                [
+                  "Azrai",
+                  "See in dim light and gain +5 Awareness to spot concealment in shadows.",
+                  "Also sense undead, necromancy and nearby Shadow World crossings on a successful Awareness check; no entry granted."
+                ],
+                [
+                  "Basaia",
+                  "Resolve distant visual details up to ten times ordinary distance.",
+                  "Once daily see through ordinary or magical darkness up to 18 m for ten minutes."
+                ],
+                [
+                  "Brenna",
+                  "See in darkness up to 9 m; +2 Awareness against surprise.",
+                  "—"
+                ],
+                [
+                  "Masela",
+                  "See through weather obscurement up to 36 m; hearing unaffected by weather.",
+                  "Breathe underwater for ten minutes daily (provisional adaptation)."
+                ],
+                [
+                  "Reynir",
+                  "Track in wilderness with +5 Hunting; +5 Awareness against wilderness surprise.",
+                  "—"
+                ],
+                [
+                  "Vorynn",
+                  "Once daily ask for an omen about a proposed course of action.",
+                  "Also receive a secret target-12 check for spontaneous warnings of serious unknown danger."
                 ]
               ]
             }
