@@ -204,5 +204,23 @@ function magicEligibility(record,rules,options={}){
  return {path,truePotential:bld>0,personalSpellIds:rules.rules.filter(sp=>sp.id.startsWith('spell.')&&permitted(sp)).map(sp=>sp.id),battlefieldRitualPotential:errors.length===0&&path==='mage',realmPotential:errors.length===0&&bld>0&&['mage','priest'].includes(path),realmAccessRequiresHoldings:true,errors};
 }
 
-const engine={magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+function finalizeCreation(record,rules,config={}){
+ const c=JSON.parse(JSON.stringify(record)),errors=[];
+ const role=c.troupeRole||'main';c.troupeRole=role;c.annualDP=troupeRate(role);
+ const approved=config.approvals||{};
+ const blood=startingBloodline(rules,{bld:c.attributes?.BLD??0,derivation:c.derivation,powers:c.bloodPowers,species:c.species,approvedBloodPowers:approved.approvedBloodPowers});
+ const personality=startingPersonality({...config.personality,troupeRole:role});
+ const possessions=startingPossessions(rules,{...config.possessions,troupeRole:role,approvedArtefacts:approved.approvedArtefacts});
+ errors.push(...blood.errors,...personality.errors,...possessions.errors);
+ c.traits=personality.traits;c.passions=personality.passions;c.valorous=personality.valorous;
+ c.equipment=possessions.equipment||[];c.possessions=possessions.items||[];c.cashSP=possessions.cashSP;
+ const characterOptions={phase:'playerCreation',troupeRole:role,approvedBloodPowers:approved.approvedBloodPowers||[],approvedArtefacts:approved.approvedArtefacts||[],approvedBackgroundFortune:approved.approvedBackgroundFortune===true,approvedElvenPriest:approved.approvedElvenPriest===true,longevityHistory:blood.longevityHistory};
+ const result=evaluate(c,rules,characterOptions);
+ errors.push(...result.errors);
+ const magic=magicEligibility(c,rules,characterOptions);
+ return {record:c,result,magic,personality,possessions,characterOptions,errors:[...new Set(errors)],ready:errors.length===0,ledger:{startAge:c.age,troupeRole:role,startingAllowance:result.dp.budget,initialSpentDP:result.dp.total,earnedDP:0,initialVirtues:result.virtues,longevityHistory:blood.longevityHistory}};
+}
+
+const engine={finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
