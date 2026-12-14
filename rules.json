@@ -1,5 +1,5 @@
 {
-  "version": "0.2.68",
+  "version": "0.2.69",
   "rules": [
     {
       "id": "creation.guide",
@@ -10501,7 +10501,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Minor: +5 to personal fear resistance. Major: personal immunity to ordinary and supernatural fear; Fearless in tactical combat. Great: extends Major protection to willing nearby allies within 3 inches in tactical combat and within the immediate group in personal scenes.",
+      "effect": "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also automatically pass morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects.",
       "chapter": "blood",
       "derivations": [
         "Anduiras"
@@ -10511,10 +10511,20 @@
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "effectPending": false,
       "tactical": {
+        "Minor": [
+          {
+            "rule": "Fearless",
+            "scope": "self"
+          }
+        ],
         "Major": [
           {
             "rule": "Fearless",
             "scope": "self"
+          },
+          {
+            "rule": "Fearless",
+            "scope": "friendly models within 3 inches"
           }
         ],
         "Great": [
@@ -10739,7 +10749,7 @@
         "Great"
       ],
       "status": "working",
-      "effect": "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia fire protection once daily; Masela water walking three daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
+      "effect": "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10767,7 +10777,7 @@
         },
         "Basaia": {
           "name": "Fire protection",
-          "count": 1,
+          "count": null,
           "payload": {
             "fireProtection": true
           }
@@ -10777,6 +10787,9 @@
           "count": 3,
           "payload": {
             "waterTraversal": true
+          },
+          "duration": {
+            "minutes": 10
           }
         },
         "Reynir": {
@@ -10949,7 +10962,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Major: once daily touch one living susceptible target; failed Discipline resistance causes flight from the scion for the scene where possible. Tactical alternative: once daily before movement gain Terror for one turn, sharing the same daily use. No permanent Terror or automatic forced movement in tactical combat.",
+      "effect": "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn. +2 personal checks resisting fear. No permanent Terror.",
       "chapter": "blood",
       "derivations": [
         "Azrai"
@@ -10962,7 +10975,7 @@
         "Major": [
           {
             "rule": "Terror",
-            "scope": "once daily before movement; one turn"
+            "scope": "up to three times daily before movement; one turn; shared personal pool"
           }
         ]
       },
@@ -10972,7 +10985,7 @@
           "personal": {
             "limit": {
               "period": "day",
-              "count": 1
+              "count": 3
             },
             "requires": [
               "validTarget"
@@ -10981,7 +10994,7 @@
           "tactical": {
             "limit": {
               "period": "day",
-              "count": 1
+              "count": 3
             },
             "phase": "beforeMovement",
             "duration": {
@@ -11248,7 +11261,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Permanent limb restoration remains subject to GM adjudication.",
+      "effect": "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Recover otherwise permanent physical injuries gradually under GM adjudication; cannot regrow severed limbs or reverse magical conditions.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -17742,13 +17755,13 @@
                   "Alter Appearance",
                   "Major",
                   "Brenna, Vorynn, Azrai",
-                  "Temporary illusory disguise."
+                  "Once daily, alter apparent build and facial features for 15 minutes. A specific impersonation requires a prior meeting. This is an illusion, not a physical transformation; attributes, equipment and combat statistics remain unchanged. Resolve scrutiny using ordinary opposed personal checks. No automatic domain or tactical bonus."
                 ],
                 [
                   "Animal Affinity",
                   "Minor / Major / Great",
                   "All",
-                  "Totem empathy, then communication, then supernatural bond and transformation."
+                  "Minor: empathic communication with mutually visible totem animals within 18 m; they do not attack unless magically controlled. Major: also speak within 3 m; animals cooperate with reasonable requests. Great: also locate one totem animal at a time within 1.6 km, concentrating one round per animal to perceive through its eyes, call it or communicate mentally. Animals may risk their lives in service. Once daily transform into the totem for up to two hours. Use approved animal physical combat characteristics, retain current Wounds, Might, Will and Fate, and suspend ordinary equipment and spellcasting. No additional resource pool."
                 ],
                 [
                   "Battlewise",
@@ -17778,7 +17791,7 @@
                   "Courage",
                   "Minor / Major / Great",
                   "Anduiras",
-                  "Minor: +5 to personal fear resistance. Major: personal immunity to ordinary and supernatural fear; Fearless in tactical combat. Great: extends Major protection to willing nearby allies within 3 inches in tactical combat and within the immediate group in personal scenes."
+                  "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also automatically pass morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects."
                 ],
                 [
                   "Detect Lie",
@@ -17814,7 +17827,7 @@
                   "Elemental Control",
                   "Great",
                   "Anduiras, Basaia, Masela, Reynir",
-                  "Command the element associated with the derivation."
+                  "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations."
                 ],
                 [
                   "Enhanced Sense",
@@ -17826,7 +17839,7 @@
                   "Fear",
                   "Major",
                   "Azrai",
-                  "Major: once daily touch one living susceptible target; failed Discipline resistance causes flight from the scion for the scene where possible. Tactical alternative: once daily before movement gain Terror for one turn, sharing the same daily use. No permanent Terror or automatic forced movement in tactical combat."
+                  "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn. +2 personal checks resisting fear. No permanent Terror."
                 ],
                 [
                   "Healing",
@@ -17868,7 +17881,7 @@
                   "Regeneration",
                   "Great",
                   "Anduiras, Reynir, Azrai",
-                  "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Permanent limb restoration remains subject to GM adjudication."
+                  "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Recover otherwise permanent physical injuries gradually under GM adjudication; cannot regrow severed limbs or reverse magical conditions."
                 ],
                 [
                   "Resistance",
@@ -17880,19 +17893,19 @@
                   "Shadow Form",
                   "Great",
                   "Brenna, Azrai",
-                  "Assume an insubstantial shadow form."
+                  "Once daily become living shadow with carried equipment for 15 minutes. Concealed in shadows, traverse surfaces including water and vertical walls, but cannot fly. Cannot attack, cast, manipulate objects or control objectives. Ordinary weapons cannot wound the scion; magical weapons and applicable magical damage can. Undead ordinarily ignore the scion. Tactical activation before movement, while unengaged. Reversion grants no extra movement or resources."
                 ],
                 [
                   "Touch of Decay",
                   "Great",
                   "Azrai",
-                  "Supernatural deterioration of inanimate material."
+                  "Great, Azrai only. Once daily destroy ordinary nonliving material by touch, up to 0.5 cubic metres (classless conversion). In tactical combat, after winning a Duel, replace all Strikes with an attempt to destroy one ordinary weapon, shield or armour item belonging to an engaged opponent. An eligible target may resist using Will under the normal magical resistance procedure; resistance consumes the daily use. No living targets, magical equipment or automatic structural collapse. Personal and tactical uses share the daily limit. Approximately monthly the GM may adjudicate an involuntary manifestation, independent of voluntary expenditure."
                 ],
                 [
                   "Travel",
                   "Great",
                   "Azrai, Basaia, Brenna, Masela, Vorynn",
-                  "Supernatural travel through derivation-specific means."
+                  "Once per campaign week, teleport with carried belongings and up to five willing companions to a destination previously visited or studied by scrying. Azrai: Shadow World intersection at night; Basaia: body-sized fires at both ends, with companions protected; Brenna: connected roads or trails; Masela: shores of the same body of water; Vorynn: moonrise or moonset window. No army transport or tactical teleportation. Frequency and passenger cap are classless adaptations."
                 ],
                 [
                   "Unreadable Thoughts",
@@ -18095,7 +18108,7 @@
                 ],
                 [
                   "Courage",
-                  "Minor: +5 to personal fear resistance. Major: personal immunity to ordinary and supernatural fear; Fearless in tactical combat. Great: extends Major protection to willing nearby allies within 3 inches in tactical combat and within the immediate group in personal scenes."
+                  "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also automatically pass morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects."
                 ],
                 [
                   "Healing",
@@ -18111,7 +18124,7 @@
                 ],
                 [
                   "Regeneration",
-                  "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Permanent limb restoration remains subject to GM adjudication."
+                  "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Recover otherwise permanent physical injuries gradually under GM adjudication; cannot regrow severed limbs or reverse magical conditions."
                 ]
               ]
             }
@@ -18120,7 +18133,7 @@
         {
           "title": "Command, wrath and supernatural resistance",
           "paragraphs": [
-            "Use these powers only in their specified circumstances. Tactical rules are conditional profile references, not additional permanent statistics. Identical rules do not stack. Divine Wrath is involuntary; its temporary profile adjustments are a custom adaptation. Divine Aura and Fear share their respective daily use across modes. The original aura is temporary, so Great Divine Aura does not grant permanent Terror.",
+            "Use these powers only in their specified circumstances. Tactical rules are conditional profile references, not additional permanent statistics. Identical rules do not stack. Divine Wrath is involuntary; its temporary profile adjustments are a custom adaptation. Divine Aura and Fear share their respective daily expenditure across modes. The original aura is temporary, so Great Divine Aura does not grant permanent Terror.",
             "The Resistance hazards follow the original 1995 Birthright core descriptions; the D20 bonuses and conditional tactical die are Crowns adaptations. No die is granted against an effect that does not normally permit magical resistance."
           ],
           "tables": [
@@ -18144,7 +18157,7 @@
                 ],
                 [
                   "Fear",
-                  "Major: once daily touch one living susceptible target; failed Discipline resistance causes flight from the scion for the scene where possible. Tactical alternative: once daily before movement gain Terror for one turn, sharing the same daily use. No permanent Terror or automatic forced movement in tactical combat."
+                  "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn. +2 personal checks resisting fear. No permanent Terror."
                 ],
                 [
                   "Resistance",
@@ -18263,7 +18276,7 @@
         {
           "title": "Elemental Control — Great",
           "paragraphs": [
-            "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia fire protection once daily; Masela water walking three daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
+            "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
             "Use a GM-approved elemental profile until the creature catalogue is balanced. The weekly summoning use is shared between personal and tactical contexts. The secondary power uses a separate daily pool. Tactical summoning lasts through ten eligible rounds after the summoning round. A personal summon lasts ten minutes (provisional)."
           ],
           "tables": [
@@ -18285,7 +18298,7 @@
                   "Basaia",
                   "fire",
                   "Fire protection",
-                  "1"
+                  "Continuous"
                 ],
                 [
                   "Masela",
@@ -18308,6 +18321,13 @@
           "paragraphs": [
             "Great, Azrai only. Once daily destroy ordinary nonliving material by touch, up to 0.5 cubic metres (classless conversion). In tactical combat, after winning a Duel, replace all Strikes with an attempt to destroy one ordinary weapon, shield or armour item belonging to an engaged opponent. An eligible target may resist using Will under the normal magical resistance procedure; resistance consumes the daily use. No living targets, magical equipment or automatic structural collapse. Personal and tactical uses share the daily limit. Approximately monthly the GM may adjudicate an involuntary manifestation, independent of voluntary expenditure.",
             "Record destruction against the individual equipment instance. Recalculate equipment benefits from remaining usable items; do not subtract Defence twice. If all weapons are lost, use the unarmed rules. The GM determines involuntary manifestations and structural consequences."
+          ]
+        },
+        {
+          "title": "Source scope and provisional conversions",
+          "paragraphs": [
+            "The original 1995 Table 13 contains 28 ability families, all present here. Long Life is an additional approved Crowns rule. Twelve expanded-source candidates remain unavailable until individually approved. Later-edition abilities such as Death Touch and Wither Touch are not omissions from Table 13.",
+            "Tactical descriptors and GM-adjudicated effects are not a complete combat engine. Personal and tactical effects use the same per-character ledger; save integration must persist the returned state. The 5/10/20 DP costs and Great manifestation gate remain unchanged pending playtesting."
           ]
         }
       ]

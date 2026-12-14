@@ -397,7 +397,7 @@ function activateBloodPower(record,rules,request,options={}){
  if(spec.byDerivation){
  const d=b.secondary?.[record.derivation];
  if(!d)return {ok:false,errors:['Invalid elemental derivation']};
- spec={...spec,limit:{period:'day',count:d.count},payload:d.payload};
+ spec={...spec,limit:d.count==null?null:{period:'day',count:d.count},duration:d.duration,payload:d.payload};
  }
  }
  const payload={...(spec?.payload||{})};
@@ -426,6 +426,7 @@ function activateBloodPower(record,rules,request,options={}){
  payload.itemId=request.item.id;payload.resisted=request.resisted===true;payload.destroyed=!payload.resisted;
  }
  if(spec.kind==='transformation'&&state.effects.some(e=>e.kind==='transformation'))return {ok:false,errors:['Already transformed']};
+ if(request.mode==='tactical'&&state.effects.some(e=>e.id===request.id&&e.end.battle===state.clock.battle&&e.end.round!=null&&e.end.round>state.clock.round))return {ok:false,errors:['Power already active this round']};
  if(spec.limit||spec.additionalLimits?.length)state.uses.push({id:usageId,...state.clock});
  let effect=null;
  if(spec.duration){
@@ -455,7 +456,7 @@ function bloodFormProfile(model,effect,animalProfile){
  if(p.form!=='animal')throw Error('Unknown transformation');
  if(!animalProfile||animalProfile.approved!==true||animalProfile.totem!==p.totem)throw Error('Approved matching animal profile required');
  const overlay={};
- for(const k of ['M','F','S','D','A','C','I','Shoot'])if(Object.hasOwn(animalProfile,k))overlay[k]=animalProfile[k];
+ for(const k of ['M','F','S','D','A','C','I','Sv'])if(Object.hasOwn(animalProfile,k))overlay[k]=animalProfile[k];
  return {...model,...overlay,form:'animal',totem:p.totem,equipmentDisabled:true,castingDisabled:true,animalRules:[...(animalProfile.rules||[])]};
 }
 function animalAffinityAction(tier,derivation,request){

@@ -49,3 +49,7 @@ assert.equal(E.applyEquipmentDecay([shield,sword],'shield-1')[0].destroyed,true)
 assert.equal(E.applyEquipmentDecay([shield,sword],'shield-1',true)[0].destroyed,undefined);
 assert.equal(shield.destroyed,undefined);
 assert.throws(()=>E.applyEquipmentDecay([shield,shield],'shield-1'));
+
+assert.equal(rules.blood.filter(b=>b.tiers.length).length,29);
+assert.equal(rules.blood.find(b=>b.id==='blood.fear').activation.Major.tactical.limit.count,3);
+assert.equal(rules.blood.find(b=>b.id==='blood.courage').tactical.Minor[0].rule,'Fearless');
