@@ -1,5 +1,5 @@
 {
-  "version": "0.2.83",
+  "version": "0.2.84",
   "rules": [
     {
       "id": "creation.guide",
@@ -1431,8 +1431,8 @@
       "form": "Auram",
       "complexity": 12,
       "tactical": "Call Winds",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "4+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1441,7 +1441,20 @@
         "Cuiraécen",
         "Nesirie"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 4,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "lineOfSight": true,
+        "kind": "wind",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true
+      },
+      "tacticalEffect": "Push a single enemy up to 3 inches away from the caster, or 6 inches when channelled. Measured safe displacement; no engaged targets.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.blast",
@@ -1454,8 +1467,8 @@
       "form": "Auram",
       "complexity": 16,
       "tactical": "Sorcerous Blast",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "5+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 8,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1464,7 +1477,19 @@
         "Cuiraécen"
       ],
       "divineMinor": [],
-      "castingFloor": 5
+      "castingFloor": 5,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "lineOfSight": true,
+        "kind": "blast",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true
+      },
+      "tacticalEffect": "Push a single unengaged infantry enemy up to 3 inches away, knock prone and resolve a Strength 4 hit. Channelled: up to 6 inches and Strength 6. Mounted targets pending integration.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.vines",
@@ -1512,8 +1537,8 @@
       "form": "Mentem",
       "complexity": 12,
       "tactical": "Aura of Command",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "3+ minimum; Arts margin applies",
+      "range": "Self",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1522,7 +1547,20 @@
         "Haelyn",
         "Cuiraécen"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 3,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "lineOfSight": true,
+        "kind": "courage",
+        "range": 0,
+        "target": "self",
+        "resistible": false
+      },
+      "tacticalEffect": "Caster and approved friendly models within 3 inches gain +1 to Courage tests this round. Channelled: radius 6 inches and +2. Noncumulative.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.fear",
@@ -1535,8 +1573,8 @@
       "form": "Mentem",
       "complexity": 12,
       "tactical": "Instil Fear",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "4+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1545,7 +1583,20 @@
         "Belinik",
         "Kriesha"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 4,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "lineOfSight": true,
+        "kind": "fear",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true
+      },
+      "tacticalEffect": "After magical resistance, target tests Courage; failure prohibits charges for the current round. Channelled: -2 on this Courage test. Fearless and Bodyguard apply normally.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.stone",
