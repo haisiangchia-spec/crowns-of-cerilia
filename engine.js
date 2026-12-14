@@ -151,5 +151,30 @@ function startingPersonality(config={}){
  return {traits,passions,valorous:traits.Valorous,pointsSpent:points,errors};
 }
 
-const engine={startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+function startingPossessions(rules,config={}){
+ const errors=[],items=[],seen=new Set(),role=config.troupeRole||'main',profession=config.profession;
+ if(!Object.hasOwn(troupeRates,role))errors.push('Unknown troupe role');
+ const template=profession?rules.rules.find(x=>x.id==='npc.'+profession):null;
+ if(profession&&!template)errors.push('Unknown profession');
+ const gear=new Map(rules.rules.filter(x=>x.id.startsWith('gear.')).map(x=>[x.id,x]));
+ const entries=config.items??(template?.equipment||[]).map(id=>({id,ownership:role==='grog'?'issued':'personal',...(role==='grog'?{owner:config.household||'household pending identification'}:{})}));
+ if(!Array.isArray(entries))return {errors:['Possessions must be an array']};
+ const slots=new Set();let personalValueSP=0,issuedValueSP=0;
+ for(const entry of entries){
+ const g=gear.get(entry.id),ownership=entry.ownership||'personal';
+ if(!g||seen.has(entry.id)||!['personal','issued'].includes(ownership)){errors.push('Invalid or duplicate possession: '+entry.id);continue;}
+ if(ownership==='issued'&&(!entry.owner||typeof entry.owner!=='string')){errors.push('Issued possession requires owner: '+entry.id);continue;}
+ if(g.category==='Exceptional artefact'&&!(config.approvedArtefacts||[]).includes(entry.id)){errors.push('Artefact requires GM approval: '+entry.id);continue;}
+ if(g.slot!=='tools'&&slots.has(g.slot)){errors.push('Conflicting equipment slot: '+entry.id);continue;}
+ seen.add(entry.id);slots.add(g.slot);const price=g.priceSP??0;
+ if(ownership==='personal')personalValueSP+=price;else issuedValueSP+=price;
+ items.push({id:entry.id,ownership,...(ownership==='issued'?{owner:entry.owner}:{}),priceSP:price});
+ }
+ const cashSP=config.cashSP??0;if(!Number.isInteger(cashSP)||cashSP<0)errors.push('Personal cash must be a nonnegative integer in SP');
+ if(config.approved!==true)errors.push('Starting possessions and cash require GM approval');
+ return {items,equipment:items.map(x=>x.id),cashSP,personalValueSP,issuedValueSP,domainAssetsExcluded:true,dpCost:0,errors};
+}
+
+const engine={startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
