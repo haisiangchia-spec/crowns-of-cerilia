@@ -291,14 +291,16 @@ function resolvePersonalBloodPower(record,rules,request,options={}){
  const x=evaluate(record,rules,options);
  const b=rules.blood.find(z=>z.id===request.id),power=x.bloodPowers.find(p=>p.id===request.id),d=b?.personalEffect;
  if(x.errors.length||record.dead||!power||!d||request.mode!=='personal'||request.approved!==true) return {ok:false,errors:[...x.errors,'Eligible personal blood power and approved context required']};
- const day=request.day,used=options.uses||[];
- if(d.uses!==null&&(!Number.isInteger(day)||day<1||used.some(u=>u.id===b.id&&u.day===day)))return {ok:false,errors:['Daily blood power unavailable']};
+ const day=request.clock?.day??request.day;
+ if((d.check||['blood.character-reading','blood.poison-sense','blood.persuasion'].includes(b.id))&&(!Number.isInteger(request.roll)||request.roll<1||request.roll>20))return {ok:false,errors:['Valid d20 roll required']};
  let result=null;
  if(b.id==='blood.character-reading')result=resolveD20(18,request.roll);
  else if(b.id==='blood.poison-sense'){if(!Number.isFinite(request.distance)||request.distance<0||request.distance>3)return {ok:false,errors:['Poison outside sensory range']};result=resolveD20(request.distance<=1?18:5,request.roll);}
  else if(b.id==='blood.persuasion')result=resolveD20(request.resistanceRating,request.roll);
  else if(d.check){const bonus=b.id==='blood.alertness'||b.id==='blood.blood-history'?5:b.id==='blood.bloodmark'?2:request.activeScrutiny===true?4:0;result=resolveD20(Math.max(0,x.tacticalSkills?.[d.check]??x.skills[d.check]??0),request.roll,bonus+(request.modifier||0));}
- return {ok:true,id:b.id,tier:power.tier,result,effect:b.effect,usage:d.uses===null?null:{id:b.id,day},requiresGMAdjudication:true};
+ const activation=activateBloodPower(record,rules,{...request,clock:request.clock??{day},mode:'personal'},options);
+ if(!activation.ok)return activation;
+ return {...activation,id:b.id,tier:power.tier,result,effect:b.effect,usage:d.uses===null?null:{id:b.id,day},requiresGMAdjudication:true};
 }
 
 
@@ -308,9 +310,9 @@ function bloodTacticalRules(rules,powers){
 function bloodRecoveryCare(record,rules,id,request,options={}){
  const x=evaluate(record,rules,options),p=x.bloodPowers.find(p=>p.id===id);
  if(x.errors.length||record.dead||!p||request.approved!==true||!['blood.healing','blood.regeneration'].includes(id))return {ok:false,errors:['Eligible approved healing power required',...x.errors]};
- if(id==='blood.regeneration')return request.self===true?{ok:true,care:{magic:5,approved:true},usage:null}:{ok:false,errors:['Regeneration affects self only']};
- if(!Number.isInteger(request.day)||request.day<1||request.targetAlive!==true||(options.uses||[]).some(u=>u.id===id&&u.day===request.day))return {ok:false,errors:['Healing unavailable or invalid living target']};
- return {ok:true,care:{magic:p.tier==='Minor'?5:10,approved:true},usage:{id,day:request.day}};
+ const activation=activateBloodPower(record,rules,{...request,id,mode:'personal',clock:request.clock??{day:request.day}},options);
+ if(!activation.ok)return activation;
+ return {...activation,care:{magic:activation.payload.magic,approved:true},usage:id==='blood.regeneration'?null:{id,day:activation.state.clock.day}};
 }
 
 
@@ -363,11 +365,14 @@ function activateBloodPower(record,rules,request,options={}){
  const spec=b?.activation?.[p?.tier]?.[request.mode];
  if(x.errors.length||record.dead||!p||!spec||request.approved!==true)return {ok:false,errors:[...x.errors,'Eligible power, mode and GM approval required']};
  if((request.mode==='tactical')!==Boolean(state.clock.battle))return {ok:false,errors:['Wrong activation context']};
- if(!bloodUsageAvailable(state.uses,request.id,state.clock,spec.limit))return {ok:false,errors:['Blood power unavailable']};
+ // Legacy use records can restrict activation but never replace the authoritative ledger.
+ const historical=Array.isArray(options.uses)?options.uses:[];
+ const uses=state.uses.concat(historical.filter(u=>!state.uses.some(v=>v.id===u.id&&v.day===u.day&&(!u.battle||v.battle===u.battle))));
+ if([spec.limit,...(spec.additionalLimits||[])].some(limit=>!bloodUsageAvailable(uses,request.id,state.clock,limit)))return {ok:false,errors:['Blood power unavailable']};
  if(spec.phase&&request.phase!==spec.phase)return {ok:false,errors:['Wrong activation phase']};
  if(spec.requires?.some(k=>request[k]!==true))return {ok:false,errors:['Activation prerequisites not satisfied']};
  if(spec.kind==='transformation'&&state.effects.some(e=>e.kind==='transformation'))return {ok:false,errors:['Already transformed']};
- if(spec.limit)state.uses.push({id:request.id,...state.clock});
+ if(spec.limit||spec.additionalLimits?.length)state.uses.push({id:request.id,...state.clock});
  let effect=null;
  if(spec.duration){
  const d=spec.duration,end={};

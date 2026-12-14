@@ -11,3 +11,7 @@ assert.throws(()=>E.advanceBloodState(s,day(0)));
 assert.equal(E.endBloodEffect(s,'fear',day(1,'a',1)).state.effects.length,0);
 assert.equal(s.effects.length,1);
 console.log('Blood ledger regression checks passed');
+
+const rules=require('./rules.json');
+for(const p of rules.blood.filter(b=>b.personalEffect))for(const tier of p.tiers)assert.ok(p.activation[tier].personal);
+assert.equal(rules.blood.find(b=>b.id==='blood.healing').activation.Great.tactical.additionalLimits[0].period,'battle');
