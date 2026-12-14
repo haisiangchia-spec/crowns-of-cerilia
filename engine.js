@@ -1374,5 +1374,57 @@ function establishTacticalChallenge(enc,hero,target,request){
  }catch(error){return {ok:false,error:error.message};}
 }
 
-const engine={spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+/* Morale uses native 2D6 targets. Geometry and scenario exemptions are GM confirmed. */
+function tacticalHasRule(model,rule){
+ return (model.specialRules??[]).some(x=>x===rule||x.name===rule);
+}
+function tacticalFearless(model,request={}){
+ if(tacticalHasRule(model,'Fearless')||(model.blood??[]).some(b=>b.power==='blood.courage'))return true;
+ return (request.nearby??[]).some(a=>a.side===model.side&&!a.removed&&Number.isFinite(a.distance)&&a.distance>=0&&a.distance<=3&&(a.blood??[]).some(b=>b.power==='blood.courage'&&['Major','Great'].includes(b.tier)));
+}
+function tacticalCharacteristicTest(enc,model,request){
+ try{
+ if(enc.status!=='active'||request.approved!==true||!model.id||model.removed||!['C','I'].includes(request.characteristic))throw Error('Invalid characteristic test');
+ const courage=request.characteristic==='C';
+ if(courage&&tacticalFearless(model,request))return {ok:true,passed:true,automatic:'Fearless',encounter:enc};
+ if(courage&&tacticalHasRule(model,'Bodyguard')&&model.protecteeId&&request.protectee?.id===model.protecteeId&&request.protectee.side===model.side&&request.protectee.removed===false)return {ok:true,passed:true,automatic:'Bodyguard',encounter:enc};
+ const base=Number(String(model[request.characteristic]).replace('+','')),modifier=request.modifier??0;
+ if(!Number.isInteger(base)||base<2||base>12||!Number.isInteger(modifier)||Math.abs(modifier)>10)throw Error('Invalid characteristic target');
+ if(!Array.isArray(request.rolls)||request.rolls.length!==2||request.rolls.some(n=>!Number.isInteger(n)||n<1||n>6))throw Error('Two D6 required');
+ const will=request.will??0,might=request.might??0,ctx=tacticalInspirationState(enc,model,'Will');
+ const prior=enc.heroicSpent?.[model.id]??{},spent=prior.Will??0,contextualSpent=prior.contextualWill??0;
+ if(!Number.isSafeInteger(will)||will<0||!Number.isSafeInteger(might)||might<0||will>(ctx.locked?0:Math.max(0,(model.Will??0)+ctx.penalty-spent)+Math.max(0,ctx.award-contextualSpent)))throw Error('Insufficient Will');
+ let next=spendTacticalMight(enc,model,might);
+ const bonusWill=Math.min(will,Math.max(0,ctx.award-contextualSpent));
+ if(will){const ledger=next.heroicSpent??{},p=ledger[model.id]??{};next={...next,heroicSpent:{...ledger,[model.id]:{...p,Will:spent+will-bonusWill,contextualWill:contextualSpent+bonusWill}}};}
+ const total=request.rolls[0]+request.rolls[1]+modifier+will+might;
+ return {ok:true,passed:total>=base,total,target:base,encounter:next};
+ }catch(error){return {ok:false,error:error.message};}
+}
+function tacticalArmyMorale(enc,side,request){
+ if(enc.status!=='active'||!enc.sides.includes(side)||request.approved!==true||!Number.isSafeInteger(request.starting)||request.starting<1||!Number.isSafeInteger(request.lost)||request.lost<0||request.lost>request.starting)throw Error('Invalid army morale');
+ const fraction=request.breakFraction??0.5;
+ if(!Number.isFinite(fraction)||fraction<=0||fraction>=1)throw Error('Invalid break threshold');
+ const previous=enc.armyMorale?.[side];
+ if(previous&&(previous.starting!==request.starting||request.lost<previous.lost||previous.breakFraction!==fraction))throw Error('Army casualty ledger cannot regress');
+ const broken=!!previous?.broken||request.lost>request.starting*fraction;
+ return {...enc,armyMorale:{...(enc.armyMorale??{}),[side]:{starting:request.starting,lost:request.lost,breakFraction:fraction,broken}}};
+}
+function resolveTacticalMorale(enc,model,request){
+ try{
+ requireTacticalPhase(enc,'move');
+ if(request.approved!==true||model.side!==enc.activeSide||!enc.armyMorale?.[model.side]?.broken||model.removed)throw Error('No applicable broken army test');
+ const ledger=enc.moraleTests??[];
+ if(ledger.some(x=>x.round===enc.round&&x.modelId===model.id))throw Error('Morale already resolved');
+ let test;
+ const leader=request.leader;
+ if(leader&&leader.side===model.side&&!leader.removed&&Number.isFinite(leader.distance)&&leader.distance>=0&&leader.distance<=6&&ledger.some(x=>x.round===enc.round&&x.modelId===leader.id&&x.passed&&x.hero))test={ok:true,passed:true,automatic:'Stand Fast',encounter:enc};
+ else test=tacticalCharacteristicTest(enc,model,{...request,characteristic:'C'});
+ if(!test.ok)return test;
+ return {...test,model:{...model,removed:!test.passed||model.removed,fled:!test.passed},encounter:{...test.encounter,moraleTests:[...ledger,{round:enc.round,modelId:model.id,passed:test.passed,hero:model.hero===true}]}};
+ }catch(error){return {ok:false,error:error.message};}
+}
+
+const engine={tacticalCharacteristicTest,tacticalFearless,tacticalArmyMorale,resolveTacticalMorale,spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
