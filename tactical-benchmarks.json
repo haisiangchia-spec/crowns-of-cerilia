@@ -1,0 +1,1740 @@
+{
+  "version": "0.2.87",
+  "notes": [
+    "Synthetic development histories; milestones and bloodline increases assumed for testing, not granted to actual players.",
+    "Equipment silver cost not equalized; tactical benchmarks are not optimized.",
+    "Unused DP retained; no spent DP reassigned."
+  ],
+  "builds": [
+    {
+      "archetype": "warrior",
+      "budget": 100,
+      "record": {
+        "species": "human",
+        "age": 18,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "attributes": {
+          "STR": 16,
+          "DEX": 14,
+          "CON": 12,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 14,
+          "Athletics": 6
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "playerCreation"
+      },
+      "dp": {
+        "foundation": 51,
+        "skills": 25,
+        "arts": 0,
+        "talents": 3,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 79,
+        "budget": 100,
+        "remaining": 21
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 1,
+        "Will": 0,
+        "Fate": 0
+      },
+      "spells": []
+    },
+    {
+      "archetype": "warrior",
+      "budget": 185,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "attributes": {
+          "STR": 16,
+          "DEX": 14,
+          "CON": 12,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 18,
+          "Athletics": 14,
+          "Endurance": 16,
+          "Discipline": 12
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 79,
+        "earnedDP": 106,
+        "earnedMilestones": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I"
+        ]
+      },
+      "dp": {
+        "foundation": 51,
+        "skills": 97,
+        "arts": 0,
+        "talents": 21,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 169,
+        "budget": 185,
+        "remaining": 16
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 2,
+        "W": 2,
+        "C": "7+",
+        "I": "7+",
+        "Might": 2,
+        "Will": 1,
+        "Fate": 0
+      },
+      "spells": []
+    },
+    {
+      "archetype": "warrior",
+      "budget": 300,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "attributes": {
+          "STR": 16,
+          "DEX": 14,
+          "CON": 12,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 21,
+          "Athletics": 19,
+          "Endurance": 17,
+          "Discipline": 15
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I",
+          "Supreme Martial Mastery",
+          "Heroic Initiative III",
+          "Lord of the West",
+          "Resistant to Magic",
+          "Heroic Fortune I"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true
+        }
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 79,
+        "earnedDP": 221,
+        "earnedMilestones": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I",
+          "Supreme Martial Mastery",
+          "Heroic Initiative III",
+          "Lord of the West",
+          "Resistant to Magic",
+          "Heroic Fortune I",
+          "Exceptional Fight"
+        ]
+      },
+      "dp": {
+        "foundation": 51,
+        "skills": 138,
+        "arts": 0,
+        "talents": 62,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 251,
+        "budget": 300,
+        "remaining": 49
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 6,
+        "Sv": "—",
+        "S": 4,
+        "D": 6,
+        "A": 3,
+        "W": 2,
+        "C": "7+",
+        "I": "6+",
+        "Might": 3,
+        "Will": 1,
+        "Fate": 1
+      },
+      "spells": []
+    },
+    {
+      "archetype": "scion",
+      "budget": 100,
+      "record": {
+        "species": "human",
+        "age": 18,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "derivation": "Anduiras",
+        "attributes": {
+          "STR": 14,
+          "DEX": 12,
+          "CON": 12,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 1
+        },
+        "skills": {
+          "Sword": 14,
+          "Athletics": 6
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I"
+        ],
+        "achievements": {},
+        "bloodPowers": [
+          {
+            "id": "blood.courage",
+            "tier": "Minor"
+          }
+        ]
+      },
+      "options": {
+        "phase": "playerCreation"
+      },
+      "dp": {
+        "foundation": 39,
+        "skills": 25,
+        "arts": 0,
+        "talents": 3,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 5,
+        "total": 72,
+        "budget": 100,
+        "remaining": 28
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 1,
+        "Will": 0,
+        "Fate": 0
+      },
+      "spells": []
+    },
+    {
+      "archetype": "scion",
+      "budget": 185,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "derivation": "Anduiras",
+        "attributes": {
+          "STR": 14,
+          "DEX": 12,
+          "CON": 12,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 10
+        },
+        "skills": {
+          "Sword": 16,
+          "Athletics": 12,
+          "Endurance": 16,
+          "Discipline": 12
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I"
+        ],
+        "achievements": {},
+        "bloodPowers": [
+          {
+            "id": "blood.courage",
+            "tier": "Major"
+          },
+          {
+            "id": "blood.battlewise",
+            "tier": "Major"
+          }
+        ]
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 72,
+        "earnedDP": 113,
+        "earnedMilestones": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I"
+        ]
+      },
+      "dp": {
+        "foundation": 50,
+        "skills": 84,
+        "arts": 0,
+        "talents": 21,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 20,
+        "total": 175,
+        "budget": 185,
+        "remaining": 10
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 2,
+        "W": 2,
+        "C": "7+",
+        "I": "7+",
+        "Might": 2,
+        "Will": 1,
+        "Fate": 0
+      },
+      "spells": []
+    },
+    {
+      "archetype": "scion",
+      "budget": 300,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "derivation": "Anduiras",
+        "attributes": {
+          "STR": 14,
+          "DEX": 12,
+          "CON": 12,
+          "INT": 6,
+          "APP": 6,
+          "BLD": 20
+        },
+        "skills": {
+          "Sword": 18,
+          "Athletics": 17,
+          "Endurance": 17,
+          "Discipline": 15
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I",
+          "Resistant to Magic",
+          "Heroic Fortune I"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true
+        },
+        "bloodPowers": [
+          {
+            "id": "blood.courage",
+            "tier": "Major"
+          },
+          {
+            "id": "blood.battlewise",
+            "tier": "Major"
+          },
+          {
+            "id": "blood.regeneration",
+            "tier": "Great"
+          }
+        ]
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 72,
+        "earnedDP": 228,
+        "earnedMilestones": [
+          "Heroic Initiative I",
+          "Martial Mastery",
+          "Heroic Initiative II",
+          "Heroic Resilience",
+          "Determination I",
+          "Resistant to Magic",
+          "Heroic Fortune I",
+          "blood.regeneration|Great"
+        ]
+      },
+      "dp": {
+        "foundation": 81,
+        "skills": 118,
+        "arts": 0,
+        "talents": 29,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 40,
+        "total": 268,
+        "budget": 300,
+        "remaining": 32
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 2,
+        "W": 2,
+        "C": "7+",
+        "I": "6+",
+        "Might": 2,
+        "Will": 1,
+        "Fate": 1
+      },
+      "spells": []
+    },
+    {
+      "archetype": "magician",
+      "budget": 100,
+      "record": {
+        "species": "human",
+        "age": 18,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "arcane",
+        "attributes": {
+          "STR": 6,
+          "DEX": 6,
+          "CON": 10,
+          "INT": 18,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Arcane Magic": 10
+        },
+        "arts": {
+          "Creo": 8,
+          "Ignem": 8
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.lantern"
+        ],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "playerCreation"
+      },
+      "dp": {
+        "foundation": 37,
+        "skills": 11,
+        "arts": 14,
+        "talents": 8,
+        "spells": 8,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 78,
+        "budget": 100,
+        "remaining": 22
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 3,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.fireball",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 3
+        }
+      ]
+    },
+    {
+      "archetype": "magician",
+      "budget": 185,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "arcane",
+        "attributes": {
+          "STR": 6,
+          "DEX": 6,
+          "CON": 10,
+          "INT": 18,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Arcane Magic": 16,
+          "Discipline": 12
+        },
+        "arts": {
+          "Creo": 12,
+          "Ignem": 10,
+          "Rego": 8,
+          "Corpus": 8
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.lantern",
+          "spell.binding",
+          "spell.heal"
+        ],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 78,
+        "earnedDP": 107,
+        "earnedMilestones": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling"
+        ]
+      },
+      "dp": {
+        "foundation": 37,
+        "skills": 42,
+        "arts": 40,
+        "talents": 21,
+        "spells": 20,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 160,
+        "budget": 185,
+        "remaining": 25
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 4,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.fireball",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.binding",
+          "castingCandidate": 4
+        },
+        {
+          "id": "spell.heal",
+          "castingCandidate": 3
+        }
+      ]
+    },
+    {
+      "archetype": "magician",
+      "budget": 300,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "arcane",
+        "attributes": {
+          "STR": 6,
+          "DEX": 6,
+          "CON": 10,
+          "INT": 18,
+          "APP": 6,
+          "BLD": 0
+        },
+        "skills": {
+          "Arcane Magic": 23,
+          "Discipline": 15
+        },
+        "arts": {
+          "Creo": 16,
+          "Ignem": 12,
+          "Rego": 12,
+          "Corpus": 12,
+          "Perdo": 10
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.lantern",
+          "spell.binding",
+          "spell.heal",
+          "spell.dart",
+          "spell.counter"
+        ],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling",
+          "Greater Reserves I",
+          "Greater Reserves II",
+          "Master Caster",
+          "Resistant to Magic"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true
+        }
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 78,
+        "earnedDP": 222,
+        "earnedMilestones": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling",
+          "Greater Reserves I",
+          "Greater Reserves II",
+          "Master Caster",
+          "Resistant to Magic"
+        ]
+      },
+      "dp": {
+        "foundation": 37,
+        "skills": 79,
+        "arts": 83,
+        "talents": 61,
+        "spells": 34,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 294,
+        "budget": 300,
+        "remaining": 6
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "6+",
+        "Might": 0,
+        "Will": 6,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.fireball",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.binding",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.heal",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.dart",
+          "castingCandidate": 5
+        }
+      ]
+    },
+    {
+      "archetype": "mage",
+      "budget": 100,
+      "record": {
+        "species": "human",
+        "age": 18,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "arcane",
+        "derivation": "Vorynn",
+        "attributes": {
+          "STR": 6,
+          "DEX": 6,
+          "CON": 10,
+          "INT": 16,
+          "APP": 6,
+          "BLD": 10
+        },
+        "skills": {
+          "Arcane Magic": 10
+        },
+        "arts": {
+          "Creo": 8,
+          "Ignem": 8
+        },
+        "spells": [
+          "spell.fireball"
+        ],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "playerCreation"
+      },
+      "dp": {
+        "foundation": 41,
+        "skills": 11,
+        "arts": 14,
+        "talents": 8,
+        "spells": 4,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 78,
+        "budget": 100,
+        "remaining": 22
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 3,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.fireball",
+          "castingCandidate": 3
+        }
+      ]
+    },
+    {
+      "archetype": "mage",
+      "budget": 185,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "arcane",
+        "derivation": "Vorynn",
+        "attributes": {
+          "STR": 6,
+          "DEX": 6,
+          "CON": 10,
+          "INT": 16,
+          "APP": 6,
+          "BLD": 10
+        },
+        "skills": {
+          "Arcane Magic": 16,
+          "Discipline": 12
+        },
+        "arts": {
+          "Creo": 12,
+          "Ignem": 10,
+          "Rego": 8,
+          "Corpus": 8
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.binding",
+          "spell.heal",
+          "spell.lantern"
+        ],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 78,
+        "earnedDP": 107,
+        "earnedMilestones": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling"
+        ]
+      },
+      "dp": {
+        "foundation": 41,
+        "skills": 42,
+        "arts": 40,
+        "talents": 21,
+        "spells": 20,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 164,
+        "budget": 185,
+        "remaining": 21
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 4,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.fireball",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.binding",
+          "castingCandidate": 4
+        },
+        {
+          "id": "spell.heal",
+          "castingCandidate": 3
+        }
+      ]
+    },
+    {
+      "archetype": "mage",
+      "budget": 300,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "arcane",
+        "derivation": "Vorynn",
+        "attributes": {
+          "STR": 6,
+          "DEX": 6,
+          "CON": 10,
+          "INT": 16,
+          "APP": 6,
+          "BLD": 10
+        },
+        "skills": {
+          "Arcane Magic": 21,
+          "Discipline": 15
+        },
+        "arts": {
+          "Creo": 16,
+          "Ignem": 12,
+          "Rego": 12,
+          "Corpus": 12,
+          "Perdo": 10
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.binding",
+          "spell.heal",
+          "spell.lantern",
+          "spell.dart",
+          "spell.counter"
+        ],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling",
+          "Greater Reserves I",
+          "Greater Reserves II",
+          "Master Caster",
+          "Resistant to Magic"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true
+        }
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 78,
+        "earnedDP": 222,
+        "earnedMilestones": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling",
+          "Greater Reserves I",
+          "Greater Reserves II",
+          "Master Caster",
+          "Resistant to Magic"
+        ]
+      },
+      "dp": {
+        "foundation": 41,
+        "skills": 70,
+        "arts": 83,
+        "talents": 61,
+        "spells": 34,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 289,
+        "budget": 300,
+        "remaining": 11
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "6+",
+        "Might": 0,
+        "Will": 6,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.fireball",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.binding",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.heal",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.dart",
+          "castingCandidate": 5
+        }
+      ]
+    },
+    {
+      "archetype": "priest",
+      "budget": 100,
+      "record": {
+        "species": "human",
+        "age": 18,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "divine",
+        "deity": "Haelyn",
+        "ordained": true,
+        "attributes": {
+          "STR": 8,
+          "DEX": 8,
+          "CON": 10,
+          "INT": 16,
+          "APP": 10,
+          "BLD": 0
+        },
+        "skills": {
+          "Divine Magic": 10
+        },
+        "arts": {
+          "Creo": 8,
+          "Corpus": 8,
+          "Ignem": 6
+        },
+        "spells": [],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "playerCreation"
+      },
+      "dp": {
+        "foundation": 43,
+        "skills": 11,
+        "arts": 18,
+        "talents": 8,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 80,
+        "budget": 100,
+        "remaining": 20
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 3,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 4
+        },
+        {
+          "id": "spell.heal",
+          "castingCandidate": 4
+        }
+      ]
+    },
+    {
+      "archetype": "priest",
+      "budget": 185,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "divine",
+        "deity": "Haelyn",
+        "ordained": true,
+        "attributes": {
+          "STR": 8,
+          "DEX": 8,
+          "CON": 10,
+          "INT": 16,
+          "APP": 10,
+          "BLD": 0
+        },
+        "skills": {
+          "Divine Magic": 16,
+          "Discipline": 12,
+          "Bludgeon": 10
+        },
+        "arts": {
+          "Creo": 12,
+          "Corpus": 8,
+          "Ignem": 8,
+          "Mentem": 8,
+          "Rego": 8,
+          "Vim": 8
+        },
+        "spells": [],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 80,
+        "earnedDP": 105,
+        "earnedMilestones": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling"
+        ]
+      },
+      "dp": {
+        "foundation": 43,
+        "skills": 53,
+        "arts": 50,
+        "talents": 21,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 167,
+        "budget": 185,
+        "remaining": 18
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 4,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.binding",
+          "castingCandidate": 4
+        },
+        {
+          "id": "spell.command",
+          "castingCandidate": 5
+        },
+        {
+          "id": "spell.heal",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.ward",
+          "castingCandidate": 4
+        },
+        {
+          "id": "spell.courage",
+          "castingCandidate": 3
+        }
+      ]
+    },
+    {
+      "archetype": "priest",
+      "budget": 300,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.mace",
+          "gear.light"
+        ],
+        "tradition": "divine",
+        "deity": "Haelyn",
+        "ordained": true,
+        "attributes": {
+          "STR": 8,
+          "DEX": 8,
+          "CON": 10,
+          "INT": 16,
+          "APP": 10,
+          "BLD": 0
+        },
+        "skills": {
+          "Divine Magic": 21,
+          "Discipline": 15,
+          "Bludgeon": 12
+        },
+        "arts": {
+          "Creo": 16,
+          "Corpus": 12,
+          "Ignem": 10,
+          "Mentem": 12,
+          "Rego": 12,
+          "Vim": 12
+        },
+        "spells": [],
+        "talents": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling",
+          "Greater Reserves I",
+          "Greater Reserves II",
+          "Master Caster",
+          "Resistant to Magic"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true
+        }
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 80,
+        "earnedDP": 220,
+        "earnedMilestones": [
+          "Magical Reserves I",
+          "Magical Reserves II",
+          "Magical Reserves III",
+          "Heroic Channelling",
+          "Greater Reserves I",
+          "Greater Reserves II",
+          "Master Caster",
+          "Resistant to Magic"
+        ]
+      },
+      "dp": {
+        "foundation": 43,
+        "skills": 85,
+        "arts": 98,
+        "talents": 61,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 287,
+        "budget": 300,
+        "remaining": 13
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "—",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "6+",
+        "Might": 0,
+        "Will": 6,
+        "Fate": 0
+      },
+      "spells": [
+        {
+          "id": "spell.lantern",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.binding",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.command",
+          "castingCandidate": 4
+        },
+        {
+          "id": "spell.heal",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.ward",
+          "castingCandidate": 3
+        },
+        {
+          "id": "spell.courage",
+          "castingCandidate": 3
+        }
+      ]
+    },
+    {
+      "archetype": "commander",
+      "budget": 100,
+      "record": {
+        "species": "human",
+        "age": 18,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "attributes": {
+          "STR": 10,
+          "DEX": 10,
+          "CON": 10,
+          "INT": 16,
+          "APP": 14,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 6,
+          "Athletics": 6,
+          "Battle": 14,
+          "Leadership": 6
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "playerCreation"
+      },
+      "dp": {
+        "foundation": 61,
+        "skills": 33,
+        "arts": 0,
+        "talents": 3,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 97,
+        "budget": 100,
+        "remaining": 3
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 3,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 1,
+        "Will": 0,
+        "Fate": 0
+      },
+      "spells": []
+    },
+    {
+      "archetype": "commander",
+      "budget": 185,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "attributes": {
+          "STR": 10,
+          "DEX": 10,
+          "CON": 10,
+          "INT": 16,
+          "APP": 14,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 13,
+          "Athletics": 6,
+          "Battle": 18,
+          "Leadership": 16,
+          "Discipline": 12
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Battlefield Awareness",
+          "Forced March",
+          "Martial Mastery"
+        ],
+        "achievements": {}
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 97,
+        "earnedDP": 88,
+        "earnedMilestones": [
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Battlefield Awareness",
+          "Forced March",
+          "Martial Mastery"
+        ]
+      },
+      "dp": {
+        "foundation": 61,
+        "skills": 98,
+        "arts": 0,
+        "talents": 26,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 185,
+        "budget": 185,
+        "remaining": 0
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 2,
+        "W": 1,
+        "C": "7+",
+        "I": "6+",
+        "Might": 2,
+        "Will": 0,
+        "Fate": 0
+      },
+      "spells": []
+    },
+    {
+      "archetype": "commander",
+      "budget": 300,
+      "record": {
+        "species": "human",
+        "age": 35,
+        "troupeRole": "main",
+        "traits": {
+          "Valorous": 12
+        },
+        "equipment": [
+          "gear.sword",
+          "gear.mail",
+          "gear.shield"
+        ],
+        "attributes": {
+          "STR": 10,
+          "DEX": 10,
+          "CON": 10,
+          "INT": 16,
+          "APP": 14,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 15,
+          "Athletics": 6,
+          "Battle": 21,
+          "Leadership": 21,
+          "Discipline": 15
+        },
+        "arts": {},
+        "spells": [],
+        "talents": [
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Battlefield Awareness",
+          "Forced March",
+          "Martial Mastery",
+          "Determination I",
+          "Supreme Martial Mastery",
+          "Heroic Initiative III",
+          "Master Tactician",
+          "Inspiring Commander",
+          "Resistant to Magic",
+          "Heroic Fortune I"
+        ],
+        "achievements": {
+          "Heroic Fortune I": true
+        }
+      },
+      "options": {
+        "phase": "developedPlayer",
+        "startAge": 18,
+        "initialSpentDP": 97,
+        "earnedDP": 203,
+        "earnedMilestones": [
+          "Heroic Initiative I",
+          "Heroic Initiative II",
+          "Battlefield Awareness",
+          "Forced March",
+          "Martial Mastery",
+          "Determination I",
+          "Supreme Martial Mastery",
+          "Heroic Initiative III",
+          "Master Tactician",
+          "Inspiring Commander",
+          "Resistant to Magic",
+          "Heroic Fortune I"
+        ]
+      },
+      "dp": {
+        "foundation": 61,
+        "skills": 144,
+        "arts": 0,
+        "talents": 77,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 282,
+        "budget": 300,
+        "remaining": 18
+      },
+      "errors": [],
+      "inactive": [],
+      "unresolved": [],
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 3,
+        "W": 1,
+        "C": "7+",
+        "I": "5+",
+        "Might": 3,
+        "Will": 1,
+        "Fate": 1
+      },
+      "spells": []
+    }
+  ]
+}
