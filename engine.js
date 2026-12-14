@@ -46,6 +46,7 @@ for(const [name,v] of Object.entries(c.skills||{})){let t=skillMap.get(name),n=N
  const equipped=Array.isArray(c.equipment),gearMap=new Map(rules.rules.filter(x=>x.id.startsWith('gear.')).map(x=>[x.id,x])),items=[],slots={};let equipmentSP=0;for(const id of equipped?c.equipment:[]){const g=gearMap.get(id);if(g?.category==='Exceptional artefact'&&!options.approvedArtefacts?.includes(id)){errors.push('Artefact requires GM approval: '+id);continue}if(!g||items.some(x=>x.id===id)||g.slot!=='tools'&&slots[g.slot]){errors.push('Invalid or duplicate equipment slot: '+id);continue}items.push(g);slots[g.slot]=g;equipmentSP+=g.priceSP;}if(slots.mount)warnings.push('Mount profile not implemented; on-foot profile only');if(equipped&&slots.melee?.skill==='Lance')warnings.push('Lance rules pending; on-foot profile only');
  const s=k=>skills[k]||0,weapon=Math.max(0,...melee.map(s)),bow=Math.max(0,...ranged.map(s)),battle=s('Battle'),has=n=>active.includes(n);
  const magicRating=Math.max(s('Arcane Magic'),s('Divine Magic'));const checks={
+ ...Object.fromEntries(rules.talents.filter(t=>t.domainSpecialisation).map(t=>[t.name,()=>s(t.domainSpecialisation.skill)>=t.domainSpecialisation.rating&&(!t.domainSpecialisation.previous||has(t.domainSpecialisation.previous))])),
  'Heroic Initiative IV':()=>has('Heroic Initiative III')&&Math.max(weapon,battle)>=22,'Heroic Initiative V':()=>has('Heroic Initiative IV')&&Math.max(weapon,battle)>=23,'Heroic Initiative VI':()=>has('Heroic Initiative V')&&Math.max(weapon,battle)>=24,'Inspiring Commander':()=>s('Leadership')>=18&&battle>=16,'Lord of the West':()=>has('Martial Mastery')&&weapon>=21,'Foresight':()=>s('Divination')>=16,
  'Mighty Hero':()=>has('Heroic Initiative III'),'Resistant to Magic':()=>Math.max(s('Discipline'),magicRating)>=15,'Heroic Resolve':()=>s('Discipline')>=12,'Heroic Challenge':()=>weapon>=18,'Heroic Channelling':()=>magicRating>=12,'Master Caster':()=>magicRating>=20,'Legendary Caster':()=>magicRating>=24&&has('Master Caster'),
  'Martial Mastery':()=>weapon>=16||(weapon>=10&&battle>=16),
@@ -251,5 +252,20 @@ function resolveSkill(record,rules,name,roll,modifier=0,options={}){
  return {...resolveD20(effective,roll,modifier+virtueBonus),skill:name,effective,virtueBonus,modifier,validationErrors:x.errors};
 }
 
-const engine={resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+function domainTalentBonus(record,rules,skill,action,options={}){
+ const x=evaluate(record,rules,options);
+ const active=x.tacticalActive||x.active;
+ const candidates=rules.talents.filter(t=>active.includes(t.name)&&t.domainSpecialisation?.skill===skill&&t.domainSpecialisation.actions.includes(action));
+ const best=candidates.sort((a,b)=>b.domainSpecialisation.bonus-a.domainSpecialisation.bonus)[0];
+ return {bonus:best?.domainSpecialisation.bonus||0,talent:best?.name||null,validationErrors:x.errors};
+}
+function resolveDomainSpecialisation(record,rules,skill,action,roll,modifier=0,options={}){
+ const x=domainTalentBonus(record,rules,skill,action,options);
+ const check=resolveSkill(record,rules,skill,roll,modifier,options);
+ const specialisationBonus=Math.max(0,x.bonus-check.virtueBonus);
+ return {...check,...resolveD20(check.effective,roll,modifier+check.virtueBonus+specialisationBonus),specialisationBonus,domainTalent:x.talent};
+}
+
+const engine={resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
