@@ -1,5 +1,5 @@
 {
-  "version": "0.2.42",
+  "version": "0.2.43",
   "rules": [
     {
       "id": "rule.1",
@@ -3397,7 +3397,7 @@
       "chapter": "generation",
       "category": "Character laboratory",
       "name": "Experimental lifetime budgets",
-      "effect": "Human, half-elf, halfling, orc and dwarf: 125 DP at racial maturity, then 5 per chronological adult year; childhood interpolation from zero at age 6. Maturity 18/18/18/12/30 respectively. Elf: 100 foundation allowance at incarnation age 0–6, then 5 DP per year after age 6. NPC alternative annual rates for lab only.",
+      "effect": "Human, half-elf, halfling, orc and dwarf: 125 DP at racial maturity, then 5 per chronological adult year; childhood interpolation from zero at age 6. Maturity 18/18/18/12/30 respectively. Elf: 100 foundation allowance at incarnation age 0–6, then 5 DP per year after age 6. Generated NPCs draw a fixed lifetime-average adult background rate of 5–10 DP/year; player creation remains 5.",
       "status": "draft"
     },
     {
@@ -7158,9 +7158,9 @@
       "id": "generation.npc-career-development",
       "chapter": "generation",
       "category": "NPC development",
-      "name": "Career development within fixed background DP",
+      "name": "Career development within background DP",
       "status": "working",
-      "effect": "Generated NPCs retain exactly 5 DP per adult background year. From six adult years, seeded profession-specific primary and supporting skill development supplements the core template; established, veteran and master stages broaden plausible targets without exceeding innate aptitude or available DP. Retry ordinary template talents when prerequisites are met. No additional DP, automatic exceptional milestones or compulsory budget exhaustion. Unspent background DP is discarded on promotion."
+      "effect": "Generated NPCs draw a fixed lifetime-average rate of 5–10 DP per adult background year; higher rates are increasingly rare. From six adult years, seeded profession-specific primary and supporting skill development supplements the core template; established, veteran and master stages broaden plausible targets without exceeding innate aptitude or available DP. Retry ordinary template talents when prerequisites are met. No additional DP, automatic exceptional milestones or compulsory budget exhaustion. Unspent background DP is discarded on promotion."
     },
     {
       "id": "generation.npc-career-magic-talents",
@@ -7168,7 +7168,7 @@
       "category": "NPC development",
       "name": "Ordinary career talents and magical development",
       "status": "working",
-      "effect": "Established and veteran NPCs may purchase ordinary profession-specific talents only when active prerequisites are met. Casters reserve up to 35% (established) or 50% (veteran/master) of the unused core-template budget for their existing Arts specialisations and compatible arcane spells. Divine access remains governed by deity grants. All spending remains within fixed 5 DP/adult year; no extra DP or automatic exceptional milestones. Unspent DP remains permissible."
+      "effect": "Established and veteran NPCs may purchase ordinary profession-specific talents only when active prerequisites are met. Casters reserve up to 35% (established) or 50% (veteran/master) of the unused core-template budget for their existing Arts specialisations and compatible arcane spells. Divine access remains governed by deity grants. All spending remains within assigned 5–10 DP/adult year; no extra DP or automatic exceptional milestones. Unspent DP remains permissible."
     },
     {
       "id": "generation.npc-exceptional-career",
@@ -7177,6 +7177,14 @@
       "name": "Rare exceptional career achievements",
       "status": "working",
       "effect": "After 16 adult years, a seeded exceptional career opportunity has probability min(8%,1.5%+0.15 percentage points per additional adult year). At most one generated achievement; only profession-specific candidates with legal innate aptitude, active prerequisites and sufficient existing DP qualify. Milestones grant eligibility, never DP. The generator returns achievement evidence and explicit earnedMilestones options for re-evaluation and promotion; no automatic player-creation access. Rates are provisional."
+    },
+    {
+      "id": "generation.npc-potential-background",
+      "chapter": "generation",
+      "category": "NPC development",
+      "name": "Innate potential and exceptional backgrounds",
+      "status": "working",
+      "effect": "Independent seeded background rate and innate potential draws. Annual DP rates 5/6/7/8/9/10 have weights 70/15/8/4/2/1%; represent ordinary career, intensive training, distinguished service, campaign veteran, former adventurer and renowned adventurer. Rate is a lifetime-average adult background allowance, not gameplay income. Innate potential weights ordinary/gifted/exceptional/prodigious 70/20/9/1%; nonordinary templates attempt one profession-relevant attribute target 16/18/20 subject to available DP and 100 foundation ceiling. Player creation stays at 5 DP/year; promotion discards unspent background DP and records approved NPC rate for original spend validation. No exceptional milestone is automatically awarded."
     }
   ],
   "skills": [
