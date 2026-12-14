@@ -1,5 +1,5 @@
 {
-  "version": "0.2.66",
+  "version": "0.2.67",
   "rules": [
     {
       "id": "creation.guide",
@@ -10738,8 +10738,8 @@
       "tiers": [
         "Great"
       ],
-      "status": "draft",
-      "effect": "Command the element associated with the derivation.",
+      "status": "working",
+      "effect": "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia fire protection once daily; Masela water walking three daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10750,7 +10750,100 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "elements": {
+        "Anduiras": "air",
+        "Basaia": "fire",
+        "Masela": "water",
+        "Reynir": "earth"
+      },
+      "secondary": {
+        "Anduiras": {
+          "name": "Gust of wind",
+          "count": 3,
+          "payload": {
+            "displacement": true
+          }
+        },
+        "Basaia": {
+          "name": "Fire protection",
+          "count": 1,
+          "payload": {
+            "fireProtection": true
+          }
+        },
+        "Masela": {
+          "name": "Water walking",
+          "count": 3,
+          "payload": {
+            "waterTraversal": true
+          }
+        },
+        "Reynir": {
+          "name": "Meld into stone or passwall",
+          "count": 1,
+          "payload": {
+            "stoneTraversal": true
+          }
+        }
+      },
+      "activation": {
+        "Great": {
+          "personal": {
+            "actions": {
+              "summon": {
+                "limit": {
+                  "period": "week",
+                  "count": 1
+                },
+                "kind": "summon",
+                "duration": {
+                  "minutes": 10
+                },
+                "requires": [
+                  "validPlacement"
+                ],
+                "payload": {
+                  "summon": true
+                }
+              },
+              "secondary": {
+                "byDerivation": true
+              }
+            }
+          },
+          "tactical": {
+            "actions": {
+              "summon": {
+                "limit": {
+                  "period": "week",
+                  "count": 1
+                },
+                "kind": "summon",
+                "duration": {
+                  "rounds": 11
+                },
+                "phase": "activation",
+                "requires": [
+                  "validPlacement",
+                  "forgoMovementAndCasting"
+                ],
+                "payload": {
+                  "summon": true
+                }
+              },
+              "secondary": {
+                "byDerivation": true,
+                "phase": "activation",
+                "requires": [
+                  "validTarget",
+                  "forgoMovementAndCasting"
+                ]
+              }
+            }
+          }
+        }
+      }
     },
     {
       "id": "blood.enhanced-sense",
@@ -18123,6 +18216,49 @@
                 [
                   "Azrai",
                   "serpent"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Elemental Control — Great",
+          "paragraphs": [
+            "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia fire protection once daily; Masela water walking three daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
+            "Use a GM-approved elemental profile until the creature catalogue is balanced. The weekly summoning use is shared between personal and tactical contexts. The secondary power uses a separate daily pool. Tactical summoning lasts through ten eligible rounds after the summoning round. A personal summon lasts ten minutes (provisional)."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Derivation",
+                "Element",
+                "Secondary power",
+                "Uses per day"
+              ],
+              "rows": [
+                [
+                  "Anduiras",
+                  "air",
+                  "Gust of wind",
+                  "3"
+                ],
+                [
+                  "Basaia",
+                  "fire",
+                  "Fire protection",
+                  "1"
+                ],
+                [
+                  "Masela",
+                  "water",
+                  "Water walking",
+                  "3"
+                ],
+                [
+                  "Reynir",
+                  "earth",
+                  "Meld into stone or passwall",
+                  "1"
                 ]
               ]
             }

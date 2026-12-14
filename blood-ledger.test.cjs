@@ -31,3 +31,11 @@ assert.throws(()=>E.bloodFormProfile(baseModel,animalEffect,{approved:true,totem
 assert.equal(E.bloodFormProfile(baseModel,{kind:'transformation',payload:{form:'shadow'}}).attacksDisabled,true);
 assert.equal(E.animalAffinityAction('Minor','Reynir',{approved:true,totem:'wolf',action:'empathy',distance:18,mutualVisibility:true}).ok,true);
 assert.equal(E.animalAffinityAction('Major','Reynir',{approved:true,totem:'wolf',action:'locate',distance:100,concentratedRound:true}).ok,false);
+
+const summon={kind:'summon',id:'blood.elemental-control',end:{battle:'a',round:12},payload:{entityId:'elemental-1',element:'air',firstRound:2}};
+const air={approved:true,element:'air',Might:3,W:2};
+assert.equal(E.summonedBloodCreature(summon,air,{day:1,battle:'a',round:1}).canAct,false);
+assert.equal(E.summonedBloodCreature(summon,air,{day:1,battle:'a',round:2}).Might,0);
+assert.throws(()=>E.summonedBloodCreature(summon,air,{day:1,battle:'a',round:12}));
+assert.deepEqual(E.expiredSummonIds([summon]),['elemental-1']);
+assert.equal(E.bloodUsageAvailable([{id:'blood.elemental-control:summon',day:1}],'blood.elemental-control:secondary',{day:1},{period:'day',count:1}),true);

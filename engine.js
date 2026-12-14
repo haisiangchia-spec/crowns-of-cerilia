@@ -374,19 +374,41 @@ function activateBloodPower(record,rules,request,options={}){
  try{
  const {state,expired}=advanceBloodState(record.bloodState,request.clock);
  const x=evaluate(record,rules,options),p=x.bloodPowers.find(p=>p.id===request.id),b=rules.blood.find(b=>b.id===request.id);
- const spec=b?.activation?.[p?.tier]?.[request.mode];
+ let spec=b?.activation?.[p?.tier]?.[request.mode];
+ let usageId=request.id;
+ if(spec?.actions){
+ if(!Object.hasOwn(spec.actions,request.action||''))return {ok:false,errors:['Select a valid power action']};
+ spec=spec.actions[request.action];
+ usageId=request.id+':'+request.action;
+ if(spec.byDerivation){
+ const d=b.secondary?.[record.derivation];
+ if(!d)return {ok:false,errors:['Invalid elemental derivation']};
+ spec={...spec,limit:{period:'day',count:d.count},payload:d.payload};
+ }
+ }
+ const payload={...(spec?.payload||{})};
+ if(request.id==='blood.elemental-control'){
+ payload.element=b.elements?.[record.derivation];
+ if(!payload.element)return {ok:false,errors:['Invalid elemental derivation']};
+ if(request.action==='summon'){
+ if(state.effects.some(e=>e.kind==='summon'&&e.id===request.id))return {ok:false,errors:['Elemental already summoned']};
+ if(typeof request.entityId!=='string'||!request.entityId.trim())return {ok:false,errors:['Unique summoned entity ID required']};
+ payload.entityId=request.entityId;
+ payload.firstRound=state.clock.round==null?null:state.clock.round+1;
+ }
+ }
  if(x.errors.length||record.dead||!p||!spec||request.approved!==true)return {ok:false,errors:[...x.errors,'Eligible power, mode and GM approval required']};
  if((request.mode==='tactical')!==Boolean(state.clock.battle))return {ok:false,errors:['Wrong activation context']};
  // Legacy use records can restrict activation but never replace the authoritative ledger.
  const historical=Array.isArray(options.uses)?options.uses:[];
  const uses=state.uses.concat(historical.filter(u=>!state.uses.some(v=>v.id===u.id&&v.day===u.day&&(!u.battle||v.battle===u.battle))));
- if([spec.limit,...(spec.additionalLimits||[])].some(limit=>!bloodUsageAvailable(uses,request.id,state.clock,limit)))return {ok:false,errors:['Blood power unavailable']};
+ if([spec.limit,...(spec.additionalLimits||[])].some(limit=>!bloodUsageAvailable(uses,usageId,state.clock,limit)))return {ok:false,errors:['Blood power unavailable']};
  if(spec.phase&&request.phase!==spec.phase)return {ok:false,errors:['Wrong activation phase']};
  if(spec.requires?.some(k=>request[k]!==true))return {ok:false,errors:['Activation prerequisites not satisfied']};
  if(request.id==='blood.alter-appearance'&&(request.impersonation===true&&request.metSubject!==true))return {ok:false,errors:['Impersonation requires prior meeting']};
  if(request.id==='blood.travel'){const error=validateBloodTravel(record.derivation,request);if(error)return {ok:false,errors:[error]};}
  if(spec.kind==='transformation'&&state.effects.some(e=>e.kind==='transformation'))return {ok:false,errors:['Already transformed']};
- if(spec.limit||spec.additionalLimits?.length)state.uses.push({id:request.id,...state.clock});
+ if(spec.limit||spec.additionalLimits?.length)state.uses.push({id:usageId,...state.clock});
  let effect=null;
  if(spec.duration){
  const d=spec.duration,end={};
@@ -394,10 +416,10 @@ function activateBloodPower(record,rules,request,options={}){
  if(d.battle)end.battle=state.clock.battle;
  if(d.days!=null)end.day=state.clock.day+d.days;
  if(d.minutes!=null){if(state.clock.minute==null)throw Error('Minute duration requires campaign minute');end.minute=(state.clock.day-1)*1440+state.clock.minute+d.minutes;}
- effect={id:request.id,kind:spec.kind||'temporary',end,payload:{...(spec.payload||{}),...(request.id==='blood.animal-affinity'?{totem:b.totems[record.derivation]}:{})}};
+ effect={id:request.id,kind:spec.kind||'temporary',end,payload:{...payload,...(request.id==='blood.animal-affinity'?{totem:b.totems[record.derivation]}:{})}};
  state.effects.push(effect);
  }
- return {ok:true,state,expired,effect,payload:spec.payload||{},requiresGMAdjudication:true};
+ return {ok:true,state,expired,effect,payload,requiresGMAdjudication:true};
  }catch(e){return {ok:false,errors:[e.message]};}
 }
 function endBloodEffect(state,id,clock){
@@ -430,5 +452,14 @@ function animalAffinityAction(tier,derivation,request){
  return {ok:false};
 }
 
-const engine={bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+function summonedBloodCreature(effect,profile,clock){
+ if(effect?.kind!=='summon'||!effect.payload?.entityId)throw Error('Active summon required');
+ const now=bloodClock(clock),end=effect.end,p=effect.payload;
+ if((end.battle!=null&&(end.battle!==now.battle||now.round>=end.round))||(end.minute!=null&&(now.minute==null||(now.day-1)*1440+now.minute>=end.minute)))throw Error('Summon expired');
+ if(!profile||profile.approved!==true||profile.element!==p.element)throw Error('Approved matching elemental profile required');
+ return {...profile,id:p.entityId,temporary:true,heroicActionsDisabled:true,summoningDisabled:true,Might:0,canAct:p.firstRound==null||now.round>=p.firstRound};
+}
+function expiredSummonIds(expired){return expired.filter(e=>e.kind==='summon'&&e.payload?.entityId).map(e=>e.payload.entityId);}
+
+const engine={summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
