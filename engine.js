@@ -789,6 +789,7 @@ function chooseTacticalPriority(state,chooser,side){
 }
 function advanceTacticalPhase(state,request={}){
  if(state.status!=='active'||request.approved!==true)throw Error('Approved active encounter required');
+ if((state.pendingHeroicWounds??[]).some(w=>!w.resolved))throw Error('Resolve pending wounds first');
  if(state.phase==='priority'){
  if(!state.priority||request.endPriorityResolved!==true)throw Error('Resolve Priority and its effects first');
  return {...state,phase:'move',activeSide:state.priority,completedSides:[]};
@@ -855,6 +856,11 @@ function validateTacticalMove(enc,model,request){
  const newZones=entered.filter(z=>!start.some(s=>s.id===z.id));
  if(!charge&&newZones.length)return fail('Ordinary move enters enemy control zone');
  if(charge&&newZones.length&&!newZones.filter(z=>z.first===true).some(z=>targets.some(t=>t.id===z.id)))return fail('Charge must respect first reachable control zone; special exceptions require GM handling');
+ if((enc.pendingHeroicWounds??[]).some(w=>!w.resolved))return fail('Resolve pending wounds first');
+ if(model.chargeThrowEncounter===enc.id&&model.chargeThrowRound===enc.round){
+ if(request.throwTargetAlive!==true&&request.throwTargetAlive!==false)return fail('Confirm throwing target survival');
+ if(request.throwTargetAlive&&(!charge||!targets.some(t=>t.id===model.chargeThrowTarget)))return fail('Continue charge against surviving target');
+ }
  const cost=tacticalMovementCost(request.segments??[])+(request.standUp===true||request.lieDown===true?model.M/2:0);
  if(request.standUp===true&&request.lieDown===true||request.standUp===true&&!model.prone||request.lieDown===true&&model.prone)return fail('Invalid posture change');
  if(model.prone&&!request.standUp&&cost>0||charge&&(model.prone&&!request.standUp||request.lieDown))return fail('Prone model must stand to move or charge');
@@ -889,7 +895,10 @@ function tacticalWound(S,D,rolls){
 function resolveTacticalShot(enc,shooter,target,request){
  const fail=error=>({ok:false,error});
  try{
- requireTacticalPhase(enc,'shoot');
+ const charge=request.chargeThrow===true;
+ requireTacticalPhase(enc,charge?'move':'shoot');
+ if((enc.pendingHeroicWounds??[]).some(w=>!w.resolved))return fail('Resolve pending wounds first');
+ if(charge&&(shooter.rangedWeapon!=='gear.javelin'||request.chargeApproved!==true||request.distance!==1||shooter.lastMoveEncounter===enc.id&&shooter.lastMoveRound===enc.round||!request.chargePath))return fail('Approved throwing weapon charge required');
  if(request.approved!==true||shooter.side!==enc.activeSide||shooter.engaged||shooter.prone||shooter.removed||shooter.activationLost||shooter.traversalAttempted||shooter.cannotShoot)return fail('Shooter ineligible');
  if(!shooter.id||!target.id||target.removed||target.side===shooter.side||!enc.sides.includes(target.side)||request.visible!==true)return fail('Invalid visible enemy target');
  const weapon=missileProfiles[shooter.rangedWeapon];
@@ -910,8 +919,11 @@ function resolveTacticalShot(enc,shooter,target,request){
  const die=n=>{if(!Number.isInteger(n)||n<1||n>6)throw Error('Invalid D6');return n;};
  const modifier=request.hitPenalty??0;
  if(!Number.isInteger(modifier)||modifier<0)return fail('Invalid hit penalty');
- const threshold=Math.min(6,base+Number(moved>0)+modifier);
- const hit=die(request.hitRoll)>=threshold;
+ const threshold=Math.min(6,base+Number(!charge&&moved>0)+modifier);
+ let next=enc;
+ const boosted=tacticalBoostDie(next,shooter,request.hitRoll,request.hitMight??0);
+ next=boosted.encounter;
+ const hit=boosted.roll>=threshold;
  let victim=hit?target:null,blocked=false;
  if(hit){
  for(const o of obs){if(die(o.roll)<4){victim=o.kind==='model'?o:null;blocked=true;break;}}
@@ -919,8 +931,24 @@ function resolveTacticalShot(enc,shooter,target,request){
  }
  // Cavalry allocation and exceptional rerolls are deferred; never silently resolve them as infantry.
  if(victim?.mounted)return fail('Mounted target allocation requires separate cavalry resolution');
- const wound=victim?tacticalWound(weapon.S,victim.D,request.woundRolls??[]):null;
- return {ok:true,shooter:{...shooter,lastShotEncounter:enc.id,lastShotRound:enc.round,shotsUsed:used+1},hit,threshold,blocked,victimId:victim?.id??null,wound,pendingWound:wound?.wounded?{modelId:victim.id,count:1}:null};
+ let wound=null;
+ if(victim){
+ const dice=[...(request.woundRolls??[])],amounts=request.woundMight??[],targets=woundTarget(weapon.S,victim.D);
+ if(!Array.isArray(amounts)||amounts.length>dice.length)throw Error('Invalid wound Might');
+ for(const [i,amount] of amounts.entries()){
+ if(i>=targets.length||i===1&&dice[0]<targets[0])throw Error('Unused wound die');
+ const boosted=tacticalBoostDie(next,shooter,dice[i],amount);
+ next=boosted.encounter;dice[i]=boosted.roll;
+ }
+ wound=tacticalWound(weapon.S,victim.D,dice);
+ }else if((request.woundMight??[]).length)throw Error('No wound roll available');
+ const pendingWound=wound?.wounded?{modelId:victim.id,count:1}:null;
+ if(pendingWound){
+ const id=JSON.stringify([enc.round,charge?'throw':'shot',shooter.id,used]);
+ next={...next,pendingHeroicWounds:[...(next.pendingHeroicWounds??[]),{id,modelId:victim.id,resolved:false}]};
+ }
+ const updated={...shooter,lastShotEncounter:enc.id,lastShotRound:enc.round,shotsUsed:used+1,...(charge?{chargeThrowEncounter:enc.id,chargeThrowRound:enc.round,chargeThrowTarget:target.id}: {})};
+ return {ok:true,encounter:next,shooter:updated,hit,threshold,blocked,victimId:victim?.id??null,wound,pendingWound,chargeContinuation:charge?{targetId:target.id,requiredIfAlive:true,resolveWoundsFirst:true}:null};
  }catch(error){return fail(error.message);}
 }
 
