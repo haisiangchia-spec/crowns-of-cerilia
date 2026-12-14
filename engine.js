@@ -1093,6 +1093,11 @@ function tacticalRoundModel(enc,model){
  }
  return model;
 }
+function detachTacticalMount(enc,mount){
+ const row=enc.woundRoster?.[mount.id];
+ if(!row||row.removed)return enc;
+ return {...enc,woundRoster:{...enc.woundRoster,[mount.id]:{...row,ownerId:null,removed:mount.A===0,counts:false}}};
+}
 function tacticalDismount(enc,rider,request){
  try{
  requireTacticalPhase(enc,'move');
@@ -1101,7 +1106,7 @@ function tacticalDismount(enc,rider,request){
  if(tacticalPendingDamage(enc))throw Error('Resolve pending wounds first');
  const {mount,footMove,...rest}=rider;
  if(!Number.isFinite(footMove)||footMove<=0)throw Error('Missing foot movement');
- return {ok:true,model:{...rest,mounted:false,M:footMove,lastMoveEncounter:enc.id,lastMoveRound:enc.round,moved:true,movementSpent:footMove},separatedMount:mount.A===0?null:{...mount,requiresCourage:true}};
+ return {ok:true,model:{...rest,mounted:false,M:footMove,lastMoveEncounter:enc.id,lastMoveRound:enc.round,moved:true,movementSpent:footMove},separatedMount:mount.A===0?null:{...mount,requiresCourage:true},encounter:detachTacticalMount(enc,mount)};
  }catch(error){return {ok:false,error:error.message};}
 }
 function tacticalMount(rider,mount){
@@ -1127,7 +1132,7 @@ function tacticalThrownRider(enc,rider,request){
  const {mount,footMove,...rest}=rider;
  const model={...rest,mounted:false,M:footMove,prone:roll===1,activationLost:roll<6,cannotShoot:roll<6,cannotStrike:roll<6,cannotCast:roll<6,thrownRound:enc.round,thrownEncounter:enc.id};
  const pending=wound?.wounded?[{id:JSON.stringify([enc.round,'fall',rider.id]),modelId:rider.id,resolved:false}]:[];
- return {ok:true,model,roll,wound,separatedMount:request.cause==='mountSlain'||mount.A===0?null:{...mount,requiresCourage:true},encounter:{...boosted.encounter,pendingMountFalls:(enc.pendingMountFalls??[]).filter(x=>x.riderId!==rider.id),thrownRiders:[...(enc.thrownRiders??[]),key],pendingHeroicWounds:[...(enc.pendingHeroicWounds??[]),...pending]}};
+ return {ok:true,model,roll,wound,separatedMount:request.cause==='mountSlain'||mount.A===0?null:{...mount,requiresCourage:true},encounter:{...detachTacticalMount(boosted.encounter,mount),pendingMountFalls:(enc.pendingMountFalls??[]).filter(x=>x.riderId!==rider.id),thrownRiders:[...(enc.thrownRiders??[]),key],pendingHeroicWounds:[...(enc.pendingHeroicWounds??[]),...pending]}};
  }catch(error){return {ok:false,error:error.message};}
 }
 /* Core infantry fights; contact, support eligibility and retreat geometry are GM confirmed. */
@@ -1583,13 +1588,17 @@ function resolveTacticalAreaHit(enc,caster,target,request){
  requireTacticalPhase(enc,'move');
  const p=(enc.pendingMagic??[]).find(x=>x.id===request.id&&x.resolved&&!x.resisted&&!x.effectApplied&&x.areaExpanded&&x.definition.kind==='areaDamage');
  if(request.approved!==true||!p||p.casterId!==caster.id||p.targetId!==target.id||target.removed)throw Error('No eligible area hit');
- if(target.mounted)throw Error('Mounted area hit requires cavalry integration');
+ target=tacticalWoundModel(enc,target);
  const strength=p.channelled?(p.definition.channelStrength??p.definition.strength):p.definition.strength;
  const wound=tacticalWound(strength,target.D,request.woundRolls??[]);
  const knockProne=p.definition.prone===true||p.channelled&&p.definition.channelProne===true;
- const model={...target,...(knockProne?{prone:true}:{})};
+ let model={...target,...(knockProne?{prone:true}:{})},next=enc,separatedMount=null;
+ if(knockProne&&target.mounted){
+ const fall=tacticalThrownRider(next,target,{approved:true,cause:'knockedProne',woundRolls:request.fallWoundRolls??[]});
+ if(!fall.ok)throw Error(fall.error);next=fall.encounter;model=fall.model;separatedMount=fall.separatedMount;
+ }
  const pendingWound=wound.wounded?{id:JSON.stringify(['area',p.id,target.id]),modelId:target.id,resolved:false}:null;
- return {ok:true,model,wound,pendingWound,encounter:{...enc,pendingMagic:enc.pendingMagic.map(x=>x.id===p.id?{...x,effectApplied:true}:x),pendingHeroicWounds:[...(enc.pendingHeroicWounds??[]),...(pendingWound?[pendingWound]:[])]}};
+ return {ok:true,model,wound,pendingWound,separatedMount,encounter:{...next,pendingMagic:next.pendingMagic.map(x=>x.id===p.id?{...x,effectApplied:true}:x),pendingHeroicWounds:[...(next.pendingHeroicWounds??[]),...(pendingWound?[pendingWound]:[])]}};
  }catch(error){return {ok:false,error:error.message};}
 }
 function resolveTacticalMagicResistance(enc,target,request){
@@ -1711,7 +1720,8 @@ function resolveTacticalMovementMagic(enc,caster,target,request){
  const p=(enc.pendingMagic??[]).find(x=>x.id===request.id&&x.resolved&&!x.resisted&&!x.effectApplied);
  if(request.approved!==true||!p||p.casterId!==caster.id||p.targetId!==target.id||target.removed||!['wind','blast','courage','fear'].includes(p.definition.kind))throw Error('No eligible movement or morale spell');
  const kind=p.definition.kind;
- let next=enc,model=target,wound=null,effect=null;
+ target=tacticalWoundModel(enc,target);
+ let next=enc,model=target,wound=null,effect=null,separatedMount=null;
  if(kind==='courage'){
  const members=request.members??[],radius=p.channelled?6:3;
  if(!Array.isArray(members)||members.some(m=>!m.id||m.id===target.id||m.side!==target.side||m.removed||!Number.isFinite(m.distance)||m.distance<0||m.distance>radius)||new Set(members.map(m=>m.id)).size!==members.length)throw Error('Invalid morale aura members');
@@ -1723,14 +1733,17 @@ function resolveTacticalMovementMagic(enc,caster,target,request){
  if(!test.passed)effect={id:p.id,kind,modelId:target.id,round:enc.round,channelled:p.channelled};
  }else{
  if(target.engaged||request.geometryApproved!==true||request.pathClear!==true||request.awayFromCaster!==true||request.hazardous!==false||request.controlZonesClear!==true||!Number.isFinite(request.distance)||request.distance<0||request.distance>(p.channelled?6:3))throw Error('Confirm legal displacement away from caster');
- if(kind==='blast'&&target.mounted)throw Error('Resolve mounted blast displacement with GM pending cavalry integration');
  model={...target,forcedMoveDistance:request.distance,forcedMoveRound:enc.round,...(kind==='blast'?{prone:true}:{})};
  if(kind==='blast'){
+ if(target.mounted){
+ const fall=tacticalThrownRider(next,target,{approved:true,cause:'knockedProne',woundRolls:request.fallWoundRolls??[]});
+ if(!fall.ok)throw Error(fall.error);next=fall.encounter;model={...fall.model,forcedMoveDistance:request.distance,forcedMoveRound:enc.round};separatedMount=fall.separatedMount;
+ }
  wound=tacticalWound(p.channelled?6:4,target.D,request.woundRolls??[]);
  if(wound.wounded)next={...next,pendingHeroicWounds:[...(next.pendingHeroicWounds??[]),{id:JSON.stringify(['spell',p.id,target.id]),modelId:target.id,resolved:false}]};
  }
  }
- return {ok:true,model,wound,effect,encounter:{...next,tacticalEffects:[...(next.tacticalEffects??[]),...(effect?[effect]:[])],pendingMagic:next.pendingMagic.map(x=>x.id===p.id?{...x,effectApplied:true}:x)}};
+ return {ok:true,model,wound,effect,separatedMount,encounter:{...next,tacticalEffects:[...(next.tacticalEffects??[]),...(effect?[effect]:[])],pendingMagic:next.pendingMagic.map(x=>x.id===p.id?{...x,effectApplied:true}:x)}};
  }catch(error){return {ok:false,error:error.message};}
 }
 
