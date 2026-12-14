@@ -71,6 +71,18 @@ for(const [name,v] of Object.entries(c.skills||{})){let t=skillMap.get(name),n=N
  const magicAccess=magicEligibility(c,rules,options);errors.push(...magicAccess.errors);if(tradition==='none'&&(Object.keys(arts).length||known.size))errors.push('Magical training requires tradition');
  for(const id of known){const sp=spellMap.get(id);if(!sp){errors.push('Unknown spell '+id);continue}if(tradition==='arcane'){spellDP+=sp.arcaneDP;if(!magicAccess.personalSpellIds.includes(id))errors.push('Spell exceeds magical eligibility: '+id);}else if(tradition!=='divine')errors.push('Spell requires magical tradition');}
  for(const sp of spellMap.values()){const divine=tradition==='divine'&&(sp.divineMajor?.includes(deity)||sp.divineMinor?.includes(deity)&&sp.complexity<=8);if(!magicAccess.personalSpellIds.includes(sp.id)||!(divine||tradition==='arcane'&&known.has(sp.id)))continue;const magicSkill=s(tradition==='arcane'?'Arcane Magic':'Divine Magic');const margin=(arts[sp.technique]||0)+(arts[sp.form]||0)-sp.complexity;if(!arts[sp.technique]||!arts[sp.form]||margin<0){if(known.has(sp.id))warnings.push(sp.name+' inactive: Arts');continue}spells.push({id:sp.id,name:sp.name,margin,castingCandidate:Math.max(margin>=8?3:margin>=4?4:5,sp.castingFloor||2),tactical:sp.tactical,verified:sp.tacticalDefinition?.approved===true,definition:sp.tacticalDefinition??null});}
+ const mastered=c.masteredSpells??[];
+ if(!Array.isArray(mastered)||new Set(mastered).size!==mastered.length)errors.push('Invalid or duplicate Mastered Spell selection');
+ else for(const id of mastered){
+ const t=rules.talents.find(t=>t.id==='talent.mastered-spell'),sp=spells.find(p=>p.id===id);
+ if(!t||!Number.isFinite(t.dp)){errors.push('Mastered Spell unavailable');continue;}
+ talentDP+=t.dp;
+ if(!sp||!sp.verified||sp.margin<8||s(tradition==='arcane'?'Arcane Magic':'Divine Magic')<12){
+ if(!options.tacticalInjuries)errors.push('Mastered Spell prerequisites not met: '+id);
+ continue;
+ }
+ sp.mastered=true;
+ }
  let magicWill=0;const strongest=Math.max(0,...spells.map(sp=>sp.margin+spellMap.get(sp.id).complexity));for(const [i,[name,min,price,will]] of reserveTiers.entries()){if(!owned.has(name))continue;const ok=strongest>=min&&s(tradition==='arcane'?'Arcane Magic':'Divine Magic')>=[8,10,12,15,18,20][i]&&(!i||active.includes(reserveTiers[i-1][0]))&&(i<3||!creation&&earned.has(name));if(ok){active.push(name);magicWill=will;if(unresolved.includes(name))unresolved.splice(unresolved.indexOf(name),1);}else{errors.push('Magical reserve prerequisites not met: '+name);}}if(creation&&inactive.length)errors.push('Starting talent prerequisites not met');
  const total=origin+skillDP+artDP+talentDP+spellDP+virtueDP+bloodDP,allowance=c.renewal?c.renewal.retainedDP+(Number.isInteger(options.earnedDP)&&options.earnedDP>=0&&age>=6?options.earnedDP:0):creation?startingBudget(age,species,options.troupeRole??c.troupeRole??'main'):options.phase==='developedPlayer'?(options.initialSpentDP===undefined?startingBudget(Number(options.startAge),species,options.troupeRole??c.troupeRole??'main'):Number(options.initialSpentDP))+Number(options.earnedDP):budget(age,annual,species);if(options.phase==='developedPlayer'&&(!Number.isInteger(options.startAge)||options.startAge<maturity||options.startAge>age||!Number.isInteger(options.earnedDP)||options.earnedDP<0||options.initialSpentDP!==undefined&&(!Number.isInteger(options.initialSpentDP)||options.initialSpentDP<0||options.initialSpentDP>backgroundBudget(options.startAge,options.approvedNPCBackgroundRate??troupeRate(options.troupeRole??c.troupeRole??'main'),species))))errors.push('Developed player requires valid original starting age and recorded earned DP');if(c.renewal){if(species!=='elf'||renewalSignature(c)!==c.renewal.lockedSignature||origin+virtueDP+bloodDP!==c.renewal.retainedDP)errors.push('Renewed innate foundation is locked');if(!Number.isInteger(options.earnedDP)||options.earnedDP<0||age<6&&options.earnedDP!==0)errors.push('Renewed character requires valid current-incarnation earned DP');}const canonicalCosting=options.phase==='npc'&&options.canonical===true;if(total>allowance&&!canonicalCosting)errors.push(creation?'Starting player DP budget exceeded':'Lifetime DP budget exceeded');if(creation){if(age<maturity)errors.push('Starting player must reach racial maturity');if(weapon>=19)errors.push('Starting Fight exceeds captain benchmark');if(bow>=24)errors.push('Starting Shoot exceeds captain benchmark');if(owned.has('Heroic Fortune I')&&!options.approvedBackgroundFortune)errors.push('Starting Fate 1 requires GM-approved background');} if(!creation)for(const n of owned)if(exceptional.has(n)&&!earned.has(n)&&!(options.phase==='npc'&&options.canonical===true))warnings.push('Exceptional talent requires recorded gameplay milestone: '+n);
  const val=Number(c.traits?.Valorous??c.valorous??10);if(!Number.isInteger(val)||val<0||val>20)errors.push('Valorous must be 0–20');
@@ -789,7 +801,7 @@ function tacticalProfileAudit(record,rules,options={}){
  const bloodBattlewise=(x.bloodPowers||[]).some(p=>p.id==='blood.battlewise');
  if(mastery||bloodBattlewise)special.push({name:'Master of Battle',rating:mastery?.[1]||'6+',source:mastery?.[0]||'Battlewise',conditional:true});
  const heroic=tacticalHeroicAccess(active,profile,(x.tacticalSpells??x.spells??[]).length>0);
- return {...heroic,renewableWill:x.specialRules.renewableWill??0,masterOfBattle:mastery?Number(mastery[1][0]):bloodBattlewise?6:null,profile,permanentProfile:x.permanentProfile||profile,dp:x.dp,issues,readyForFootProfile:issues.length===0,specialRules:special,blood:x.specialRules.blood,spells:x.tacticalSpells||x.spells,heroicResources:{Might:profile.Might,Will:profile.Will,Fate:profile.Fate},unverifiedCombatExecution:true};
+ return {...heroic,castingMastery:active.includes('Legendary Caster')?2:active.includes('Master Caster')?1:0,renewableWill:x.specialRules.renewableWill??0,masterOfBattle:mastery?Number(mastery[1][0]):bloodBattlewise?6:null,profile,permanentProfile:x.permanentProfile||profile,dp:x.dp,issues,readyForFootProfile:issues.length===0,specialRules:special,blood:x.specialRules.blood,spells:x.tacticalSpells||x.spells,heroicResources:{Might:profile.Might,Will:profile.Will,Fate:profile.Fate},unverifiedCombatExecution:true};
 }
 
 
@@ -1477,7 +1489,15 @@ function resolveTacticalCast(enc,caster,target,request){
  let next=spendTacticalWill(enc,caster,request.rolls.length,true);
  let channelled=false;
  if(request.channel===true){const ch=consumeTacticalChannel(next,caster,{approved:true,spellAccessConfirmed:true,spellId:learned.id});if(!ch.ok)throw Error(ch.error);next=ch.encounter;channelled=true;}
- const roll=tacticalMagicDice(next,caster,request.rolls,request.might??[]);
+ const castingDice=[...request.rolls];
+ const rerolls=request.masteryRerolls??[];
+ const mastery=Math.max(learned.mastered===true?1:0,caster.castingMastery===2?2:caster.castingMastery===1?1:0);
+ if(!Array.isArray(rerolls)||rerolls.length>mastery||new Set(rerolls.map(r=>r.index)).size!==rerolls.length)throw Error('Invalid mastery rerolls');
+ for(const r of rerolls){
+ if(!Number.isInteger(r.index)||r.index<0||r.index>=castingDice.length||!Number.isInteger(castingDice[r.index])||castingDice[r.index]<1||castingDice[r.index]>=learned.castingCandidate||!Number.isInteger(r.roll)||r.roll<1||r.roll>6)throw Error('Only failed casting dice may be rerolled once');
+ castingDice[r.index]=r.roll;
+ }
+ const roll=tacticalMagicDice(next,caster,castingDice,request.might??[]);
  next=roll.encounter;
  const cast=roll.highest>=learned.castingCandidate;
  const id=JSON.stringify([enc.round,caster.id,learned.id]);
