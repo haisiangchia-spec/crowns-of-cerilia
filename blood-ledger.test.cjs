@@ -162,3 +162,15 @@ const sr=E.resolveTacticalShot(se,archer,enemy,shot);assert.equal(sr.ok,true,JSO
 assert.equal(E.resolveTacticalShot(se,{...archer,rangedWeapon:'gear.crossbow',lastMoveEncounter:se.id,lastMoveRound:se.round,movementSpent:1},enemy,shot).ok,false);
 assert.equal(E.resolveTacticalShot(se,archer,enemy,{...shot,obstructions:[{kind:'terrain',roll:3}]}).pendingWound,null);
 assert.equal(E.resolveTacticalShot(se,archer,enemy,{...shot,obstructions:[{kind:'model',id:'ally',side:'a',D:3,roll:3}]}).ok,false);
+
+const fe=E.advanceTacticalPhase(E.finishTacticalSide(E.finishTacticalSide(se,'a',true),'b',true),{approved:true,phaseEffectsResolved:true});
+const fighters=[{id:'sword',side:'a',F:4,A:2,S:3,D:5},{id:'spear',side:'a',F:3,A:1,S:3,D:4,supports:'sword',supportApproved:true},{id:'foe',side:'b',F:3,A:1,S:3,D:4}];
+const fightReq={id:'f1',approved:true,geometryApproved:true,duelRolls:{sword:[5,2],spear:[1],foe:[5]},retreat:{foe:'trapped'},strikes:[{attackerId:'sword',targetId:'foe',woundRolls:[[5],[4]]},{attackerId:'sword',targetId:'foe',woundRolls:[[6],[1]]},{attackerId:'spear',targetId:'foe',woundRolls:[[5],[2]]}]};
+const fr=E.resolveTacticalFight(fe,fighters,fightReq);
+assert.equal(fr.ok,true,JSON.stringify(fr));assert.equal(fr.winner,'a');assert.deepEqual(fr.pendingWounds,[{modelId:'foe',count:3}]);
+assert.equal(E.resolveTacticalFight(fr.encounter,fighters,{...fightReq,id:'f2'}).ok,false);
+assert.equal(E.resolveTacticalFight(fe,fighters,{...fightReq,strikes:[]}).ok,false);
+assert.equal(E.resolveTacticalFight(fe,fighters,{...fightReq,retreat:{foe:'backedAway'}}).ok,false);
+assert.equal(E.resolveTacticalFight(fe,fighters.map(m=>m.id==='foe'?{...m,F:4}:m),fightReq).ok,false);
+assert.equal(E.resolveTacticalFight(fe,fighters.map(m=>m.id==='foe'?{...m,F:4}:m),{...fightReq,tieRoll:2}).ok,true);
+assert.equal(E.resolveTacticalFight(fe,fighters,{...fightReq,strikes:fightReq.strikes.map(a=>({...a,targetId:'spear'}))}).ok,false);
