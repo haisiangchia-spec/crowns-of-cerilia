@@ -1,6 +1,110 @@
 {
-  "version": "0.2.49",
+  "version": "0.2.50",
   "rules": [
+    {
+      "id": "creation.guide",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "Character creation — start here",
+      "status": "working",
+      "effect": "Follow the numbered steps below in sequence. The agreed 5/6/7 troupe rates, racial adulthood, common foundation and scale-based magic rules are authoritative for creation. Catalogues with draft or pending effects remain provisional."
+    },
+    {
+      "id": "creation.step.01",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "01. Choose troupe role, race and age",
+      "effect": "Grog 5, companion 6, main 7 DP per adult year. Any supported race and adult age; no gameplay upper age or total DP ceiling. Maturity/base: human, half-elf, halfling 18/125; orc 12/125; dwarf 30/125; elf 6/100. Budget = base + rate × adult years.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.02",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "02. Establish identity and background",
+      "effect": "Name, homeland, culture, household, profession, faith and social position. Blooded status is independent of troupe role.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.03",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "03. Allocate innate foundation",
+      "effect": "STR, DEX, CON, INT, APP 6–20. C(n)=floor(n(n+1)/10); each ordinary attribute costs C(n)−C(6); BLD costs C(BLD). Combined foundation maximum 100 within total budget. Unspent foundation may fund development. No ordinary innate training.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.04",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "04. Select divine inheritance",
+      "effect": "BLD 0 means unblooded, no derivation or powers. Otherwise choose Anduiras, Basaia, Brenna, Masela, Reynir, Vorynn or Azrai. Minor powers require BLD 1 and cost 5 DP; Major BLD 10 and 10 DP; Great BLD 20 and 20 DP, gameplay milestone gated. One tier per family; verify derivation. See Bloodline chapter for effects.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.05",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "05. Choose Virtues and Flaws",
+      "effect": "Use priced catalogue entries and explicit targets. Apply contextual modifiers and effective attribute effects. Legendary Affinity is gameplay gated; do not invent unpriced options.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.06",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "06. Purchase learned skills",
+      "effect": "Rating cost C(n); adult baseline ceiling highest eligible innate attribute +5, with contextual aptitude. Effective skill uses effective attributes and same ceiling. Alternative attributes are OR pathways; age does not erase learned ratings.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.07",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "07. Purchase talents",
+      "effect": "Pay listed costs and satisfy prerequisites. Exceptional talents require gameplay milestones, not invented backstory. Starting Fight cannot exceed 5 or Shoot 3+; starting Fate 1 needs GM-approved background.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.08",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "08. Select magical path, Arts and spells",
+      "effect": "Unblooded arcane caster = magician; blooded arcane caster = mage. Both have the same personal spell access, subject to Arts and DP; only mages may access army-level rituals and source-based realm magic. Ordained priests use deity grants. Arts cost C(n), arcane spells pay listed DP; divine spells granted subject to Arts. No automatic realm access.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.09",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "09. Establish personality",
+      "effect": "Use starting Traits and Passions procedure: opposing pairs sum to 20, martial Valorous 15, optional faith ideals, one defining Trait 16, up to six additional points. Grogs/companions/mains choose up to 1/2/3 Passions at 6–15. No DP cost.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.10",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "10. Agree possessions",
+      "effect": "GM approves career-appropriate personal cash and equipment, with issued ownership identified. No DP cost. Domain and household assets separate; exceptional equipment requires approval.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.11",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "11. Calculate effective statistics",
+      "effect": "Apply racial biological ageing and contextual effects, derive effective skills and active talents, then tactical profile. Long Life needs approved manifestation history. Do not treat provisional spell effects or mounts as completed.",
+      "status": "working"
+    },
+    {
+      "id": "creation.step.12",
+      "chapter": "creation",
+      "category": "Creation procedure",
+      "name": "12. Validate and begin play",
+      "effect": "Check DP total, eligibility and prerequisites; record character, approvals, starting allowance and actual expenditure. Freeze background allowance and add only campaign-earned DP thereafter. Promoted NPCs discard unused background allowance.",
+      "status": "working"
+    },
     {
       "id": "rule.1",
       "category": "Design",
@@ -102,7 +206,7 @@
       "chapter": "generation",
       "category": "Chapter guide",
       "name": "Shared generation engine",
-      "effect": "Blooded protagonists, retainers and grogs use the same six attributes, skill costs and talent framework. Blooded allocate initial BLD from the shared foundation budget. Retainers use age and career history. Grogs may use compact tactical templates, with a full record generated when promoted. Exact budgets and templates await calibration.",
+      "effect": "Main characters, companions and grogs use the same six attributes, nonlinear costs and talent framework. Troupe background rates are 7/6/5 respectively. Bloodline is independent of troupe role. Significant NPCs are source-derived and costed retrospectively.",
       "status": "working"
     },
     {
@@ -861,7 +965,7 @@
       "id": "magic.eligibility",
       "chapter": "magic",
       "category": "Setting boundary",
-      "name": "Lesser and true magic",
+      "name": "Personal, battlefield and realm magic",
       "effect": "Arcane magicians and mages share unrestricted personal spell eligibility regardless of race, Arts or complexity, subject to knowledge and ordinary Art/DP requirements. Blooded arcane casters are mages and may learn battlefield-scale rituals and realm spells; actual realm casting requires access to appropriate source holdings and other casting prerequisites. Unblooded arcane casters are magicians, including elves and half-elves. Personal tactical spells remain distinct from battlefield-level rituals. Ordained priests retain deity permissions and bloodline/temple requirements for realm magic; divine battlefield ritual rules are unchanged.",
       "status": "draft"
     },
@@ -3396,7 +3500,7 @@
       "id": "lab.budget",
       "chapter": "generation",
       "category": "Character laboratory",
-      "name": "Experimental lifetime budgets",
+      "name": "Troupe starting budgets",
       "effect": "Troupe starting guidelines: grog 5, companion 6, main character 7 DP per adult year. Human/half-elf/halfling/orc/dwarf begin with 125 DP at maturity (18/18/18/12/30); elves begin with 100 at maturity 6. No gameplay upper starting age or universal total DP ceiling. Existing age effects and innate foundation ceiling apply.",
       "status": "draft"
     },
@@ -3405,7 +3509,7 @@
       "chapter": "progression",
       "category": "Character laboratory",
       "name": "Experimental age modifiers",
-      "effect": "Human age modifiers STR/DEX/CON/INT/APP: 6–9 -6/-3/-4/-5/-3; 10–12 -4/-2/-3/-3/-2; 13–15 -3/-1/-2/-2/-1; 16–17 -1/0/-1/-1/0; 18–39 zero; 40–49 -1/-1/-1/0/0; 50–59 -2/-2/-2/0/0; 60–69 -4/-3/-4/0/0; 70–79 -5/-4/-5/-1/0; 80+ -7/-6/-7/-2/-1. Learned ratings retained but effective skills and prerequisite-dependent talents decline. No refund.",
+      "effect": "Use the full race-specific age curves in Character creation; interval end ages are exclusive. Learned ratings remain, while effective skill and talent prerequisites decline. No DP refunds.",
       "status": "draft"
     },
     {
@@ -3413,16 +3517,16 @@
       "chapter": "generation",
       "category": "Character laboratory",
       "name": "Character calculation laboratory",
-      "effect": "Human evaluator supports age budgets, skill ceilings, contextual virtues, reserve talents, provisional blood purchases, named equipment and seeded NPC generation. Canonical blood effects, species/mounts, full wargear effects, verified casting and campaign persistence pending.",
+      "effect": "Six-race evaluator supports troupe budgets, skill ceilings, virtues, reserves, blood purchases, named equipment, personality and possessions helpers. Individual blood effects, mount/wargear effects, verified casting and campaign persistence remain incomplete.",
       "status": "draft"
     },
     {
       "id": "generation.player-budget",
       "chapter": "generation",
       "category": "Character creation",
-      "name": "Starting player power ceiling",
+      "name": "Starting troupe DP guidelines",
       "effect": "Choose race and adult age freely. Starting DP follows racial base and maturity plus adult years times troupe rate (grog 5, companion 6, main 7). Existing 100 DP innate ceiling and starting combat/talent restrictions remain. Actual earned DP replaces background accrual after creation.",
-      "status": "draft"
+      "status": "working"
     },
     {
       "id": "progression.heroic-milestones",
@@ -3437,7 +3541,7 @@
       "chapter": "progression",
       "category": "Development",
       "name": "Background versus actual play",
-      "effect": "Freeze original age-based starting allowance; add actual earned campaign DP only. No automatic second award of 5 background DP per played year. Ageing modifies effective aptitude; ordinary innate attributes fixed. Persistent ledger pending.",
+      "effect": "Freeze original starting allowance; add actual earned campaign DP only. No repeat background awards. Promoted NPCs freeze actual purchased DP rather than unspent allowance. Ordinary innate attributes fixed; ageing modifies effective aptitude. Persistent ledger pending.",
       "status": "working"
     },
     {
@@ -6261,7 +6365,7 @@
       "chapter": "creation",
       "category": "Species",
       "name": "Sidhelien",
-      "effect": "Incarnation maturation from age 0 to 6; full innate aptitude at 6–39. Later mental withdrawal and finite incarnations; memories survive renewal. Skill reset and identity continuity pending. Existing late-life penalties and shared 23-point penalty at age 80 retained.",
+      "effect": "Incarnation maturation from age 0 to 6; full innate aptitude at 6–39. Later mental withdrawal and finite incarnations; memories survive renewal. Character-level renewal resets acquired capabilities while retaining identity and locked innate foundation; see Sidhelien renewal. Existing late-life penalties and shared 23-point penalty at age 80 retained.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Chapter_one/Character/Elves%2C_Cerilian",
       "ageCurve": [
@@ -6422,7 +6526,7 @@
       "chapter": "creation",
       "category": "Species",
       "name": "Half-elf",
-      "effect": "Shared human lifespan and ageing curve pending distinctive balanced racial curve.",
+      "effect": "Uses the agreed human maturation and ageing curve.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Races",
       "ageCurve": [
@@ -6754,7 +6858,7 @@
       "chapter": "creation",
       "category": "Species",
       "name": "Halfling",
-      "effect": "Shared human lifespan and ageing curve pending distinctive balanced racial curve.",
+      "effect": "Uses the agreed human maturation and ageing curve.",
       "status": "draft",
       "source": "https://birthright.net/wiki/index.php/Races",
       "ageCurve": [
@@ -6926,7 +7030,7 @@
       "category": "Longevity",
       "name": "Chronological versus biological age",
       "status": "draft",
-      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; renewal pending. Default decline continues through age 140+; no hard 120-year human cap. Effective attributes floor at zero. Reference lifespan is not a guaranteed lifespan. Ordinary effective attributes retain the zero floor for skill and tactical calculations; annual mortality alone uses unfloored age-adjusted attributes. Elven maturity is 6 for post-maturity Long Life scaling; chronological age 100/120/160 corresponds to biological age 80 if Minor/Major/Great manifests at maturity. Elven budget uses current incarnation age.",
+      "effect": "Shared reference lifespan 80; Long Life slows post-maturity ageing. Youth and adult decline modifiers apply automatically by biological age. Annual ageing check may grant temporary relief for the following year only. Previous relief never modifies the next annual check. No innate agelessness. Chronological age governs DP; character-level renewal implemented. Default decline continues through age 140+; no hard 120-year human cap. Effective attributes floor at zero. Reference lifespan is not a guaranteed lifespan. Ordinary effective attributes retain the zero floor for skill and tactical calculations; annual mortality alone uses unfloored age-adjusted attributes. Elven maturity is 6 for post-maturity Long Life scaling; chronological age 100/120/160 corresponds to biological age 80 if Minor/Major/Great manifests at maturity. Elven budget uses current incarnation age.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions"
     },
     {
@@ -7296,6 +7400,54 @@
       "status": "working",
       "effect": "Arcane magicians and mages share unrestricted personal spell eligibility regardless of race, Arts or complexity, subject to knowledge and ordinary Art/DP requirements. Blooded arcane casters are mages and may learn battlefield-scale rituals and realm spells; actual realm casting requires access to appropriate source holdings and other casting prerequisites. Unblooded arcane casters are magicians, including elves and half-elves. Personal tactical spells remain distinct from battlefield-level rituals. Ordained priests retain deity permissions and bloodline/temple requirements for realm magic; divine battlefield ritual rules are unchanged.",
       "source": "Crowns of Cerilia agreed scale-based adaptation of Birthright"
+    },
+    {
+      "id": "creation.example.0",
+      "chapter": "creation",
+      "category": "Worked examples",
+      "name": "Human household infantryman",
+      "status": "working",
+      "effect": "human, age 24, grog; 120/155 DP, 35 remaining. Foundation 45, skills 73, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
+    },
+    {
+      "id": "creation.example.1",
+      "chapter": "creation",
+      "category": "Worked examples",
+      "name": "Dwarven veteran",
+      "status": "working",
+      "effect": "dwarf, age 48, grog; 161/215 DP, 54 remaining. Foundation 55, skills 104, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
+    },
+    {
+      "id": "creation.example.2",
+      "chapter": "creation",
+      "category": "Worked examples",
+      "name": "Halfling scout",
+      "status": "working",
+      "effect": "halfling, age 30, companion; 171/197 DP, 26 remaining. Foundation 58, skills 113, Arts 0, talents 0, spells 0. Noncaster. Full editable record available in character laboratory."
+    },
+    {
+      "id": "creation.example.3",
+      "chapter": "creation",
+      "category": "Worked examples",
+      "name": "Elven magician",
+      "status": "working",
+      "effect": "elf, age 28, companion; 192/232 DP, 40 remaining. Foundation 55, skills 65, Arts 58, talents 0, spells 14. magician. Full editable record available in character laboratory."
+    },
+    {
+      "id": "creation.example.4",
+      "chapter": "creation",
+      "category": "Worked examples",
+      "name": "Human blooded knight",
+      "status": "working",
+      "effect": "human, age 30, main; 182/209 DP, 27 remaining. Foundation 78, skills 102, Arts 0, talents 2, spells 0. Noncaster. Full editable record available in character laboratory."
+    },
+    {
+      "id": "creation.example.5",
+      "chapter": "creation",
+      "category": "Worked examples",
+      "name": "Half-elven priest",
+      "status": "working",
+      "effect": "half-elf, age 30, main; 185/209 DP, 24 remaining. Foundation 59, skills 90, Arts 36, talents 0, spells 0. priest. Full editable record available in character laboratory."
     }
   ],
   "skills": [
@@ -13508,6 +13660,495 @@
           "name": "Awnsheghlien"
         }
       ]
+    }
+  ],
+  "creationExamples": [
+    {
+      "name": "Human household infantryman",
+      "record": {
+        "name": "Human household infantryman",
+        "species": "human",
+        "age": 24,
+        "troupeRole": "grog",
+        "mode": "retainer",
+        "attributes": {
+          "STR": 12,
+          "DEX": 12,
+          "CON": 12,
+          "INT": 10,
+          "APP": 9,
+          "BLD": 0
+        },
+        "skills": {
+          "Sword": 12,
+          "Shield": 10,
+          "Drill": 12,
+          "Athletics": 8,
+          "Endurance": 10,
+          "Awareness": 8,
+          "Profession": 8
+        },
+        "talents": [
+          "Shieldwall Training"
+        ]
+      },
+      "config": {
+        "personality": {
+          "martial": true,
+          "practising": false,
+          "passions": [
+            {
+              "kind": "Loyalty",
+              "subject": "Household",
+              "rating": 13
+            }
+          ]
+        },
+        "possessions": {
+          "approved": true,
+          "profession": "infantry",
+          "household": "Example household",
+          "cashSP": 10
+        }
+      },
+      "dp": {
+        "foundation": 45,
+        "skills": 73,
+        "arts": 0,
+        "talents": 2,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 120,
+        "budget": 155,
+        "remaining": 35
+      },
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 1,
+        "W": 1,
+        "C": "6+",
+        "I": "8+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "magic": "none"
+    },
+    {
+      "name": "Dwarven veteran",
+      "record": {
+        "name": "Dwarven veteran",
+        "species": "dwarf",
+        "age": 48,
+        "troupeRole": "grog",
+        "mode": "retainer",
+        "attributes": {
+          "STR": 14,
+          "DEX": 10,
+          "CON": 14,
+          "INT": 10,
+          "APP": 10,
+          "BLD": 0
+        },
+        "skills": {
+          "Axe": 15,
+          "Shield": 10,
+          "Drill": 12,
+          "Endurance": 14,
+          "Athletics": 10,
+          "Craft": 10,
+          "Awareness": 10
+        },
+        "talents": [
+          "Shieldwall Training"
+        ]
+      },
+      "config": {
+        "personality": {
+          "martial": true,
+          "practising": false,
+          "passions": [
+            {
+              "kind": "Loyalty",
+              "subject": "Household",
+              "rating": 13
+            }
+          ]
+        },
+        "possessions": {
+          "approved": true,
+          "household": "Example household",
+          "cashSP": 10,
+          "items": [
+            {
+              "id": "gear.axe",
+              "ownership": "issued",
+              "owner": "Example household"
+            },
+            {
+              "id": "gear.mail",
+              "ownership": "issued",
+              "owner": "Example household"
+            },
+            {
+              "id": "gear.shield",
+              "ownership": "issued",
+              "owner": "Example household"
+            }
+          ]
+        }
+      },
+      "dp": {
+        "foundation": 55,
+        "skills": 104,
+        "arts": 0,
+        "talents": 2,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 161,
+        "budget": 215,
+        "remaining": 54
+      },
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "—",
+        "S": 3,
+        "D": 6,
+        "A": 1,
+        "W": 1,
+        "C": "6+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "magic": "none"
+    },
+    {
+      "name": "Halfling scout",
+      "record": {
+        "name": "Halfling scout",
+        "species": "halfling",
+        "age": 30,
+        "troupeRole": "companion",
+        "mode": "retainer",
+        "attributes": {
+          "STR": 8,
+          "DEX": 15,
+          "CON": 12,
+          "INT": 14,
+          "APP": 10,
+          "BLD": 0
+        },
+        "skills": {
+          "Bow": 15,
+          "Stealth": 16,
+          "Survival": 14,
+          "Awareness": 12,
+          "Navigation": 10,
+          "Hunting": 12
+        },
+        "talents": []
+      },
+      "config": {
+        "personality": {
+          "martial": false,
+          "practising": false,
+          "passions": [
+            {
+              "kind": "Loyalty",
+              "subject": "Household",
+              "rating": 13
+            }
+          ]
+        },
+        "possessions": {
+          "approved": true,
+          "profession": "scout",
+          "household": "Example household",
+          "cashSP": 10
+        }
+      },
+      "dp": {
+        "foundation": 58,
+        "skills": 113,
+        "arts": 0,
+        "talents": 0,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 171,
+        "budget": 197,
+        "remaining": 26
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "4+",
+        "S": 2,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "magic": "none"
+    },
+    {
+      "name": "Elven magician",
+      "record": {
+        "name": "Elven magician",
+        "species": "elf",
+        "age": 28,
+        "troupeRole": "companion",
+        "mode": "retainer",
+        "attributes": {
+          "STR": 8,
+          "DEX": 12,
+          "CON": 10,
+          "INT": 16,
+          "APP": 12,
+          "BLD": 0
+        },
+        "skills": {
+          "Arcane Magic": 14,
+          "Arcane Lore": 12,
+          "Scholarship": 10,
+          "Discipline": 10,
+          "Awareness": 8
+        },
+        "talents": [],
+        "tradition": "arcane",
+        "arts": {
+          "Creo": 10,
+          "Ignem": 10,
+          "Rego": 10,
+          "Corpus": 10,
+          "Intellego": 8,
+          "Vim": 8
+        },
+        "spells": [
+          "spell.fireball",
+          "spell.binding",
+          "spell.read-trace"
+        ]
+      },
+      "config": {
+        "personality": {
+          "martial": false,
+          "practising": false,
+          "passions": [
+            {
+              "kind": "Loyalty",
+              "subject": "Household",
+              "rating": 13
+            }
+          ]
+        },
+        "possessions": {
+          "approved": true,
+          "profession": "wizard",
+          "household": "Example household",
+          "cashSP": 10
+        }
+      },
+      "dp": {
+        "foundation": 55,
+        "skills": 65,
+        "arts": 58,
+        "talents": 0,
+        "spells": 14,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 192,
+        "budget": 232,
+        "remaining": 40
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "magic": "magician"
+    },
+    {
+      "name": "Human blooded knight",
+      "record": {
+        "name": "Human blooded knight",
+        "species": "human",
+        "age": 30,
+        "troupeRole": "main",
+        "mode": "blooded",
+        "attributes": {
+          "STR": 14,
+          "DEX": 14,
+          "CON": 12,
+          "INT": 12,
+          "APP": 12,
+          "BLD": 10
+        },
+        "skills": {
+          "Sword": 15,
+          "Shield": 10,
+          "Drill": 12,
+          "Athletics": 12,
+          "Leadership": 12,
+          "Battle": 10,
+          "Riding": 10
+        },
+        "talents": [
+          "Shieldwall Training"
+        ],
+        "derivation": "Anduiras"
+      },
+      "config": {
+        "personality": {
+          "martial": true,
+          "practising": false,
+          "passions": [
+            {
+              "kind": "Loyalty",
+              "subject": "Household",
+              "rating": 13
+            }
+          ]
+        },
+        "possessions": {
+          "approved": true,
+          "profession": "captain",
+          "household": "Example household",
+          "cashSP": 10
+        }
+      },
+      "dp": {
+        "foundation": 78,
+        "skills": 102,
+        "arts": 0,
+        "talents": 2,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 182,
+        "budget": 209,
+        "remaining": 27
+      },
+      "profile": {
+        "M": 6,
+        "F": 5,
+        "Sv": "—",
+        "S": 3,
+        "D": 7,
+        "A": 1,
+        "W": 1,
+        "C": "6+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "magic": "none"
+    },
+    {
+      "name": "Half-elven priest",
+      "record": {
+        "name": "Half-elven priest",
+        "species": "half-elf",
+        "age": 30,
+        "troupeRole": "main",
+        "mode": "retainer",
+        "attributes": {
+          "STR": 10,
+          "DEX": 10,
+          "CON": 12,
+          "INT": 15,
+          "APP": 13,
+          "BLD": 0
+        },
+        "skills": {
+          "Divine Magic": 14,
+          "Theology": 14,
+          "Medicine": 12,
+          "Discipline": 12,
+          "Leadership": 10,
+          "Literacy": 8
+        },
+        "talents": [],
+        "tradition": "divine",
+        "deity": "Nesirie",
+        "ordained": true,
+        "arts": {
+          "Creo": 10,
+          "Corpus": 10,
+          "Intellego": 8,
+          "Aquam": 8
+        }
+      },
+      "config": {
+        "personality": {
+          "martial": false,
+          "practising": true,
+          "deity": "Nesirie",
+          "passions": [
+            {
+              "kind": "Loyalty",
+              "subject": "Household",
+              "rating": 13
+            }
+          ]
+        },
+        "possessions": {
+          "approved": true,
+          "profession": "priest",
+          "household": "Example household",
+          "cashSP": 10
+        }
+      },
+      "dp": {
+        "foundation": 59,
+        "skills": 90,
+        "arts": 36,
+        "talents": 0,
+        "spells": 0,
+        "virtues": 0,
+        "bloodPowers": 0,
+        "total": 185,
+        "budget": 209,
+        "remaining": 24
+      },
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "—",
+        "S": 2,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "magic": "priest"
     }
   ]
 }
