@@ -1,5 +1,5 @@
 {
-  "version": "0.2.57",
+  "version": "0.2.58",
   "rules": [
     {
       "id": "creation.guide",
@@ -1497,7 +1497,7 @@
       "chapter": "magic",
       "category": "Tradition",
       "name": "Art access matrix",
-      "effect": "Draft access: all fifteen Arts available to true arcane casters subject to specific spell and lesser-magic limits. Divine: Creo, Intellego, Perdo, Rego, Corpus, Mentem, Vim shared; Muto and Imaginem restricted to appropriate deity; Animal, Aquam, Auram, Herbam, Ignem, Terram patron-dependent. Shared Arts do not imply identical spell permissions. No holding or congregation check for ordinary personal spells. Spell-level permission supersedes broad Art access: proposed major sphere grants approved spells of all eligible complexities; minor grants approved personal spells up to complexity 8; absent sphere grants none. Canonical deity matrix pending.",
+      "effect": "Draft access: all fifteen Arts available to both magicians and mages, subject to ordinary spell knowledge, aptitude and scale eligibility. Divine: Creo, Intellego, Perdo, Rego, Corpus, Mentem, Vim shared; Muto and Imaginem restricted to appropriate deity; Animal, Aquam, Auram, Herbam, Ignem, Terram patron-dependent. Shared Arts do not imply identical spell permissions. No holding or congregation check for ordinary personal spells. Spell-level permission supersedes broad Art access: proposed major sphere grants approved spells of all eligible complexities; minor grants approved personal spells up to complexity 8; absent sphere grants none. Canonical deity matrix pending.",
       "status": "draft"
     },
     {
@@ -7489,6 +7489,14 @@
       "status": "working",
       "effect": "These learned talents improve a narrowly defined task rather than the underlying skill. Use the listed bonus only when the character personally performs an eligible uncertain check using the specified skill. The character must have the authority, staff, facilities or other resources normally required for that task. A talent does not supply those resources. Apply the highest applicable specialisation bonus, not their sum. Puissant and a domain specialisation do not stack on the same check; take the higher bonus. Other situational modifiers use their own rules. These talents never grant extra actions, automatic success on checks, additional RP or GB, reduced fixed costs or extra seasonal DP. If the action requires no check, no bonus applies. The DP costs, skill thresholds and bonuses are Crowns adaptations inspired by Birthright domain action and feat distinctions. The realm and strategic warfare chapters will determine the underlying action procedures; this catalogue does not replace them.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_one/Feats/New_feat_descriptions"
+    },
+    {
+      "id": "talents.magic-specialisation",
+      "chapter": "talents",
+      "category": "Magical talents",
+      "name": "Magical specialisation checks",
+      "status": "working",
+      "effect": "These talents improve specific magical project or institutional checks, not personal spell complexity, range, casting values or Will. Apply the listed bonus only when the relevant rules call for the named skill check. Use the highest applicable bonus, including Puissant; do not add overlapping specialisation bonuses. Magicians and mages may both specialise in personal enchantment or divination. Only mages qualify for arcane battlefield ritual and source or ley line specialisations. Priests require ordination and appropriate divine ritual permissions; realm spell specialisation requires bloodline and ordinary realm eligibility. A talent never grants a spell, source holding, congregation, regency or other casting resource. Mastered Spell, Master Caster and Legendary Caster remain for the personal magic chapter, where native tactical casting and rerolls can be checked together. The following prices and thresholds are provisional Crowns adaptations."
     }
   ],
   "skills": [
@@ -9746,37 +9754,40 @@
       "name": "Cautious Caster",
       "category": "Magic learned",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use preparation, ordinary casting modifiers and native resistance/resource rules; no automatic safety bonus.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Consolidated into existing mechanics."
     },
     {
       "id": "talent.subtle-casting",
       "name": "Subtle Casting",
       "category": "Magic learned",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use personal spell scope, concealment and situational checks; no automatic ability to ignore observable casting.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Consolidated into existing mechanics."
     },
     {
       "id": "talent.concentrated-casting",
       "name": "Concentrated Casting",
       "category": "Magic learned",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Discipline, relevant Arts and existing casting rules; no second generic concentration bonus.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Consolidated into existing mechanics."
     },
     {
       "id": "talent.mastered-spell",
       "name": "Mastered Spell",
       "category": "Magic learned",
-      "prerequisite": "Relevant Art combination and eligible learned spell; exact threshold pending",
-      "effect": "Arts-based conversion pending; no general Magic skill prerequisite",
+      "prerequisite": "Eligible known or granted personal spell and its relevant Arts; threshold pending",
+      "effect": "A spell-specific talent is retained for the personal magic chapter; native casting values, rerolls and resource costs must be verified before pricing.",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -9831,71 +9842,163 @@
       "id": "talent.ritual-specialist",
       "name": "Ritual Specialist",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Ritual Magic 14; eligible battlefield ritual caster",
+      "effect": "+2 to applicable Ritual Magic checks. Battlefield ritual preparation checks; requires eligible mage or ordained priest with approved divine ritual access.",
+      "dp": 3,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Ritual Specialist",
+        "skill": "Ritual Magic",
+        "rating": 14,
+        "dp": 3,
+        "bonus": 2,
+        "actions": [
+          "battlefield-ritual"
+        ],
+        "description": "Battlefield ritual preparation checks; requires eligible mage or ordained priest with approved divine ritual access.",
+        "previous": null,
+        "magicGate": "ritual"
+      }
     },
     {
       "id": "talent.master-ritualist",
       "name": "Master Ritualist",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Ritual Magic 18; Ritual Specialist; eligible battlefield ritual caster",
+      "effect": "+3 to applicable Ritual Magic checks. Battlefield ritual preparation checks.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Ritualist",
+        "skill": "Ritual Magic",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "battlefield-ritual"
+        ],
+        "description": "Battlefield ritual preparation checks.",
+        "previous": "Ritual Specialist",
+        "magicGate": "ritual"
+      }
     },
     {
       "id": "talent.source-master",
       "name": "Source Master",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Mebhaighl Lore 18; mage",
+      "effect": "+3 to applicable Mebhaighl Lore checks. Source management and research checks; mage only.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Source Master",
+        "skill": "Mebhaighl Lore",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "rule-source",
+          "source-research"
+        ],
+        "description": "Source management and research checks; mage only.",
+        "previous": null,
+        "magicGate": "mage"
+      }
     },
     {
       "id": "talent.ley-line-master",
       "name": "Ley Line Master",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Ley Line Craft 18; mage",
+      "effect": "+3 to applicable Ley Line Craft checks. Ley line construction checks; mage only.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Ley Line Master",
+        "skill": "Ley Line Craft",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "establish-ley-line"
+        ],
+        "description": "Ley line construction checks; mage only.",
+        "previous": null,
+        "magicGate": "mage"
+      }
     },
     {
       "id": "talent.realm-spell-mastery",
       "name": "Realm Spell Mastery",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Realm Magic 18; eligible realm caster",
+      "effect": "+3 to applicable Realm Magic checks. Realm spell checks when all casting requirements are satisfied.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Realm Spell Mastery",
+        "skill": "Realm Magic",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "realm-spell"
+        ],
+        "description": "Realm spell checks when all casting requirements are satisfied.",
+        "previous": null,
+        "magicGate": "realm"
+      }
     },
     {
       "id": "talent.master-enchanter",
       "name": "Master Enchanter",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Enchantment 18; arcane or ordained divine caster",
+      "effect": "+3 to applicable Enchantment checks. Enchantment project checks within authorised scale.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Enchanter",
+        "skill": "Enchantment",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "enchant"
+        ],
+        "description": "Enchantment project checks within authorised scale.",
+        "previous": null,
+        "magicGate": "caster"
+      }
     },
     {
       "id": "talent.master-diviner",
       "name": "Master Diviner",
       "category": "Magic learned",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Divination 18; arcane or ordained divine caster",
+      "effect": "+3 to applicable Divination checks. Divination practice checks, not extra spell effects.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "domainSpecialisation": {
+        "name": "Master Diviner",
+        "skill": "Divination",
+        "rating": 18,
+        "dp": 5,
+        "bonus": 3,
+        "actions": [
+          "divine-information"
+        ],
+        "description": "Divination practice checks, not extra spell effects.",
+        "previous": null,
+        "magicGate": "caster"
+      }
     },
     {
       "id": "talent.magical-reserves-i",
@@ -16503,6 +16606,69 @@
             }
           ],
           "example": "A diplomat with Diplomacy 18, Trusted Envoy and Master Diplomat has paid 8 DP for both talents. On an eligible diplomacy check the target increases by 3, not 5. The same character receives no talent bonus when using Courtesy."
+        },
+        {
+          "title": "Magical specialisations",
+          "paragraphs": [
+            "These talents improve specific magical project or institutional checks, not personal spell complexity, range, casting values or Will. Apply the listed bonus only when the relevant rules call for the named skill check. Use the highest applicable bonus, including Puissant; do not add overlapping specialisation bonuses.",
+            "Magicians and mages may both specialise in personal enchantment or divination. Only mages qualify for arcane battlefield ritual and source or ley line specialisations. Priests require ordination and appropriate divine ritual permissions; realm spell specialisation requires bloodline and ordinary realm eligibility. A talent never grants a spell, source holding, congregation, regency or other casting resource.",
+            "Mastered Spell, Master Caster and Legendary Caster remain for the personal magic chapter, where native tactical casting and rerolls can be checked together. The following prices and thresholds are provisional Crowns adaptations."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Talent",
+                "DP",
+                "Prerequisites",
+                "Benefit"
+              ],
+              "rows": [
+                [
+                  "Ritual Specialist",
+                  3,
+                  "Ritual Magic 14; eligible battlefield ritual caster",
+                  "+2 to applicable Ritual Magic checks. Battlefield ritual preparation checks; requires eligible mage or ordained priest with approved divine ritual access."
+                ],
+                [
+                  "Master Ritualist",
+                  5,
+                  "Ritual Magic 18; Ritual Specialist; eligible battlefield ritual caster",
+                  "+3 to applicable Ritual Magic checks. Battlefield ritual preparation checks."
+                ],
+                [
+                  "Source Master",
+                  5,
+                  "Mebhaighl Lore 18; mage",
+                  "+3 to applicable Mebhaighl Lore checks. Source management and research checks; mage only."
+                ],
+                [
+                  "Ley Line Master",
+                  5,
+                  "Ley Line Craft 18; mage",
+                  "+3 to applicable Ley Line Craft checks. Ley line construction checks; mage only."
+                ],
+                [
+                  "Realm Spell Mastery",
+                  5,
+                  "Realm Magic 18; eligible realm caster",
+                  "+3 to applicable Realm Magic checks. Realm spell checks when all casting requirements are satisfied."
+                ],
+                [
+                  "Master Enchanter",
+                  5,
+                  "Enchantment 18; arcane or ordained divine caster",
+                  "+3 to applicable Enchantment checks. Enchantment project checks within authorised scale."
+                ],
+                [
+                  "Master Diviner",
+                  5,
+                  "Divination 18; arcane or ordained divine caster",
+                  "+3 to applicable Divination checks. Divination practice checks, not extra spell effects."
+                ]
+              ]
+            }
+          ],
+          "example": "A mage with Ritual Magic 18 and both ritual talents receives +3, not +5, on an eligible preparation check. An unblooded magician with the same skill cannot purchase these battlefield ritual talents."
         }
       ]
     }
