@@ -810,7 +810,7 @@ function advanceTacticalPhase(state,request={}){
  throw Error('Unknown phase');
 }
 function finishTacticalSide(state,side,approved=false){
- if(state.status!=='active'||!['move','shoot'].includes(state.phase)||approved!==true||state.activeSide!==side||state.completedSides.includes(side))throw Error('Invalid side completion');
+ if(state.status!=='active'||!['move','shoot'].includes(state.phase)||approved!==true||state.activeSide!==side||state.completedSides.includes(side)||tacticalHeroicQueue(state).length||state.heroicGroup)throw Error('Invalid side completion');
  const completedSides=[...state.completedSides,side];
  return {...state,completedSides,activeSide:state.sides.find(s=>!completedSides.includes(s))??null};
 }
@@ -844,13 +844,17 @@ function validateTacticalMove(enc,model,request){
  try{
  requireTacticalPhase(enc,'move');
  model=tacticalRoundModel(enc,model);
- if(request.approved!==true||!model.id||model.side!==enc.activeSide||model.engaged||model.removed||model.activationLost)return fail('Model cannot activate');
+ tacticalPhasePermission(enc,model,'Move');
+ if(request.approved!==true||!model.id||model.engaged||model.removed||model.activationLost)return fail('Model cannot activate');
  if(model.lastMoveRound===enc.round&&model.lastMoveEncounter===enc.id)return fail('Model already activated');
  if(!Number.isFinite(model.M)||model.M<0||request.geometryApproved!==true||request.pathClear!==true)return fail('Approved measured clear path required');
  if(!['move','charge','hold'].includes(request.intent))return fail('Invalid intent');
  const targets=request.targets??[],entered=request.enteredZones??[],start=request.startZones??[];
  if(!Array.isArray(targets)||!Array.isArray(entered)||!Array.isArray(start)||new Set(targets.map(t=>t.id)).size!==targets.length)return fail('Invalid zone or target data');
  const charge=request.intent==='charge';
+ const marching=tacticalMarchActive(enc,model);
+ if(marching&&charge)return fail('Marching models cannot charge');
+ const allowance=model.M+(marching?(model.mounted?5:3):0);
  if(charge&&(!targets.length||targets.some(t=>!t.id||t.side===model.side||!enc.sides.includes(t.side)||t.visibleAtStart!==true||t.baseContact!==true||t.terror===true&&t.couragePassed!==true)))return fail('Charge requires visible legal targets and any Courage tests');
  if(!charge&&targets.length)return fail('Ordinary movement cannot contact enemies');
  if(start.some(z=>!targets.some(t=>t.id===z.id)&&z.noCloser!==true)&&request.intent!=='hold')return fail('Cannot approach an uncharged starting zone');
@@ -868,10 +872,10 @@ function validateTacticalMove(enc,model,request){
  const cost=tacticalMovementCost(segments)+(model.mounted?segments.filter(s=>s.terrain==='difficult').reduce((sum,s)=>sum+2*s.distance,0):0)+(request.standUp===true||request.lieDown===true?model.M/2:0);
  if(request.standUp===true&&request.lieDown===true||request.standUp===true&&!model.prone||request.lieDown===true&&model.prone)return fail('Invalid posture change');
  if(model.prone&&!request.standUp&&cost>0||charge&&(model.prone&&!request.standUp||request.lieDown))return fail('Prone model must stand to move or charge');
- if(cost>model.M+1e-9||request.intent==='hold'&&cost>0)return fail('Movement allowance exceeded');
+ if(cost>allowance+1e-9||request.intent==='hold'&&cost>0)return fail('Movement allowance exceeded');
  if(charge&&cost<=0)return fail('Charge requires movement');
  if(request.exitsBoard===true&&(!request.exitAllowed||charge))return fail('Board exit unavailable');
- return {ok:true,cost,remaining:Math.max(0,model.M-cost),model:{...model,lastMoveRound:enc.round,lastMoveEncounter:enc.id,moved:cost>0,movementSpent:cost,difficultTerrain,barrierCharge:charge&&request.barrierCharge===true,traversalAttempted:(request.segments??[]).some(s=>['climb','jump','leap'].includes(s.terrain)),prone:request.standUp?false:request.lieDown?true:!!model.prone,engaged:charge,engagedTargets:targets.map(t=>t.id),removed:request.exitsBoard===true},engage:targets.map(t=>t.id)};
+ return {ok:true,cost,remaining:Math.max(0,allowance-cost),model:{...model,lastMoveRound:enc.round,lastMoveEncounter:enc.id,moved:cost>0,movementSpent:cost,difficultTerrain,barrierCharge:charge&&request.barrierCharge===true,traversalAttempted:(request.segments??[]).some(s=>['climb','jump','leap'].includes(s.terrain)),prone:request.standUp?false:request.lieDown?true:!!model.prone,engaged:charge,engagedTargets:targets.map(t=>t.id),removed:request.exitsBoard===true},engage:targets.map(t=>t.id)};
  }catch(error){return fail(error.message);}
 }
 
@@ -904,7 +908,9 @@ function resolveTacticalShot(enc,shooter,target,request){
  shooter=tacticalRoundModel(enc,shooter);
  if((enc.pendingHeroicWounds??[]).some(w=>!w.resolved))return fail('Resolve pending wounds first');
  if(charge&&(shooter.rangedWeapon!=='gear.javelin'||request.chargeApproved!==true||request.distance!==1||shooter.lastMoveEncounter===enc.id&&shooter.lastMoveRound===enc.round||!request.chargePath))return fail('Approved throwing weapon charge required');
- if(request.approved!==true||shooter.side!==enc.activeSide||shooter.engaged||shooter.prone||shooter.removed||shooter.activationLost||shooter.traversalAttempted||shooter.cannotShoot)return fail('Shooter ineligible');
+ tacticalPhasePermission(enc,shooter,charge?'Move':'Shoot');
+ if(tacticalMarchActive(enc,shooter)&&charge)return fail('Marching models cannot charge');
+ if(request.approved!==true||shooter.engaged||shooter.prone||shooter.removed||shooter.activationLost||shooter.traversalAttempted||shooter.cannotShoot)return fail('Shooter ineligible');
  if(!shooter.id||!target.id||target.removed||target.side===shooter.side||!enc.sides.includes(target.side)||request.visible!==true)return fail('Invalid visible enemy target');
  const weapon=missileProfiles[shooter.rangedWeapon];
  if(!weapon||!Number.isFinite(request.distance)||request.distance<0||request.distance>weapon.range)return fail('Weapon or range invalid');
@@ -1163,5 +1169,65 @@ function closeTacticalHeroics(enc,request){
  return {...enc,heroicWindow:{...w,closed:true,order}};
 }
 
-const engine={openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+/* The GM confirms measured six-inch group eligibility; the ledger controls precedence. */
+function tacticalHeroicQueue(enc){
+ const w=enc.heroicWindow;
+ if(!w||w.round!==enc.round||w.phase!==enc.phase)return [];
+ if(!w.closed)throw Error('Close Heroic declaration window first');
+ return (w.order??[]).filter(id=>!(w.completed??[]).includes(id));
+}
+function beginTacticalHeroicGroup(enc,hero,request){
+ try{
+ const queue=tacticalHeroicQueue(enc),d=(enc.heroicDeclarations??[]).find(x=>x.id===queue[0]);
+ if(request.approved!==true||enc.heroicGroup||!d||d.modelId!==hero.id||d.side!==hero.side||!['Move','Shoot'].includes(d.action))throw Error('Not next Heroic group');
+ const models=request.members??[];
+ if(!Array.isArray(models)||models.some(m=>!m.id||m.id===hero.id||m.side!==hero.side||m.removed||!Number.isFinite(m.distance)||m.distance<0||m.distance>6)||new Set(models.map(m=>m.id)).size!==models.length)throw Error('Invalid Heroic group');
+ const ids=[hero.id,...models.map(m=>m.id)];
+ return {ok:true,encounter:{...enc,heroicGroup:{id:d.id,action:d.action,side:d.side,heroId:hero.id,ids,done:[],heroUnavailable:!!(hero.removed||hero.engaged||hero.activationLost)}}};
+ }catch(error){return {ok:false,error:error.message};}
+}
+function tacticalPhasePermission(enc,model,kind){
+ const queue=tacticalHeroicQueue(enc),g=enc.heroicGroup;
+ if(queue.length){
+ if(!g||g.id!==queue[0]||g.heroUnavailable||g.action!==kind||!g.ids.includes(model.id)||g.done.includes(model.id)||model.side!==g.side)throw Error('Resolve pending Heroic group first');
+ if(model.id!==g.heroId&&!g.done.includes(g.heroId))throw Error('Hero acts first');
+ return true;
+ }
+ if(g)throw Error('Stale Heroic group');
+ if(model.side!==enc.activeSide)throw Error('Wrong active side');
+ return false;
+}
+function completeTacticalHeroicMember(enc,model,request){
+ const g=enc.heroicGroup;
+ if(!g||request.approved!==true||!g.ids.includes(model.id)||g.done.includes(model.id)||model.side!==g.side||g.heroUnavailable)throw Error('Invalid Heroic member completion');
+ if(model.id!==g.heroId&&!g.done.includes(g.heroId))throw Error('Hero acts first');
+ if(request.skipped!==true){
+ const moved=model.lastMoveEncounter===enc.id&&model.lastMoveRound===enc.round;
+ const shot=model.lastShotEncounter===enc.id&&model.lastShotRound===enc.round;
+ if(g.action==='Move'?!moved:!shot)throw Error('Member has not acted');
+ }
+ return {...enc,heroicGroup:{...g,done:[...g.done,model.id],heroUnavailable:model.id===g.heroId&&request.skipped===true}};
+}
+function finishTacticalHeroicGroup(enc,request){
+ const g=enc.heroicGroup,w=enc.heroicWindow;
+ if(!g||request.approved!==true||(!g.heroUnavailable&&g.done.length!==g.ids.length)||(enc.pendingHeroicWounds??[]).some(x=>!x.resolved))throw Error('Heroic group unfinished');
+ const {heroicGroup,...rest}=enc;
+ return {...rest,heroicWindow:{...w,completed:[...(w.completed??[]),g.id]}};
+}
+function applyTacticalMarch(enc,hero,request){
+ try{
+ requireTacticalPhase(enc,'move');
+ const d=(enc.heroicDeclarations??[]).find(x=>x.round===enc.round&&x.phase==='move'&&x.action==='March'&&x.modelId===hero.id&&x.side===hero.side);
+ if(!d||!enc.heroicWindow?.closed||request.approved!==true||hero.removed||hero.engaged||hero.lastMoveEncounter===enc.id&&hero.lastMoveRound===enc.round||(enc.marches??[]).some(m=>m.id===d.id))throw Error('Invalid Heroic March');
+ const models=request.members??[];
+ if(!Array.isArray(models)||models.some(m=>!m.id||m.id===hero.id||m.side!==hero.side||m.removed||!Number.isFinite(m.distance)||m.distance<0||m.distance>6)||new Set(models.map(m=>m.id)).size!==models.length)throw Error('Invalid March group');
+ return {ok:true,encounter:{...enc,marches:[...(enc.marches??[]),{id:d.id,round:enc.round,side:hero.side,heroId:hero.id,ids:[hero.id,...models.map(m=>m.id)]}]}};
+ }catch(error){return {ok:false,error:error.message};}
+}
+function tacticalMarchActive(enc,model){
+ return (enc.marches??[]).some(m=>m.round===enc.round&&m.side===model.side&&m.ids.includes(model.id));
+}
+
+const engine={beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
