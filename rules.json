@@ -1,5 +1,5 @@
 {
-  "version": "0.2.81",
+  "version": "0.2.82",
   "rules": [
     {
       "id": "creation.guide",
@@ -958,7 +958,7 @@
       "chapter": "personal-magic",
       "category": "Tactical resolution",
       "name": "Tactical spell manifestations",
-      "effect": "Only explicitly learned arcane or granted divine eligible spells with verified MESBG mapping enter the tactical profile. Native casting, range, resistance, duration and effects. Draft casting value: 5+ at margin 0–3, 4+ at 4–7, 3+ at 8+, always limited by the verified source power/profile range of casting values; no automatic effect or range improvement. Personal Will is shared across spells and resistance. One attempt per activation subject to native rules. No free reset on mode switch. Candidate calculation uses Arts margin only; 3+ minimum before individual spell floor. Arcane/Divine Magic skills may remain reserve prerequisites, not a second casting roll. No candidate is a verified combat spell.",
+      "effect": "Only explicitly learned arcane or granted divine eligible spells with verified MESBG mapping enter the tactical profile. Native casting, range, resistance, duration and effects. Draft casting value: 5+ at margin 0–3, 4+ at 4–7, 3+ at 8+, always limited by the verified source power/profile range of casting values; no automatic effect or range improvement. Personal Will is shared across spells and resistance. One attempt per activation subject to native rules. No free reset on mode switch. Candidate calculation uses Arts margin only; 3+ minimum before individual spell floor. Arcane/Divine Magic skills may remain reserve prerequisites, not a second casting roll. Only catalogue entries with an approved tacticalDefinition are executable; these initial Crowns adaptations are provisional pending playtesting and native-rule audit.",
       "status": "draft"
     },
     {
@@ -1005,8 +1005,8 @@
       "form": "Ignem",
       "complexity": 8,
       "tactical": "Flameburst",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "3+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 4,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1014,7 +1014,22 @@
       "divineMajor": [
         "Laerme"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 3,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true,
+        "lineOfSight": true,
+        "kind": "directDamage",
+        "strength": 6,
+        "channelStrength": 9
+      },
+      "tacticalEffect": "Single target within 12 inches; resistible. Strength 6 hit, or Strength 9 when channelled. Resolve Defence, Fate and wounds normally.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.lantern",
@@ -1220,8 +1235,8 @@
       "form": "Corpus",
       "complexity": 12,
       "tactical": "Transfix",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "3+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1232,7 +1247,19 @@
         "Kriesha"
       ],
       "divineMinor": [],
-      "castingFloor": 3
+      "castingFloor": 3,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true,
+        "lineOfSight": true,
+        "kind": "binding"
+      },
+      "tacticalEffect": "Single enemy within 12 inches; resistible. Until end of round, cannot move, shoot, cast or strike; may defend in Duels. Channelled: one Duel die.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.command",
@@ -1245,8 +1272,8 @@
       "form": "Mentem",
       "complexity": 16,
       "tactical": "Compel",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "4+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 8,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1256,7 +1283,19 @@
         "Belinik"
       ],
       "divineMinor": [],
-      "castingFloor": 3
+      "castingFloor": 4,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true,
+        "lineOfSight": true,
+        "kind": "compel"
+      },
+      "tacticalEffect": "Single enemy within 12 inches; resistible. Force a legal move up to half Move, without charging or entering hazards; then apply Binding Word restrictions until end of round. Channelled: one Duel die.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.heal",
@@ -1390,8 +1429,8 @@
       "form": "Herbam",
       "complexity": 12,
       "tactical": "Writhing Vines",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "4+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1399,7 +1438,20 @@
       "divineMajor": [
         "Erik"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 4,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true,
+        "lineOfSight": true,
+        "kind": "vines"
+      },
+      "tacticalEffect": "Single enemy within 12 inches in existing vegetation; resistible. Half movement and no charges until end of round. No additional channelled effect in this provisional adaptation.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.courage",
@@ -1480,8 +1532,8 @@
       "form": "Corpus",
       "complexity": 16,
       "tactical": "Black Dart",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "5+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 8,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1490,7 +1542,22 @@
         "Belinik",
         "Kriesha"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 5,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "range": 12,
+        "target": "enemy",
+        "resistible": true,
+        "lineOfSight": true,
+        "kind": "directDamage",
+        "strength": 9,
+        "channelWoundReroll": true
+      },
+      "tacticalEffect": "Single target within 12 inches; resistible. Strength 9 hit. When channelled, may reroll a failed wound test once.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "magic.tradition-access",
