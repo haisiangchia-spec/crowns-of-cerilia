@@ -1,5 +1,5 @@
 {
-  "version": "0.2.54",
+  "version": "0.2.55",
   "rules": [
     {
       "id": "creation.guide",
@@ -7464,6 +7464,14 @@
       "name": "Skill scope and related abilities",
       "status": "working",
       "effect": "Each skill has a distinct scope. Use one relevant skill for a single uncertain action; separate checks only for distinct obstacles. Alternative governing attributes are OR pathways. Broad occupational skills do not replace specific skills. Language, Literacy, Area Lore, Craft and Profession retain a single mechanical rating with narrative scope; priced specialisations deferred."
+    },
+    {
+      "id": "talents.acquisition",
+      "chapter": "talents",
+      "category": "Acquisition",
+      "name": "Purchasing and retaining abilities",
+      "status": "working",
+      "effect": "Pay each tier separately; highest active tier replaces lower values. Losing effective prerequisites suspends benefits without refund. Exceptional gameplay milestones gate starting access; established source NPCs require equivalent documented achievements. Pending effects are not available for ordinary purchase."
     }
   ],
   "skills": [
@@ -8419,7 +8427,7 @@
       "id": "talent.martial-mastery",
       "name": "Martial Mastery",
       "category": "Learned",
-      "prerequisite": "Weapon 16",
+      "prerequisite": "Weapon 16, or Weapon 10 and Battle 16",
       "effect": "Attacks 2",
       "dp": 5,
       "status": "draft",
@@ -8429,12 +8437,12 @@
       "id": "talent.supreme-martial-mastery",
       "name": "Supreme Martial Mastery",
       "category": "Learned",
-      "prerequisite": "Weapon 21; Martial Mastery",
+      "prerequisite": "Martial Mastery; Weapon 21, or Weapon 15 and Battle 21",
       "effect": "Attacks 3",
       "dp": 10,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8486,7 +8494,7 @@
       "dp": 15,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8528,7 +8536,7 @@
       "dp": 10,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8540,7 +8548,7 @@
       "dp": 10,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8622,7 +8630,7 @@
       "dp": 12,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8634,7 +8642,7 @@
       "dp": 18,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8666,7 +8674,7 @@
       "dp": 8,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8708,7 +8716,7 @@
       "dp": 8,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8730,7 +8738,7 @@
       "dp": 10,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8762,7 +8770,7 @@
       "dp": 8,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8773,7 +8781,8 @@
       "effect": "Fate 1",
       "dp": 3,
       "status": "draft",
-      "chapter": "talents"
+      "chapter": "talents",
+      "acquisition": "Heroic experience; starting purchase requires GM approval"
     },
     {
       "id": "talent.heroic-fortune-ii",
@@ -8784,7 +8793,7 @@
       "dp": 5,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8796,7 +8805,7 @@
       "dp": 8,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false
     },
     {
@@ -8826,8 +8835,10 @@
       "effect": "+3 contextual aptitude",
       "dp": 6,
       "status": "draft",
-      "prerequisite": "None specified",
-      "chapter": "talents"
+      "prerequisite": "Named skill; recorded Legendary Affinity milestone for that skill",
+      "chapter": "talents",
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.great-attribute",
@@ -8863,11 +8874,12 @@
       "id": "talent.specialist-(activity)",
       "name": "Specialist (Activity)",
       "category": "Learned",
-      "effect": "+2 narrow RPG check",
+      "effect": "+2 to a narrowly defined RPG activity; implementation and scope pending",
       "dp": 3,
       "status": "draft",
       "prerequisite": "None specified",
-      "chapter": "talents"
+      "chapter": "talents",
+      "effectPending": true
     },
     {
       "id": "talent.apt-student",
@@ -9538,8 +9550,9 @@
       "dp": 10,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
-      "creationAllowed": false
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
+      "creationAllowed": false,
+      "effectPending": true
     },
     {
       "id": "talent.legendary-caster",
@@ -9550,8 +9563,9 @@
       "dp": 15,
       "status": "draft",
       "chapter": "talents",
-      "acquisition": "Gameplay milestone + DP; unavailable at player creation",
-      "creationAllowed": false
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
+      "creationAllowed": false,
+      "effectPending": true
     },
     {
       "id": "talent.ritual-specialist",
@@ -9665,7 +9679,8 @@
       "dp": 10,
       "prerequisite": "Eligible personal spell Art total 20; Magical Reserves III; appropriate Magic skill 15",
       "effect": "Personal Will pool 5",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.greater-reserves-ii",
@@ -9676,7 +9691,8 @@
       "dp": 15,
       "prerequisite": "Eligible personal spell Art total 24; Greater Reserves I; appropriate Magic skill 18",
       "effect": "Personal Will pool 6",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.legendary-reserves",
@@ -9687,7 +9703,8 @@
       "dp": 20,
       "prerequisite": "Eligible personal spell Art total 28; Greater Reserves II; appropriate Magic skill 20",
       "effect": "Personal Will pool 7",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.magical-prodigy",
@@ -9708,7 +9725,8 @@
       "prerequisite": "Mythic achievement; Initiative III",
       "effect": "Renewable Might once per turn",
       "status": "draft",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.resistant-to-magic",
@@ -9763,7 +9781,8 @@
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.heroic-initiative-v",
@@ -9774,7 +9793,8 @@
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.heroic-initiative-vi",
@@ -9785,7 +9805,8 @@
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement."
     },
     {
       "id": "talent.inspiring-commander",
@@ -9796,7 +9817,9 @@
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
+      "effectPending": true
     },
     {
       "id": "talent.lord-of-the-west",
@@ -9807,7 +9830,9 @@
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
+      "effectPending": true
     },
     {
       "id": "talent.foresight",
@@ -9818,7 +9843,9 @@
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
-      "creationAllowed": false
+      "creationAllowed": false,
+      "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
+      "effectPending": true
     }
   ],
   "blood": [
@@ -15548,6 +15575,502 @@
                   "Divine Magic",
                   "INT",
                   "Personal divine casting proficiency; use with the Arts and deity permissions."
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "talents": {
+      "intro": "Develop your character through learned talents, innate Virtues and enduring Flaws. These abilities supplement skills; they do not replace the ordinary aptitude or magical eligibility rules.",
+      "sections": [
+        {
+          "title": "1. Acquiring abilities",
+          "paragraphs": [
+            "Talents represent learned techniques or exceptional capabilities. Pay the listed DP cost and meet every prerequisite. Where a prerequisite offers alternatives, meet either alternative; otherwise all listed conditions apply. Weapon means the relevant melee weapon skill. A talent remains owned if its effective prerequisites are subsequently lost, but may become inactive; no DP is refunded.",
+            "Exceptional abilities marked Milestone require a recorded achievement during play. They cannot be purchased by a starting player merely on the strength of a backstory. An established source NPC may possess an equivalent documented achievement. Heroic Fortune I is a limited exception at creation, requiring GM approval.",
+            "Virtues and Flaws are purchased or credited at creation. Later narrative awards and consequences change the character without an additional DP payment or refund. Choose explicit targets for contextual abilities."
+          ],
+          "links": [
+            [
+              "Character creation",
+              "creation"
+            ],
+            [
+              "Skills",
+              "skills"
+            ]
+          ]
+        },
+        {
+          "title": "2. Stacking and heroic resources",
+          "paragraphs": [
+            "Purchase successive tiers separately. The higher active tier replaces the lower tier's numerical benefit rather than adding to it. Identical tactical special rules do not stack unless their own rules expressly permit it. Magical and Discipline-derived Will form one shared pool: use the higher active value, not their sum.",
+            "Aptitude Virtues affect only the named ceiling. Use the strongest applicable positive and negative contextual aptitude modifiers together. Puissant modifies personal RPG checks, not tactical statistics or the learned rating. Great and Weak Attribute modify effective ordinary attributes, never Bloodline. Do not purchase an identical Virtue or Flaw for the same target twice."
+          ],
+          "example": "Heroic Initiative I costs 3 DP and II costs another 5 DP. Together they cost 8 DP and grant Might 2, not Might 3. A caster with Magical Reserves II and Determination II has Will 3, not Will 5."
+        },
+        {
+          "title": "3. Reading the reference",
+          "paragraphs": [
+            "The tables below give the current priced abilities. Milestone indicates that an exceptional gameplay achievement is required. A named MESBG special rule or Heroic Action refers to the tactical combat chapter; the character catalogue establishes access, not the full combat procedure.",
+            "Entries explicitly marked Effect pending are not available for ordinary purchase until their effects are resolved. Unpriced candidate Virtues, Flaws and talents are kept in the developer reference. The catalogue is a working rules draft, not a claim that every listed tactical effect has already been implemented."
+          ]
+        },
+        {
+          "title": "Martial mastery",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "DP",
+                "Prerequisites",
+                "Benefit"
+              ],
+              "rows": [
+                [
+                  "Martial Mastery",
+                  5,
+                  "Weapon 16, or Weapon 10 and Battle 16",
+                  "Attacks 2"
+                ],
+                [
+                  "Supreme Martial Mastery",
+                  10,
+                  "Martial Mastery; Weapon 21, or Weapon 15 and Battle 21; Milestone",
+                  "Attacks 3"
+                ],
+                [
+                  "Defensive Fighter",
+                  5,
+                  "Shield or Weapon 18",
+                  "Heroic Defence"
+                ],
+                [
+                  "Precision Fighter",
+                  5,
+                  "Weapon 18; DEX 14",
+                  "Heroic Strike"
+                ],
+                [
+                  "Powerful Fighter",
+                  5,
+                  "Weapon 18; STR 15",
+                  "Heroic Strength"
+                ],
+                [
+                  "Heavy Weapon Master",
+                  5,
+                  "Great Weapon 18; STR 16",
+                  "Burly"
+                ],
+                [
+                  "Crushing Strikes",
+                  15,
+                  "Weapon 22; STR 18; Milestone",
+                  "Mighty Blow"
+                ],
+                [
+                  "Opportunistic Fighter",
+                  5,
+                  "Dagger or Stealth 18",
+                  "Backstabbers"
+                ],
+                [
+                  "Specialist Hunter",
+                  5,
+                  "Weapon 20; relevant experience",
+                  "Ancient Enemies (X)"
+                ],
+                [
+                  "Coordinated Volley",
+                  5,
+                  "Bow or Crossbow 16",
+                  "Heroic Accuracy"
+                ],
+                [
+                  "Rapid Shot",
+                  10,
+                  "Bow 20; Milestone",
+                  "Expert Shot"
+                ],
+                [
+                  "Precision Shot",
+                  10,
+                  "Bow or Crossbow 20; DEX 16; Milestone",
+                  "Sharpshooter"
+                ],
+                [
+                  "Expert Horseman",
+                  5,
+                  "Riding 16",
+                  "Expert Rider"
+                ],
+                [
+                  "Bonded Steed",
+                  5,
+                  "Riding 18; Animal Handling 16",
+                  "Horse Lord"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Military and field abilities",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "DP",
+                "Prerequisites",
+                "Benefit"
+              ],
+              "rows": [
+                [
+                  "Shieldwall Training",
+                  2,
+                  "Shield 10; Drill 12",
+                  "Shieldwall"
+                ],
+                [
+                  "Sworn Guard",
+                  3,
+                  "Drill 12; oath",
+                  "Bodyguard"
+                ],
+                [
+                  "Personal Protector",
+                  3,
+                  "Protective commitment",
+                  "Sworn Protector"
+                ],
+                [
+                  "Forced March",
+                  5,
+                  "Leadership 16",
+                  "Heroic March"
+                ],
+                [
+                  "Battlefield Awareness",
+                  8,
+                  "Battle 18",
+                  "Master of Battle (6+)"
+                ],
+                [
+                  "Master Tactician",
+                  12,
+                  "Battle 21; Battlefield Awareness; Milestone",
+                  "Master of Battle (5+)"
+                ],
+                [
+                  "Legendary Tactician",
+                  18,
+                  "Battle 25; Master Tactician; Milestone",
+                  "Master of Battle (4+)"
+                ],
+                [
+                  "Woodland Scout",
+                  3,
+                  "Survival 16; forest experience",
+                  "Woodland Creature"
+                ],
+                [
+                  "Mountain Scout",
+                  3,
+                  "Survival 16; mountain experience",
+                  "Mountain Dweller"
+                ],
+                [
+                  "Master Infiltrator",
+                  8,
+                  "Stealth 20; Milestone",
+                  "Stalk Unseen"
+                ],
+                [
+                  "Fleet of Foot",
+                  5,
+                  "Athletics 20",
+                  "Swift Movement"
+                ],
+                [
+                  "Resistant to Magic",
+                  5,
+                  "Discipline 15 or Magic 15",
+                  "Native resistance rule"
+                ],
+                [
+                  "Heroic Resolve",
+                  5,
+                  "Discipline 12",
+                  "Heroic Resolve action"
+                ],
+                [
+                  "Heroic Challenge",
+                  5,
+                  "Weapon 18",
+                  "Heroic Challenge action"
+                ],
+                [
+                  "Heroic Channelling",
+                  5,
+                  "Magic 12",
+                  "Heroic Channelling action"
+                ],
+                [
+                  "Inspiring Commander",
+                  10,
+                  "Leadership 18; Battle 16; exceptional achievement; Milestone",
+                  "Allied banner effect reference; combat implementation pending (Effect pending)"
+                ],
+                [
+                  "Lord of the West",
+                  15,
+                  "Martial Mastery; weapon 21; exceptional achievement; Milestone",
+                  "Duel and wound reroll reference; combat implementation pending (Effect pending)"
+                ],
+                [
+                  "Foresight",
+                  10,
+                  "Divination 16; exceptional achievement; Milestone",
+                  "Priority manipulation reference; combat implementation pending (Effect pending)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Heroic attributes",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "DP",
+                "Prerequisites",
+                "Benefit"
+              ],
+              "rows": [
+                [
+                  "Heroic Initiative I",
+                  3,
+                  "Weapon or Battle 14",
+                  "Might 1"
+                ],
+                [
+                  "Heroic Initiative II",
+                  5,
+                  "Weapon or Battle 16; previous tier",
+                  "Might 2"
+                ],
+                [
+                  "Heroic Initiative III",
+                  8,
+                  "Weapon or Battle 20; previous tier; Milestone",
+                  "Might 3"
+                ],
+                [
+                  "Heroic Initiative IV",
+                  10,
+                  "Initiative III; weapon or Battle 22; Milestone",
+                  "Might 4"
+                ],
+                [
+                  "Heroic Initiative V",
+                  15,
+                  "Initiative IV; weapon or Battle 23; Milestone",
+                  "Might 5"
+                ],
+                [
+                  "Heroic Initiative VI",
+                  20,
+                  "Initiative V; weapon or Battle 24; Milestone",
+                  "Might 6"
+                ],
+                [
+                  "Heroic Resilience",
+                  5,
+                  "Endurance 16",
+                  "Wounds 2"
+                ],
+                [
+                  "Greater Resilience",
+                  10,
+                  "Endurance 22; Heroic Resilience; Milestone",
+                  "Wounds 3"
+                ],
+                [
+                  "Determination I",
+                  3,
+                  "Discipline 12",
+                  "Will 1"
+                ],
+                [
+                  "Determination II",
+                  5,
+                  "Discipline 17; previous tier",
+                  "Will 2"
+                ],
+                [
+                  "Determination III",
+                  8,
+                  "Discipline 21; previous tier; Milestone",
+                  "Will 3"
+                ],
+                [
+                  "Heroic Fortune I",
+                  3,
+                  "Heroic experience",
+                  "Fate 1"
+                ],
+                [
+                  "Heroic Fortune II",
+                  5,
+                  "Exceptional experience; previous tier; Milestone",
+                  "Fate 2"
+                ],
+                [
+                  "Heroic Fortune III",
+                  8,
+                  "Legendary experience; previous tier; Milestone",
+                  "Fate 3"
+                ],
+                [
+                  "Mighty Hero",
+                  35,
+                  "Mythic achievement; Initiative III; Milestone",
+                  "Renewable Might once per turn"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Magical talents",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "DP",
+                "Prerequisites",
+                "Benefit"
+              ],
+              "rows": [
+                [
+                  "Magical Reserves I",
+                  3,
+                  "Eligible personal spell Art total 8; appropriate Magic skill 8",
+                  "Personal Will pool 2"
+                ],
+                [
+                  "Magical Reserves II",
+                  5,
+                  "Eligible personal spell Art total 12; Magical Reserves I; appropriate Magic skill 10",
+                  "Personal Will pool 3"
+                ],
+                [
+                  "Magical Reserves III",
+                  8,
+                  "Eligible personal spell Art total 16; Magical Reserves II; appropriate Magic skill 12",
+                  "Personal Will pool 4"
+                ],
+                [
+                  "Greater Reserves I",
+                  10,
+                  "Eligible personal spell Art total 20; Magical Reserves III; appropriate Magic skill 15; Milestone",
+                  "Personal Will pool 5"
+                ],
+                [
+                  "Greater Reserves II",
+                  15,
+                  "Eligible personal spell Art total 24; Greater Reserves I; appropriate Magic skill 18; Milestone",
+                  "Personal Will pool 6"
+                ],
+                [
+                  "Legendary Reserves",
+                  20,
+                  "Eligible personal spell Art total 28; Greater Reserves II; appropriate Magic skill 20; Milestone",
+                  "Personal Will pool 7"
+                ],
+                [
+                  "Master Caster",
+                  10,
+                  "Magic 20; Milestone",
+                  "Casting reroll candidate; effect not activated (Effect pending)"
+                ],
+                [
+                  "Legendary Caster",
+                  15,
+                  "Magic 24; Master Caster; Milestone",
+                  "Exceptional casting candidate; effect not activated (Effect pending)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Virtues and Flaws",
+          "paragraphs": [],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "DP",
+                "Prerequisites",
+                "Benefit"
+              ],
+              "rows": [
+                [
+                  "Affinity (Skill)",
+                  3,
+                  "None specified",
+                  "+2 contextual attribute for skill ceiling"
+                ],
+                [
+                  "Puissant (Skill)",
+                  3,
+                  "None specified",
+                  "+2 RPG check only"
+                ],
+                [
+                  "Legendary Affinity",
+                  6,
+                  "Named skill; recorded Legendary Affinity milestone for that skill; Milestone",
+                  "+3 contextual aptitude"
+                ],
+                [
+                  "Great Attribute",
+                  6,
+                  "None specified",
+                  "+1 ordinary attribute"
+                ],
+                [
+                  "Deficient Aptitude",
+                  -3,
+                  "None specified",
+                  "−2 contextual aptitude"
+                ],
+                [
+                  "Weak Attribute",
+                  -6,
+                  "None specified",
+                  "−1 ordinary attribute"
+                ],
+                [
+                  "Magical Prodigy",
+                  3,
+                  "None",
+                  "+2 contextual INT for Art ceilings only"
+                ],
+                [
+                  "Specialist (Activity)",
+                  3,
+                  "None specified",
+                  "+2 to a narrowly defined RPG activity; implementation and scope pending (Effect pending)"
                 ]
               ]
             }
