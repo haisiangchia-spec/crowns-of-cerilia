@@ -249,7 +249,9 @@ function resolveSkill(record,rules,name,roll,modifier=0,options={}){
  const x=evaluate(record,rules,options);
  const effective=Math.max(0,x.tacticalSkills?.[name]??x.skills[name]??0);
  const virtueBonus=x.checkBonus?.[name]||0;
- return {...resolveD20(effective,roll,modifier+virtueBonus),skill:name,effective,virtueBonus,modifier,validationErrors:x.errors};
+ const blood=contextualBloodBonus(x,rules,record,name,options.bloodContext);
+ const contextualBonus=Math.max(virtueBonus,blood.bonus)+Math.min(0,virtueBonus);
+ return {...resolveD20(effective,roll,modifier+contextualBonus),skill:name,effective,virtueBonus,bloodBonus:blood.bonus,contextualBonus,bloodSources:blood.sources,modifier,validationErrors:x.errors};
 }
 
 
@@ -263,8 +265,8 @@ function domainTalentBonus(record,rules,skill,action,options={}){
 function resolveDomainSpecialisation(record,rules,skill,action,roll,modifier=0,options={}){
  const x=domainTalentBonus(record,rules,skill,action,options);
  const check=resolveSkill(record,rules,skill,roll,modifier,options);
- const specialisationBonus=Math.max(0,x.bonus-check.virtueBonus);
- return {...check,...resolveD20(check.effective,roll,modifier+check.virtueBonus+specialisationBonus),specialisationBonus,domainTalent:x.talent};
+ const specialisationBonus=Math.max(0,x.bonus-check.contextualBonus);
+ return {...check,...resolveD20(check.effective,roll,modifier+check.contextualBonus+specialisationBonus),specialisationBonus,domainTalent:x.talent};
 }
 
 
@@ -521,5 +523,47 @@ function opposedD20(a,b){
  return {left,right,winner,outcome:winner?'win':l===0?'bothFailed':'tie'};
 }
 
-const engine={upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+/* Assistance is an alternative to acting independently. The GM establishes
+   eligible participants and tasks before any dice are rolled. */
+function personalAssistance(helpers=[]){
+ if(!Array.isArray(helpers)||helpers.length>3)throw Error('Maximum three eligible assistants');
+ const seen=new Set(),results=[];
+ for(const h of helpers){
+ if(typeof h.id!=='string'||!h.id.trim()||seen.has(h.id)||h.approved!==true)throw Error('Distinct approved assistant required');
+ seen.add(h.id);
+ const check=resolveD20(h.rating,h.roll,h.modifier??0);
+ results.push({id:h.id,...check,contribution:({critical:2,success:1,failure:0,fumble:-2})[check.outcome]});
+ }
+ return {results,bonus:Math.max(-5,Math.min(5,results.reduce((s,r)=>s+r.contribution,0)))};
+}
+function personalGroupCheck(participants,mode='majority'){
+ if(!Array.isArray(participants)||!participants.length||!['majority','all','any'].includes(mode))throw Error('Invalid group check');
+ const seen=new Set(),results=participants.map(p=>{
+ if(typeof p.id!=='string'||!p.id.trim()||seen.has(p.id))throw Error('Distinct participant required');
+ seen.add(p.id);return {id:p.id,...resolveD20(p.rating,p.roll,p.modifier??0)};
+ });
+ const successes=results.filter(r=>['critical','success'].includes(r.outcome)).length;
+ const required=mode==='all'?results.length:mode==='any'?1:Math.ceil(results.length/2);
+ return {results,successes,required,ok:successes>=required,fumbles:results.filter(r=>r.outcome==='fumble').map(r=>r.id)};
+}
+function contextualBloodBonus(x,rules,record,skill,context={}){
+ if(context.approved!==true||record.dead||x.errors.length)return {bonus:0,sources:[]};
+ const has=id=>x.bloodPowers.find(p=>p.id==='blood.'+id);
+ const sources=[];
+ const add=(id,value)=>sources.push({id:'blood.'+id,value});
+ if(has('alertness')&&skill==='Awareness'&&context.surprise===true)add('alertness',5);
+ if(has('iron-will')&&skill==='Discipline'&&['coercion','fear','mental-influence'].includes(context.resistance))add('iron-will',5);
+ if(has('iron-will')&&skill==='Endurance'&&context.fatigue===true)add('iron-will',2);
+ if(has('fear')&&skill==='Discipline'&&context.resistance==='fear')add('fear',2);
+ if(has('protection-from-evil')&&skill==='Discipline'&&context.resistance==='domination'&&context.malevolentSupernatural===true)add('protection-from-evil',5);
+ if(has('battlewise')&&context.commanding===true&&['Battle','Strategy'].includes(skill))add('battlewise',3);
+ if(has('divine-aura')&&context.manifesting===true&&['Leadership','Intimidation'].includes(skill))add('divine-aura',has('divine-aura').tier==='Great'?5:3);
+ if(has('resistance')&&context.resisting===true&&rules.blood.find(b=>b.id==='blood.resistance')?.hazards?.[record.derivation]?.includes(context.hazard))add('resistance',({Minor:2,Major:5,Great:10})[has('resistance').tier]);
+ const attr={Anduiras:'STR',Azrai:'INT',Basaia:'INT',Brenna:'DEX',Reynir:'CON',Vorynn:'INT'}[record.derivation];
+ if(has('heightened-ability')&&attr&&context.attribute===attr&&rules.skills.find(s=>s.name===skill)?.attributes.includes(attr))add('heightened-ability',1);
+ return {bonus:Math.max(0,...sources.map(s=>s.value)),sources};
+}
+
+const engine={personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);

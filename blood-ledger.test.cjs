@@ -65,3 +65,11 @@ assert.equal(E.opposedD20({rating:0,roll:1},{rating:0,roll:20}).outcome,'bothFai
 assert.equal(E.personalModifier('hard',[{group:'weather',value:-3},{group:'weather',value:-5},{group:'equipment',value:2}]).total,-8);
 assert.equal(E.personalModifier('standard',[{group:'a',value:10},{group:'b',value:10}]).total,10);
 assert.equal(E.upgradeBloodPower({dead:true},rules,{approved:true},{phase:'developedPlayer'}).ok,false);
+
+assert.equal(E.personalAssistance([{id:'a',approved:true,rating:10,roll:10},{id:'b',approved:true,rating:10,roll:4},{id:'c',approved:true,rating:10,roll:20}]).bonus,1);
+assert.throws(()=>E.personalAssistance([{id:'a',approved:true,rating:10,roll:1},{id:'a',approved:true,rating:10,roll:1}]));
+assert.equal(E.personalGroupCheck([{id:'a',rating:10,roll:10},{id:'b',rating:10,roll:20}]).ok,true);
+assert.equal(E.personalGroupCheck([{id:'a',rating:10,roll:10},{id:'b',rating:10,roll:20}],'all').ok,false);
+const bx={errors:[],bloodPowers:[{id:'blood.iron-will',tier:'Minor'},{id:'blood.fear',tier:'Major'}]};
+assert.equal(E.contextualBloodBonus(bx,rules,{derivation:'Azrai'},'Discipline',{approved:true,resistance:'fear'}).bonus,5);
+assert.equal(E.contextualBloodBonus(bx,rules,{derivation:'Azrai'},'Discipline',{}).bonus,0);

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.71",
+  "version": "0.2.72",
   "rules": [
     {
       "id": "creation.guide",
@@ -7521,6 +7521,30 @@
       "name": "Difficulty and circumstances",
       "status": "working",
       "effect": "Trivial +10, easy +5, standard 0, hard −5, extreme −10. Roll only when outcome is uncertain and consequential. Circumstances from the same source group use strongest positive and strongest negative; combined circumstance modifier capped ±10. Difficulty is separate. Traits, Passions and other explicitly defined bonuses retain their own restrictions; do not double count a source."
+    },
+    {
+      "id": "roleplay.assistance",
+      "name": "Assistance",
+      "effect": "Before rolling, nominate one lead and up to three GM-approved assistants with a relevant skill, time and access. An assistant cannot also act independently on the same task. Each rolls: critical +2, success +1, failure 0, fumble −2 and a suitable complication. Sum, capped ±5, to modify the lead check. No recursive assistance. Other characters may undertake separate tasks.",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.group",
+      "name": "Group checks",
+      "effect": "When everyone faces the same obstacle independently, roll once per participant. Default collective success requires at least half to succeed (round up). Use all-success only when every individual must succeed, or any-success when one discovery is enough. Declare mode beforehand. Critical counts as one success; individual fumbles retain consequences. Do not also grant assistance for the same rolls.",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.blood-context",
+      "name": "Contextual supernatural bonuses",
+      "effect": "GM approves the relevant context before rolling. Apply the strongest applicable positive blood, virtue or domain specialisation bonus, not their sum. Negative virtue modifiers remain applicable. Heightened Ability applies only to the approved attribute pathway. Courage immunity and other automatic effects remain separate adjudications. Do not add the same bonus manually and through the engine.",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "status": "working"
     }
   ],
   "skills": [
@@ -18482,6 +18506,24 @@
             "Both participants roll using the shared D20 resolver. Critical beats ordinary success; success beats failure or fumble. Between ordinary successes the higher adjusted roll wins. Two criticals or equal successful adjusted rolls tie. Two unsuccessful rolls produce no winner; resolve fumble consequences separately. Ties preserve the status quo unless the GM declares a new contest with changed circumstances."
           ],
           "example": "A character with Stealth 14 rolls 12; a guard with Awareness 15 rolls 9. Both succeed, but the higher successful roll wins. If the guard rolled 15, the critical would beat the intruder's success."
+        },
+        {
+          "title": "4. Assistance",
+          "paragraphs": [
+            "Before rolling, nominate one lead and up to three GM-approved assistants with a relevant skill, time and access. An assistant cannot also act independently on the same task. Each rolls: critical +2, success +1, failure 0, fumble −2 and a suitable complication. Sum, capped ±5, to modify the lead check. No recursive assistance. Other characters may undertake separate tasks."
+          ]
+        },
+        {
+          "title": "5. Group checks",
+          "paragraphs": [
+            "When everyone faces the same obstacle independently, roll once per participant. Default collective success requires at least half to succeed (round up). Use all-success only when every individual must succeed, or any-success when one discovery is enough. Declare mode beforehand. Critical counts as one success; individual fumbles retain consequences. Do not also grant assistance for the same rolls."
+          ]
+        },
+        {
+          "title": "6. Contextual supernatural bonuses",
+          "paragraphs": [
+            "GM approves the relevant context before rolling. Apply the strongest applicable positive blood, virtue or domain specialisation bonus, not their sum. Negative virtue modifiers remain applicable. Heightened Ability applies only to the approved attribute pathway. Courage immunity and other automatic effects remain separate adjudications. Do not add the same bonus manually and through the engine."
+          ]
         }
       ]
     }
