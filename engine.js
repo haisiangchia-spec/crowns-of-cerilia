@@ -476,7 +476,8 @@ function summonedBloodCreature(effect,profile,clock){
  const now=bloodClock(clock),end=effect.end,p=effect.payload;
  if((end.battle!=null&&(end.battle!==now.battle||now.round>=end.round))||(end.minute!=null&&(now.minute==null||(now.day-1)*1440+now.minute>=end.minute)))throw Error('Summon expired');
  if(!profile||profile.approved!==true||profile.element!==p.element)throw Error('Approved matching elemental profile required');
- return {...profile,id:p.entityId,temporary:true,heroicActionsDisabled:true,summoningDisabled:true,Might:0,canAct:p.firstRound==null||now.round>=p.firstRound};
+ if(now.battle&&Object.entries({F:5,S:5,D:6,A:2,W:2}).some(([k,max])=>profile[k]!=null&&(!Number.isFinite(profile[k])||profile[k]<1||profile[k]>max)))throw Error('Elemental exceeds provisional tactical profile ceiling');
+ return {...profile,id:p.entityId,temporary:true,heroicActionsDisabled:true,summoningDisabled:true,Might:0,Will:0,Fate:0,canAct:p.firstRound==null||now.round>=p.firstRound};
 }
 function expiredSummonIds(expired){return expired.filter(e=>e.kind==='summon'&&e.payload?.entityId).map(e=>e.payload.entityId);}
 

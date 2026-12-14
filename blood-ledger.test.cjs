@@ -53,3 +53,7 @@ assert.throws(()=>E.applyEquipmentDecay([shield,shield],'shield-1'));
 assert.equal(rules.blood.filter(b=>b.tiers.length).length,29);
 assert.equal(rules.blood.find(b=>b.id==='blood.fear').activation.Major.tactical.limit.count,3);
 assert.equal(rules.blood.find(b=>b.id==='blood.courage').tactical.Minor[0].rule,'Fearless');
+
+assert.throws(()=>E.summonedBloodCreature(summon,{...air,A:3},{day:1,battle:'a',round:2}));
+assert.equal(E.summonedBloodCreature(summon,{...air,Will:5,Fate:2},{day:1,battle:'a',round:2}).Will,0);
+assert.equal(rules.blood.find(b=>b.id==='blood.fear').activation.Major.tactical.additionalLimits[0].count,2);

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.69",
+  "version": "0.2.70",
   "rules": [
     {
       "id": "creation.guide",
@@ -10501,7 +10501,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also automatically pass morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects.",
+      "effect": "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also +3 to D20 morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects.",
       "chapter": "blood",
       "derivations": [
         "Anduiras"
@@ -10721,7 +10721,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance.",
+      "effect": "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance. Total Attacks capped at 3; no additional Strength or resistance bonus.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10736,7 +10736,7 @@
         "Major": [
           {
             "rule": "Divine Wrath (adapted)",
-            "scope": "GM-triggered; +1 Attack and Terror; compulsory pursuit; no voluntary activation"
+            "scope": "GM-triggered; +1 Attack and Terror; compulsory pursuit; no voluntary activation; total Attacks capped at 3"
           }
         ]
       },
@@ -10749,7 +10749,7 @@
         "Great"
       ],
       "status": "working",
-      "effect": "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
+      "effect": "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations. Tactical elemental profiles are provisionally capped at Fight 5, Strength 5, Defence 6, Attacks 2, Wounds 2, no Might, Will or Fate; special rules require separate GM approval.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10962,7 +10962,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn. +2 personal checks resisting fear. No permanent Terror.",
+      "effect": "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn or two tactical activations per battle. +2 personal checks resisting fear. No permanent Terror.",
       "chapter": "blood",
       "derivations": [
         "Azrai"
@@ -11002,7 +11002,13 @@
             },
             "payload": {
               "rule": "Terror"
-            }
+            },
+            "additionalLimits": [
+              {
+                "period": "battle",
+                "count": 2
+              }
+            ]
           }
         }
       }
@@ -11143,7 +11149,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality.",
+      "effect": "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality. Also +2 to Endurance checks resisting fatigue only, never injury, recovery or mortality.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -11304,7 +11310,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance.",
+      "effect": "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great may add one further matching resistance die once per battle, declared before rolling; does not stack with other sources of free resistance dice except this explicit upgrade.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -11362,6 +11368,24 @@
         "Vorynn": [
           "evocation"
         ]
+      },
+      "activation": {
+        "Great": {
+          "tactical": {
+            "limit": {
+              "period": "battle",
+              "count": 1
+            },
+            "phase": "beforeResistance",
+            "requires": [
+              "matchingHazard",
+              "resistiblePower"
+            ],
+            "payload": {
+              "additionalResistanceDice": 1
+            }
+          }
+        }
       }
     },
     {
@@ -11540,7 +11564,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented.",
+      "effect": "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented. Supernatural Character Reading also fails; ordinary observation and opposed social checks remain possible.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -17791,7 +17815,7 @@
                   "Courage",
                   "Minor / Major / Great",
                   "Anduiras",
-                  "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also automatically pass morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects."
+                  "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also +3 to D20 morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects."
                 ],
                 [
                   "Detect Lie",
@@ -17821,13 +17845,13 @@
                   "Divine Wrath",
                   "Major",
                   "Anduiras, Basaia, Masela",
-                  "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance."
+                  "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance. Total Attacks capped at 3; no additional Strength or resistance bonus."
                 ],
                 [
                   "Elemental Control",
                   "Great",
                   "Anduiras, Basaia, Masela, Reynir",
-                  "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations."
+                  "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations. Tactical elemental profiles are provisionally capped at Fight 5, Strength 5, Defence 6, Attacks 2, Wounds 2, no Might, Will or Fate; special rules require separate GM approval."
                 ],
                 [
                   "Enhanced Sense",
@@ -17839,7 +17863,7 @@
                   "Fear",
                   "Major",
                   "Azrai",
-                  "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn. +2 personal checks resisting fear. No permanent Terror."
+                  "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn or two tactical activations per battle. +2 personal checks resisting fear. No permanent Terror."
                 ],
                 [
                   "Healing",
@@ -17857,7 +17881,7 @@
                   "Iron Will",
                   "Minor",
                   "Anduiras, Azrai, Reynir",
-                  "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality."
+                  "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality. Also +2 to Endurance checks resisting fatigue only, never injury, recovery or mortality."
                 ],
                 [
                   "Persuasion",
@@ -17887,7 +17911,7 @@
                   "Resistance",
                   "Minor / Major / Great",
                   "All",
-                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance."
+                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great may add one further matching resistance die once per battle, declared before rolling; does not stack with other sources of free resistance dice except this explicit upgrade."
                 ],
                 [
                   "Shadow Form",
@@ -17911,7 +17935,7 @@
                   "Unreadable Thoughts",
                   "Minor",
                   "All",
-                  "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented."
+                  "Magical attempts to read the scion's thoughts fail. Ordinary observation, social inference and other mental effects are not prevented. Supernatural Character Reading also fails; ordinary observation and opposed social checks remain possible."
                 ]
               ]
             }
@@ -18104,11 +18128,11 @@
                 ],
                 [
                   "Iron Will",
-                  "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality."
+                  "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality. Also +2 to Endurance checks resisting fatigue only, never injury, recovery or mortality."
                 ],
                 [
                   "Courage",
-                  "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also automatically pass morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects."
+                  "Minor: immune to ordinary fear and resistible supernatural fear; if a fear effect normally permits no resistance, attempt Discipline at −2. Tactical: Fearless. Major: extend protection to allies within 3 inches (approximately 3 m in personal scenes). Great: also +3 to D20 morale checks for units in the scion's commanded battlefield sector; does not cancel army-wide defeat or compulsory scenario effects."
                 ],
                 [
                   "Healing",
@@ -18120,7 +18144,7 @@
                 ],
                 [
                   "Resistance",
-                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance."
+                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great may add one further matching resistance die once per battle, declared before rolling; does not stack with other sources of free resistance dice except this explicit upgrade."
                 ],
                 [
                   "Regeneration",
@@ -18153,15 +18177,15 @@
                 ],
                 [
                   "Divine Wrath",
-                  "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance."
+                  "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance. Total Attacks capped at 3; no additional Strength or resistance bonus."
                 ],
                 [
                   "Fear",
-                  "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn. +2 personal checks resisting fear. No permanent Terror."
+                  "Major: three times daily touch a susceptible living target; failed Discipline resistance causes flight for the scene where possible. Tactical alternative: before movement gain Terror for one turn, sharing the three daily uses; no more than one activation per turn or two tactical activations per battle. +2 personal checks resisting fear. No permanent Terror."
                 ],
                 [
                   "Resistance",
-                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance."
+                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great may add one further matching resistance die once per battle, declared before rolling; does not stack with other sources of free resistance dice except this explicit upgrade."
                 ]
               ]
             },
@@ -18276,7 +18300,7 @@
         {
           "title": "Elemental Control — Great",
           "paragraphs": [
-            "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations.",
+            "Great: summon one loyal elemental of the inherited element once per campaign week. In tactical combat summon instead of moving or casting; the creature acts from the next round for ten rounds, then disappears (or earlier on defeat, dismissal or battle end). No Heroic Actions or further summons. Secondary powers have independent limits: Anduiras gust of wind three daily; Basaia continuous fire protection; Masela water walking up to three ten-minute periods daily; Reynir meld into stone or passwall once daily. Secondary effects require GM-approved resolution; no general magic resistance or unrestricted terrain bypass. Frequency, duration and tactical mechanics are provisional classless adaptations. Tactical elemental profiles are provisionally capped at Fight 5, Strength 5, Defence 6, Attacks 2, Wounds 2, no Might, Will or Fate; special rules require separate GM approval.",
             "Use a GM-approved elemental profile until the creature catalogue is balanced. The weekly summoning use is shared between personal and tactical contexts. The secondary power uses a separate daily pool. Tactical summoning lasts through ten eligible rounds after the summoning round. A personal summon lasts ten minutes (provisional)."
           ],
           "tables": [
@@ -18328,6 +18352,63 @@
           "paragraphs": [
             "The original 1995 Table 13 contains 28 ability families, all present here. Long Life is an additional approved Crowns rule. Twelve expanded-source candidates remain unavailable until individually approved. Later-edition abilities such as Death Touch and Wither Touch are not omissions from Table 13.",
             "Tactical descriptors and GM-adjudicated effects are not a complete combat engine. Personal and tactical effects use the same per-character ledger; save integration must persist the returned state. The 5/10/20 DP costs and Great manifestation gate remain unchanged pending playtesting."
+          ]
+        },
+        {
+          "title": "Conversion and balance policy",
+          "paragraphs": [
+            "Pendragon-derived D20 resolution and internal DP/access balance take precedence over literal AD&D effects. Use existing MESBG rules where appropriate, without inventing stronger variants by default. Bloodline access cost is shared across powers; compare marginal DP as well as total access. Retain 5/10/20 DP and BLD thresholds 1/10/20, with Great milestone gate. Personal, tactical and realm effects must not bypass their respective action economy or prerequisites.",
+            "Exact spell mappings and full tactical execution remain unfinished; these ceilings are provisional pending comparative playtesting."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "Balance decision"
+              ],
+              "rows": [
+                [
+                  "Alertness",
+                  "Retain +5 only against surprise; automatic opportunity to check, not automatic success."
+                ],
+                [
+                  "Courage",
+                  "Retain self Fearless at Minor and 3-inch aura at Major. Great adds +3 to commanded sector morale checks, not automatic success."
+                ],
+                [
+                  "Healing",
+                  "Retain +5/+10 scheduled care and Great tactical one Wound. Disease, poison and paralysis require their own treatment rules; no automatic cure."
+                ],
+                [
+                  "Heightened Ability",
+                  "Retain +1 contextual aptitude, not permanent attributes or profile increases."
+                ],
+                [
+                  "Iron Will",
+                  "Retain +5 narrow Discipline resistance; add +2 Endurance against fatigue only, never recovery or mortality."
+                ],
+                [
+                  "Protection from Evil",
+                  "Retain conditional Resistant to Magic and +5 personal resistance; no blanket immunity."
+                ],
+                [
+                  "Resistance",
+                  "Great adds one extra matching resistance die once per battle, subject to normal resistance eligibility; never stacks with another free die beyond this explicit upgrade."
+                ],
+                [
+                  "Enhanced Sense",
+                  "Retain personal sensory benefits; no free Shoot rating, Sharpshooter or Expert Shot."
+                ],
+                [
+                  "Divine Wrath",
+                  "Retain involuntary +1 Attack and Terror, cap Attacks at 3, no additional strength or resistance."
+                ],
+                [
+                  "Unreadable Thoughts",
+                  "Blocks supernatural Character Reading and thought reading, not ordinary observation or mundane opposed checks."
+                ]
+              ]
+            }
           ]
         }
       ]
