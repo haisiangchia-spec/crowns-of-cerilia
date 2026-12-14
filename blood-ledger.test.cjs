@@ -235,3 +235,22 @@ assert.equal(nextRoundRider.prone,true);assert.equal(!!nextRoundRider.cannotStri
 const difficultMove=E.validateTacticalMove(moveEnc,mountedMover,{approved:true,geometryApproved:true,pathClear:true,intent:'move',segments:[{terrain:'difficult',distance:2}]});
 assert.equal(difficultMove.ok,true,JSON.stringify(difficultMove));assert.equal(difficultMove.cost,8);assert.equal(difficultMove.model.difficultTerrain,true);
 assert.equal(E.validateTacticalMove(moveEnc,mountedMover,{approved:true,geometryApproved:true,pathClear:true,intent:'move',segments:[{terrain:'climb',distance:1}]}).ok,false);
+
+const hw=E.openTacticalHeroics(moveEnc,{approved:true,beforeActions:true});
+const ha={id:'heroA',side:'a',hero:true,Might:2,heroicActions:['March']};
+const hb={id:'heroB',side:'b',hero:true,Might:1};
+const hd=E.declareTacticalHeroic(hw,ha,{approved:true,action:'Move'});
+assert.equal(hd.ok,true,JSON.stringify(hd));
+assert.equal(E.tacticalHeroicRemaining(hd.encounter,ha,'Might'),1);
+assert.equal(E.declareTacticalHeroic(hd.encounter,ha,{approved:true,action:'March'}).ok,false);
+assert.equal(E.declareTacticalHeroic(hw,hb,{approved:true,action:'March'}).ok,false);
+assert.equal(E.declareTacticalHeroic(hw,ha,{approved:true,action:'March'}).ok,true);
+assert.equal(E.declareTacticalHeroic(hw,{...ha,mightLocked:true},{approved:true,action:'Move'}).ok,false);
+assert.equal(E.declareTacticalHeroic(hw,{...ha,Might:0},{approved:true,action:'Move'}).ok,false);
+assert.equal(E.declareTacticalHeroic(hw,ha,{approved:true,action:'Strike'}).ok,false);
+const hd2=E.declareTacticalHeroic(hd.encounter,hb,{approved:true,action:'Move'});
+assert.equal(hd2.ok,true);
+assert.throws(()=>E.closeTacticalHeroics(hd2.encounter,{approved:true}));
+const hc=E.closeTacticalHeroics(hd2.encounter,{approved:true,precedenceRoll:6});
+assert.deepEqual(hc.heroicWindow.order,[hd2.declaration.id,hd.declaration.id]);
+assert.equal(E.declareTacticalHeroic(hc,ha,{approved:true,action:'Move'}).ok,false);
