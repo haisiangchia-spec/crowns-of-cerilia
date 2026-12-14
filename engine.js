@@ -801,7 +801,7 @@ function tacticalProfileAudit(record,rules,options={}){
  const bloodBattlewise=(x.bloodPowers||[]).some(p=>p.id==='blood.battlewise');
  if(mastery||bloodBattlewise)special.push({name:'Master of Battle',rating:mastery?.[1]||'6+',source:mastery?.[0]||'Battlewise',conditional:true});
  const heroic=tacticalHeroicAccess(active,profile,(x.tacticalSpells??x.spells??[]).length>0);
- return {...heroic,meleeWeapon:gear.find(g=>g.slot==='melee')?.id??null,rangedWeapon:gear.find(g=>g.slot==='ranged')?.id??null,shield:x.equipment.shield===true,castingMastery:active.includes('Legendary Caster')?2:active.includes('Master Caster')?1:0,renewableWill:x.specialRules.renewableWill??0,masterOfBattle:mastery?Number(mastery[1][0]):bloodBattlewise?6:null,profile,permanentProfile:x.permanentProfile||profile,dp:x.dp,issues,readyForFootProfile:issues.length===0,specialRules:special,blood:x.specialRules.blood,spells:x.tacticalSpells||x.spells,heroicResources:{Might:profile.Might,Will:profile.Will,Fate:profile.Fate},unverifiedCombatExecution:true};
+ return {...heroic,meleeWeapon:gear.find(g=>g.slot==='melee')?.id??null,rangedWeapon:gear.find(g=>g.slot==='ranged')?.id??null,shield:gear.some(g=>g.slot==='shield'),castingMastery:active.includes('Legendary Caster')?2:active.includes('Master Caster')?1:0,renewableWill:x.specialRules.renewableWill??0,masterOfBattle:mastery?Number(mastery[1][0]):bloodBattlewise?6:null,profile,permanentProfile:x.permanentProfile||profile,dp:x.dp,issues,readyForFootProfile:issues.length===0,specialRules:special,blood:x.specialRules.blood,spells:x.tacticalSpells||x.spells,heroicResources:{Might:profile.Might,Will:profile.Will,Fate:profile.Fate},unverifiedCombatExecution:true};
 }
 
 
