@@ -1,5 +1,5 @@
 {
-  "version": "0.2.46",
+  "version": "0.2.47",
   "rules": [
     {
       "id": "rule.1",
@@ -7278,6 +7278,15 @@
       "status": "working",
       "effect": "Regents use the same personal possession procedure as other main characters. Domain assets are determined separately from the chosen domain and published Birthright information. No automatic personal claim to domain treasury. Personal coin and domain GB remain distinct accounting units; conversion and transfer procedures belong to the realm economy chapter.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_five/Ruling_a_domain/Domain_collections"
+    },
+    {
+      "id": "creation.bloodline",
+      "chapter": "creation",
+      "category": "Bloodline",
+      "name": "Choose divine inheritance",
+      "status": "working",
+      "effect": "Choose unblooded (BLD 0, no derivation or powers) or blooded, with one of seven ancient divine derivations consistent with family history. Buy initial BLD at C(BLD) from shared 100 DP foundation. Buy individual Minor (BLD 1, 5 DP) or Major (BLD 10, 10 DP) powers from remaining total budget, one tier per family; Great (BLD 20, 20 DP) remains gameplay milestone gated. No random rolls or free powers. Unverified derivation needs explicit GM approval. Long Life inherited at maturity may use approved manifestation history from racial maturity. Other powers remain provisional until effects are implemented. BLD and tier costs are Crowns adaptations, not original AD&D numerical rules.",
+      "source": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Bloodline_derivation"
     }
   ],
   "skills": [
@@ -9562,7 +9571,14 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Reynir"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.alter-appearance",
@@ -9584,7 +9600,17 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.battlewise",
@@ -9594,7 +9620,12 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.blood-history",
@@ -9604,7 +9635,13 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Brenna",
+        "Masela",
+        "Vorynn"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.bloodmark",
@@ -9614,7 +9651,17 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.character-reading",
@@ -9624,7 +9671,13 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Basaia",
+        "Brenna",
+        "Vorynn"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.courage",
@@ -9636,7 +9689,11 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.detect-lie",
@@ -9646,7 +9703,16 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.detect-illusion",
@@ -9656,7 +9722,16 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.direction-sense",
@@ -9666,7 +9741,12 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Masela",
+        "Reynir"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.divine-aura",
@@ -9677,7 +9757,17 @@
       ],
       "status": "draft",
       "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
     },
     {
       "id": "blood.divine-wrath",
