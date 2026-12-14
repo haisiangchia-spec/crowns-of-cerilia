@@ -22,3 +22,12 @@ assert.ok(E.validateBloodTravel('Azrai',{companions:0,destinationKnown:true,dest
 const disguise={version:1,clock:{day:1,minute:1435},uses:[],effects:[{id:'disguise',end:{minute:1450}}]};
 assert.equal(E.advanceBloodState(disguise,{day:2,minute:9}).expired.length,0);
 assert.equal(E.advanceBloodState(disguise,{day:2,minute:10}).expired.length,1);
+
+const baseModel={W:2,Might:1,Will:0,Fate:1,F:4,S:3};
+const animalEffect={kind:'transformation',payload:{form:'animal',totem:'wolf'}};
+const wolf=E.bloodFormProfile(baseModel,animalEffect,{approved:true,totem:'wolf',F:3,S:4,W:99,Might:99,rules:['Swift']});
+assert.equal(wolf.W,2);assert.equal(wolf.Might,1);assert.equal(wolf.S,4);assert.equal(baseModel.S,3);
+assert.throws(()=>E.bloodFormProfile(baseModel,animalEffect,{approved:true,totem:'lion'}));
+assert.equal(E.bloodFormProfile(baseModel,{kind:'transformation',payload:{form:'shadow'}}).attacksDisabled,true);
+assert.equal(E.animalAffinityAction('Minor','Reynir',{approved:true,totem:'wolf',action:'empathy',distance:18,mutualVisibility:true}).ok,true);
+assert.equal(E.animalAffinityAction('Major','Reynir',{approved:true,totem:'wolf',action:'locate',distance:100,concentratedRound:true}).ok,false);

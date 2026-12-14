@@ -1,5 +1,5 @@
 {
-  "version": "0.2.65",
+  "version": "0.2.66",
   "rules": [
     {
       "id": "creation.guide",
@@ -10300,8 +10300,8 @@
         "Major",
         "Great"
       ],
-      "status": "draft",
-      "effect": "Totem empathy, then communication, then supernatural bond and transformation.",
+      "status": "working",
+      "effect": "Minor: empathic communication with mutually visible totem animals within 18 m; they do not attack unless magically controlled. Major: also speak within 3 m; animals cooperate with reasonable requests. Great: also locate one totem animal at a time within 1.6 km, concentrating one round per animal to perceive through its eyes, call it or communicate mentally. Animals may risk their lives in service. Once daily transform into the totem for up to two hours. Use approved animal physical combat characteristics, retain current Wounds, Might, Will and Fate, and suspend ordinary equipment and spellcasting. No additional resource pool.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10315,7 +10315,54 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "totems": {
+        "Anduiras": "lion",
+        "Basaia": "eagle",
+        "Brenna": "cat",
+        "Masela": "dolphin",
+        "Reynir": "wolf",
+        "Vorynn": "owl",
+        "Azrai": "serpent"
+      },
+      "activation": {
+        "Great": {
+          "personal": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "duration": {
+              "minutes": 120
+            },
+            "kind": "transformation",
+            "payload": {
+              "form": "animal",
+              "equipmentDisabled": true,
+              "castingDisabled": true
+            }
+          },
+          "tactical": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "duration": {
+              "minutes": 120
+            },
+            "kind": "transformation",
+            "phase": "beforeMovement",
+            "requires": [
+              "unengaged"
+            ],
+            "payload": {
+              "form": "animal",
+              "equipmentDisabled": true,
+              "castingDisabled": true
+            }
+          }
+        }
+      }
     },
     {
       "id": "blood.battlewise",
@@ -11217,8 +11264,8 @@
       "tiers": [
         "Great"
       ],
-      "status": "draft",
-      "effect": "Assume an insubstantial shadow form.",
+      "status": "working",
+      "effect": "Once daily become living shadow with carried equipment for 15 minutes. Concealed in shadows, traverse surfaces including water and vertical walls, but cannot fly. Cannot attack, cast, manipulate objects or control objectives. Ordinary weapons cannot wound the scion; magical weapons and applicable magical damage can. Undead ordinarily ignore the scion. Tactical activation before movement, while unengaged. Reversion grants no extra movement or resources.",
       "chapter": "blood",
       "derivations": [
         "Brenna",
@@ -11227,7 +11274,51 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "activation": {
+        "Great": {
+          "personal": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "duration": {
+              "minutes": 15
+            },
+            "kind": "transformation",
+            "payload": {
+              "form": "shadow",
+              "equipmentDisabled": true,
+              "castingDisabled": true,
+              "attacksDisabled": true,
+              "objectivesDisabled": true,
+              "ordinaryWeaponImmune": true
+            }
+          },
+          "tactical": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "duration": {
+              "minutes": 15
+            },
+            "kind": "transformation",
+            "phase": "beforeMovement",
+            "requires": [
+              "unengaged"
+            ],
+            "payload": {
+              "form": "shadow",
+              "equipmentDisabled": true,
+              "castingDisabled": true,
+              "attacksDisabled": true,
+              "objectivesDisabled": true,
+              "ordinaryWeaponImmune": true
+            }
+          }
+        }
+      }
     },
     {
       "id": "blood.touch-of-decay",
@@ -17986,6 +18077,52 @@
                 [
                   "Travel — Great",
                   "Once per campaign week, teleport with carried belongings and up to five willing companions to a destination previously visited or studied by scrying. Azrai: Shadow World intersection at night; Basaia: body-sized fires at both ends, with companions protected; Brenna: connected roads or trails; Masela: shores of the same body of water; Vorynn: moonrise or moonset window. No army transport or tactical teleportation. Frequency and passenger cap are classless adaptations."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Animal affinity and shadow transformation",
+          "paragraphs": [
+            "Minor: empathic communication with mutually visible totem animals within 18 m; they do not attack unless magically controlled. Major: also speak within 3 m; animals cooperate with reasonable requests. Great: also locate one totem animal at a time within 1.6 km, concentrating one round per animal to perceive through its eyes, call it or communicate mentally. Animals may risk their lives in service. Once daily transform into the totem for up to two hours. Use approved animal physical combat characteristics, retain current Wounds, Might, Will and Fate, and suspend ordinary equipment and spellcasting. No additional resource pool.",
+            "Once daily become living shadow with carried equipment for 15 minutes. Concealed in shadows, traverse surfaces including water and vertical walls, but cannot fly. Cannot attack, cast, manipulate objects or control objectives. Ordinary weapons cannot wound the scion; magical weapons and applicable magical damage can. Undead ordinarily ignore the scion. Tactical activation before movement, while unengaged. Reversion grants no extra movement or resources.",
+            "Transformations cannot overlap. Retain the same resource pool and injuries when changing form or reverting. The GM must approve animal profiles; no new movement, healing or activation is granted by reverting."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Derivation",
+                "Totem"
+              ],
+              "rows": [
+                [
+                  "Anduiras",
+                  "lion"
+                ],
+                [
+                  "Basaia",
+                  "eagle"
+                ],
+                [
+                  "Brenna",
+                  "cat"
+                ],
+                [
+                  "Masela",
+                  "dolphin"
+                ],
+                [
+                  "Reynir",
+                  "wolf"
+                ],
+                [
+                  "Vorynn",
+                  "owl"
+                ],
+                [
+                  "Azrai",
+                  "serpent"
                 ]
               ]
             }

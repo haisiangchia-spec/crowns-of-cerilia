@@ -394,7 +394,7 @@ function activateBloodPower(record,rules,request,options={}){
  if(d.battle)end.battle=state.clock.battle;
  if(d.days!=null)end.day=state.clock.day+d.days;
  if(d.minutes!=null){if(state.clock.minute==null)throw Error('Minute duration requires campaign minute');end.minute=(state.clock.day-1)*1440+state.clock.minute+d.minutes;}
- effect={id:request.id,kind:spec.kind||'temporary',end,payload:spec.payload||{}};
+ effect={id:request.id,kind:spec.kind||'temporary',end,payload:{...(spec.payload||{}),...(request.id==='blood.animal-affinity'?{totem:b.totems[record.derivation]}:{})}};
  state.effects.push(effect);
  }
  return {ok:true,state,expired,effect,payload:spec.payload||{},requiresGMAdjudication:true};
@@ -406,5 +406,29 @@ function endBloodEffect(state,id,clock){
  return {state:{...next.state,effects:next.state.effects.filter(e=>e.id!==id)},expired:[...next.expired,...ended]};
 }
 
-const engine={validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+/* Overlay a form without altering resource pools or the underlying model. 
+   Animal statistics are GM-approved until the creature catalogue is balanced. */
+function bloodFormProfile(model,effect,animalProfile){
+ if(!effect||effect.kind!=='transformation')return {...model};
+ const p=effect.payload||{};
+ if(p.form==='shadow')return {...model,form:'shadow',attacksDisabled:true,castingDisabled:true,equipmentDisabled:true,objectivesDisabled:true,ordinaryWeaponImmune:true,surfaceTraversal:true,shadowConcealment:true,undeadIgnore:true,fly:false};
+ if(p.form!=='animal')throw Error('Unknown transformation');
+ if(!animalProfile||animalProfile.approved!==true||animalProfile.totem!==p.totem)throw Error('Approved matching animal profile required');
+ const overlay={};
+ for(const k of ['M','F','S','D','A','C','I','Shoot'])if(Object.hasOwn(animalProfile,k))overlay[k]=animalProfile[k];
+ return {...model,...overlay,form:'animal',totem:p.totem,equipmentDisabled:true,castingDisabled:true,animalRules:[...(animalProfile.rules||[])]};
+}
+function animalAffinityAction(tier,derivation,request){
+ const totems={"Anduiras":"lion","Basaia":"eagle","Brenna":"cat","Masela":"dolphin","Reynir":"wolf","Vorynn":"owl","Azrai":"serpent"};
+ if(!totems[derivation]||request.approved!==true||request.totem!==totems[derivation])return {ok:false};
+ const rank={Minor:1,Major:2,Great:3}[tier]||0;
+ const d=request.distance;
+ if(!Number.isFinite(d)||d<0)return {ok:false};
+ if(request.action==='empathy')return {ok:rank>=1&&d<=18&&request.mutualVisibility===true};
+ if(request.action==='speak')return {ok:rank>=2&&d<=3};
+ if(['locate','see','call','communicate'].includes(request.action))return {ok:rank>=3&&d<=1600&&request.concentratedRound===true};
+ return {ok:false};
+}
+
+const engine={bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
