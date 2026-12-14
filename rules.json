@@ -1,5 +1,5 @@
 {
-  "version": "0.2.58",
+  "version": "0.2.59",
   "rules": [
     {
       "id": "creation.guide",
@@ -3574,7 +3574,7 @@
       "category": "Character laboratory",
       "name": "Blood power purchase validation",
       "status": "draft",
-      "effect": "Minor 1 BLD/5 DP, Major 10/10, Great 20/20. One tier per power family, multiple different powers allowed. Known tier and derivation required; where canonical mapping missing explicit GM approval required. Great powers temporarily gameplay-gated for starting balance; no effect implemented until verified. Upgrade cost and lineage audit pending."
+      "effect": "Minor 1 BLD/5 DP, Major 10/10, Great 20/20. One tier per family. Verified derivation and tier restrictions are mandatory; GM approval is only for unmapped powers, not known incompatibility. Great powers gameplay-gated. Long Life implemented; other effects and upgrade rules pending."
     },
     {
       "id": "gear.unarmed",
@@ -10219,7 +10219,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Uncanny awareness of approaching danger.",
       "chapter": "blood",
       "derivations": [
         "Azrai",
@@ -10227,7 +10227,10 @@
         "Brenna",
         "Reynir"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.alter-appearance",
@@ -10236,8 +10239,17 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Temporary illusory disguise.",
+      "chapter": "blood",
+      "derivations": [
+        "Brenna",
+        "Vorynn",
+        "Azrai"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.animal-affinity",
@@ -10248,7 +10260,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Totem empathy, then communication, then supernatural bond and transformation.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10259,7 +10271,10 @@
         "Reynir",
         "Vorynn"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.battlewise",
@@ -10268,13 +10283,16 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Army command and battlefield judgement.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
         "Azrai"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.blood-history",
@@ -10283,14 +10301,17 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Access to inherited ancestral memories.",
       "chapter": "blood",
       "derivations": [
         "Brenna",
         "Masela",
         "Vorynn"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.bloodmark",
@@ -10299,7 +10320,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Recognisable hereditary sign with social significance.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10310,7 +10331,10 @@
         "Reynir",
         "Vorynn"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.character-reading",
@@ -10319,14 +10343,17 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Supernatural insight into another person's intentions.",
       "chapter": "blood",
       "derivations": [
         "Basaia",
         "Brenna",
         "Vorynn"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.courage",
@@ -10337,12 +10364,15 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Protection against fear; stronger tiers extend protection to allies.",
       "chapter": "blood",
       "derivations": [
         "Anduiras"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.detect-lie",
@@ -10351,7 +10381,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Discern spoken falsehood.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10361,7 +10391,10 @@
         "Reynir",
         "Vorynn"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.detect-illusion",
@@ -10370,7 +10403,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Recognise deceptive visual magic.",
       "chapter": "blood",
       "derivations": [
         "Azrai",
@@ -10380,7 +10413,10 @@
         "Reynir",
         "Vorynn"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.direction-sense",
@@ -10389,13 +10425,16 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Supernatural orientation in the appropriate environment.",
       "chapter": "blood",
       "derivations": [
         "Masela",
         "Reynir"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
     },
     {
       "id": "blood.divine-aura",
@@ -10405,7 +10444,69 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
+      "effect": "Manifest divine authority; stronger manifestation inspires awe or fear.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai",
+        "Basaia",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "effectPending": true
+    },
+    {
+      "id": "blood.divine-wrath",
+      "name": "Divine Wrath",
+      "tiers": [
+        "Major"
+      ],
+      "status": "draft",
+      "effect": "Involuntary supernatural fury triggered by a grave personal wrong.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Masela"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
+    },
+    {
+      "id": "blood.elemental-control",
+      "name": "Elemental Control",
+      "tiers": [
+        "Great"
+      ],
+      "status": "draft",
+      "effect": "Command the element associated with the derivation.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Masela",
+        "Reynir"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
+    },
+    {
+      "id": "blood.enhanced-sense",
+      "name": "Enhanced Sense",
+      "tiers": [
+        "Minor",
+        "Major"
+      ],
+      "status": "draft",
+      "effect": "Derivation-specific supernatural perception.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10416,46 +10517,28 @@
         "Reynir",
         "Vorynn"
       ],
-      "derivationSource": "https://birthright.net/wiki/index.php/BRCS:Chapter_two/Blood_and_regency/Blood_abilities"
-    },
-    {
-      "id": "blood.divine-wrath",
-      "name": "Divine Wrath",
-      "tiers": [
-        "Major"
-      ],
-      "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
-    },
-    {
-      "id": "blood.elemental-control",
-      "name": "Elemental Control",
-      "tiers": [
-        "Great"
-      ],
-      "status": "draft",
-      "effect": "Ancestral elemental affinity; sky, fire, sea or earth respectively; summoning pending.",
-      "chapter": "blood",
-      "derivations": [
-        "Anduiras",
-        "Basaia",
-        "Masela",
-        "Reynir"
-      ],
-      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
-      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
-    },
-    {
-      "id": "blood.enhanced-sense",
-      "name": "Enhanced Sense",
-      "tiers": [
-        "Minor",
-        "Major"
-      ],
-      "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true,
+      "derivationsByTier": {
+        "Minor": [
+          "Anduiras",
+          "Azrai",
+          "Basaia",
+          "Brenna",
+          "Masela",
+          "Reynir",
+          "Vorynn"
+        ],
+        "Major": [
+          "Anduiras",
+          "Azrai",
+          "Basaia",
+          "Masela",
+          "Vorynn"
+        ]
+      }
     },
     {
       "id": "blood.fear",
@@ -10464,8 +10547,15 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Supernatural terror conveyed by touch.",
+      "chapter": "blood",
+      "derivations": [
+        "Azrai"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.healing",
@@ -10476,15 +10566,17 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Supernatural healing, escalating scope by tier; recovery resolution pending.",
+      "effect": "Supernatural healing and progressively broader remedies.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
         "Basaia",
         "Reynir"
       ],
-      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
-      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.heightened-ability",
@@ -10493,18 +10585,20 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Ancestral attribute enhancement; exact six-attribute mapping pending.",
+      "effect": "Exceptional ancestral aptitude, specific to derivation.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
+        "Azrai",
         "Basaia",
         "Brenna",
         "Reynir",
-        "Vorynn",
-        "Azrai"
+        "Vorynn"
       ],
-      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
-      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.iron-will",
@@ -10513,15 +10607,17 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Mental resistance; exact resolution pending.",
+      "effect": "Supernatural endurance and mental resistance.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
         "Azrai",
         "Reynir"
       ],
-      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_two/Blood_and_regency/Blood_ability_descriptions",
-      "sourceEdition": "BRCS community conversion; original 2e cross-check pending"
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.persuasion",
@@ -10530,8 +10626,16 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Supernatural suggestion through speech.",
+      "chapter": "blood",
+      "derivations": [
+        "Azrai",
+        "Brenna"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.poison-sense",
@@ -10540,8 +10644,16 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Sense nearby harmful substances.",
+      "chapter": "blood",
+      "derivations": [
+        "Azrai",
+        "Reynir"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.protection-from-evil",
@@ -10550,8 +10662,20 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Supernatural ward against hostile influence.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.regeneration",
@@ -10560,8 +10684,17 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Accelerated natural healing and restoration of damaged tissue.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Reynir",
+        "Azrai"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.resistance",
@@ -10572,8 +10705,21 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Derivation-specific resistance to harmful effects.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.shadow-form",
@@ -10582,8 +10728,16 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Assume an insubstantial shadow form.",
+      "chapter": "blood",
+      "derivations": [
+        "Brenna",
+        "Azrai"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.touch-of-decay",
@@ -10592,8 +10746,15 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Supernatural deterioration of inanimate material.",
+      "chapter": "blood",
+      "derivations": [
+        "Azrai"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.travel",
@@ -10602,8 +10763,19 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Supernatural travel through derivation-specific means.",
+      "chapter": "blood",
+      "derivations": [
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Vorynn"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.unreadable-thoughts",
@@ -10612,8 +10784,21 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Canonical effect and derivation restrictions pending verification; only Great may directly affect tactical combat.",
-      "chapter": "blood"
+      "effect": "Protection against supernatural reading of thoughts.",
+      "chapter": "blood",
+      "derivations": [
+        "Anduiras",
+        "Azrai",
+        "Basaia",
+        "Brenna",
+        "Masela",
+        "Reynir",
+        "Vorynn"
+      ],
+      "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
+      "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
+      "effectPending": true
     },
     {
       "id": "blood.mebhaighl-sense",
@@ -10621,7 +10806,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.long-life",
@@ -10632,7 +10818,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "House rule: extends reference lifespan by 25/50/100%; slows post-maturity ageing from manifestation, no rejuvenation. Reference lifespan 80 for all species, actual mortality pending.",
+      "effect": "Multiply the post-maturity reference lifespan by 1.25, 1.5 or 2; slow biological ageing from approved manifestation without rejuvenation. Annual mortality remains applicable.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10649,7 +10835,8 @@
         "Minor": 1.25,
         "Major": 1.5,
         "Great": 2
-      }
+      },
+      "effectPending": false
     },
     {
       "id": "blood.forest-walk",
@@ -10657,7 +10844,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.sea-song",
@@ -10665,7 +10853,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.light-of-reason",
@@ -10673,7 +10862,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.detect-life",
@@ -10681,7 +10871,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.charm-aura",
@@ -10689,7 +10880,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.berserker’s-blood",
@@ -10697,7 +10889,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.invulnerability",
@@ -10705,7 +10898,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.major-regeneration",
@@ -10713,7 +10907,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.major-resistance",
@@ -10721,7 +10916,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.bloodtrait",
@@ -10729,7 +10925,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     },
     {
       "id": "blood.home-hearkening",
@@ -10737,7 +10934,8 @@
       "tiers": [],
       "status": "pending",
       "effect": "Expanded source candidate; tier and derivation audit pending.",
-      "chapter": "blood"
+      "chapter": "blood",
+      "sourceEdition": "Expanded candidate: original supplement or later conversion requires individual verification"
     }
   ],
   "profiles": [
@@ -16669,6 +16867,341 @@
             }
           ],
           "example": "A mage with Ritual Magic 18 and both ritual talents receives +3, not +5, on an eligible preparation check. An unblooded magician with the same skill cannot purchase these battlefield ritual talents."
+        }
+      ]
+    },
+    "blood": {
+      "intro": "A scion carries a fragment of divine inheritance from the ancient gods. Bloodline is an independent attribute, not a measure of social rank, class or moral character. Its powers are supernatural gifts distinct from learned magic.",
+      "sections": [
+        {
+          "title": "1. Divine inheritance",
+          "paragraphs": [
+            "Choose a family derivation for a blooded character. BLD 0 indicates an unblooded character. Buy initial BLD with the ordinary cost formula from the shared innate foundation. Divine blood does not grant a title, a domain or free blood powers.",
+            "Record the family line and its history separately from derivation. Unrelated families may descend from the same ancient god."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Derivation",
+                "Totem"
+              ],
+              "rows": [
+                [
+                  "Anduiras",
+                  "Lion"
+                ],
+                [
+                  "Azrai",
+                  "Serpent"
+                ],
+                [
+                  "Basaia",
+                  "Eagle"
+                ],
+                [
+                  "Brenna",
+                  "Cat"
+                ],
+                [
+                  "Masela",
+                  "Dolphin"
+                ],
+                [
+                  "Reynir",
+                  "Wolf"
+                ],
+                [
+                  "Vorynn",
+                  "Owl"
+                ]
+              ]
+            }
+          ],
+          "links": [
+            [
+              "Character creation",
+              "creation"
+            ],
+            [
+              "Blooded, retainers and grogs",
+              "generation"
+            ]
+          ]
+        },
+        {
+          "title": "2. Acquiring powers",
+          "paragraphs": [
+            "Purchase each power individually using DP. Meet both its tier's minimum BLD and its derivation restrictions. A power family can have only one active tier. Great powers require a recorded gameplay milestone and are not available to starting players.",
+            "Blood abilities are separate from Arts and spells. Minor and Major powers do not directly modify MESBG combat; Great powers may have tactical effects if specifically defined. Their narrative and strategic applications are otherwise governed by the relevant rules.",
+            "The original Birthright random acquisition system is replaced by our DP system. The table below lists original core abilities, plus our adopted Long Life rule. Except for Long Life, these descriptions identify the powers' scope; their adapted resolution and use limits still require completion."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Tier",
+                "Minimum BLD",
+                "DP"
+              ],
+              "rows": [
+                [
+                  "Minor",
+                  1,
+                  5
+                ],
+                [
+                  "Major",
+                  10,
+                  10
+                ],
+                [
+                  "Great",
+                  20,
+                  20
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "3. Blood power reference",
+          "paragraphs": [
+            "The core catalogue follows the original AD&D 2e Birthright rulebook. All means all seven derivations. Enhanced Sense has narrower Major eligibility. A known incompatible derivation cannot be overridden by ordinary approval; a separate explicit house rule would be required."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Power",
+                "Tiers",
+                "Derivation",
+                "Scope"
+              ],
+              "rows": [
+                [
+                  "Alertness",
+                  "Minor",
+                  "Azrai, Basaia, Brenna, Reynir",
+                  "Uncanny awareness of approaching danger."
+                ],
+                [
+                  "Alter Appearance",
+                  "Major",
+                  "Brenna, Vorynn, Azrai",
+                  "Temporary illusory disguise."
+                ],
+                [
+                  "Animal Affinity",
+                  "Minor / Major / Great",
+                  "All",
+                  "Totem empathy, then communication, then supernatural bond and transformation."
+                ],
+                [
+                  "Battlewise",
+                  "Major",
+                  "Anduiras, Azrai",
+                  "Army command and battlefield judgement."
+                ],
+                [
+                  "Blood History",
+                  "Minor",
+                  "Brenna, Masela, Vorynn",
+                  "Access to inherited ancestral memories."
+                ],
+                [
+                  "Bloodmark",
+                  "Minor",
+                  "All",
+                  "Recognisable hereditary sign with social significance."
+                ],
+                [
+                  "Character Reading",
+                  "Major",
+                  "Basaia, Brenna, Vorynn",
+                  "Supernatural insight into another person's intentions."
+                ],
+                [
+                  "Courage",
+                  "Minor / Major / Great",
+                  "Anduiras",
+                  "Protection against fear; stronger tiers extend protection to allies."
+                ],
+                [
+                  "Detect Lie",
+                  "Minor",
+                  "Anduiras, Basaia, Brenna, Masela, Reynir, Vorynn",
+                  "Discern spoken falsehood."
+                ],
+                [
+                  "Detect Illusion",
+                  "Minor",
+                  "Azrai, Basaia, Brenna, Masela, Reynir, Vorynn",
+                  "Recognise deceptive visual magic."
+                ],
+                [
+                  "Direction Sense",
+                  "Minor",
+                  "Masela, Reynir",
+                  "Supernatural orientation in the appropriate environment."
+                ],
+                [
+                  "Divine Aura",
+                  "Major / Great",
+                  "Anduiras, Azrai, Basaia, Masela, Reynir, Vorynn",
+                  "Manifest divine authority; stronger manifestation inspires awe or fear."
+                ],
+                [
+                  "Divine Wrath",
+                  "Major",
+                  "Anduiras, Basaia, Masela",
+                  "Involuntary supernatural fury triggered by a grave personal wrong."
+                ],
+                [
+                  "Elemental Control",
+                  "Great",
+                  "Anduiras, Basaia, Masela, Reynir",
+                  "Command the element associated with the derivation."
+                ],
+                [
+                  "Enhanced Sense",
+                  "Minor / Major",
+                  "Minor: all; Major: except Brenna and Reynir",
+                  "Derivation-specific supernatural perception."
+                ],
+                [
+                  "Fear",
+                  "Major",
+                  "Azrai",
+                  "Supernatural terror conveyed by touch."
+                ],
+                [
+                  "Healing",
+                  "Minor / Major / Great",
+                  "Anduiras, Basaia, Reynir",
+                  "Supernatural healing and progressively broader remedies."
+                ],
+                [
+                  "Heightened Ability",
+                  "Minor",
+                  "Anduiras, Azrai, Basaia, Brenna, Reynir, Vorynn",
+                  "Exceptional ancestral aptitude, specific to derivation."
+                ],
+                [
+                  "Iron Will",
+                  "Minor",
+                  "Anduiras, Azrai, Reynir",
+                  "Supernatural endurance and mental resistance."
+                ],
+                [
+                  "Persuasion",
+                  "Major",
+                  "Azrai, Brenna",
+                  "Supernatural suggestion through speech."
+                ],
+                [
+                  "Poison Sense",
+                  "Minor",
+                  "Azrai, Reynir",
+                  "Sense nearby harmful substances."
+                ],
+                [
+                  "Protection from Evil",
+                  "Major",
+                  "Anduiras, Basaia, Brenna, Masela, Reynir, Vorynn",
+                  "Supernatural ward against hostile influence."
+                ],
+                [
+                  "Regeneration",
+                  "Great",
+                  "Anduiras, Reynir, Azrai",
+                  "Accelerated natural healing and restoration of damaged tissue."
+                ],
+                [
+                  "Resistance",
+                  "Minor / Major / Great",
+                  "All",
+                  "Derivation-specific resistance to harmful effects."
+                ],
+                [
+                  "Shadow Form",
+                  "Great",
+                  "Brenna, Azrai",
+                  "Assume an insubstantial shadow form."
+                ],
+                [
+                  "Touch of Decay",
+                  "Great",
+                  "Azrai",
+                  "Supernatural deterioration of inanimate material."
+                ],
+                [
+                  "Travel",
+                  "Great",
+                  "Azrai, Basaia, Brenna, Masela, Vorynn",
+                  "Supernatural travel through derivation-specific means."
+                ],
+                [
+                  "Unreadable Thoughts",
+                  "Minor",
+                  "All",
+                  "Protection against supernatural reading of thoughts."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "4. Long Life",
+          "paragraphs": [
+            "Long Life slows biological ageing after its approved manifestation. It never reverses age already accumulated or makes the scion immune to annual natural mortality. Chronological age still determines background DP. For a power present at maturity, the ages below correspond to biological age 80 under our shared reference curve."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Tier",
+                "Reference lifespan multiplier",
+                "Chronological age at biological 80"
+              ],
+              "rows": [
+                [
+                  "Minor",
+                  "1.25",
+                  "100"
+                ],
+                [
+                  "Major",
+                  "1.5",
+                  "120"
+                ],
+                [
+                  "Great",
+                  "2",
+                  "160"
+                ]
+              ]
+            }
+          ],
+          "links": [
+            [
+              "Progression and ageing",
+              "progression"
+            ]
+          ]
+        },
+        {
+          "title": "5. Bloodline changes",
+          "paragraphs": [
+            "Ordinary DP cannot increase BLD after creation. Bloodline may change through exceptional supernatural and dynastic events, including investiture and bloodtheft. Record such changes separately from normal development. The succession, regency and bloodline transfer procedures will establish their precise effects.",
+            "Later supplement and community-conversion powers remain separate from the core catalogue until their origins, restrictions and effects are verified."
+          ],
+          "links": [
+            [
+              "Realm actions",
+              "realm"
+            ],
+            [
+              "Progression and succession",
+              "progression"
+            ]
+          ]
         }
       ]
     }
