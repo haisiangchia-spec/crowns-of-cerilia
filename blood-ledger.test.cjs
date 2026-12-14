@@ -15,3 +15,10 @@ console.log('Blood ledger regression checks passed');
 const rules=require('./rules.json');
 for(const p of rules.blood.filter(b=>b.personalEffect))for(const tier of p.tiers)assert.ok(p.activation[tier].personal);
 assert.equal(rules.blood.find(b=>b.id==='blood.healing').activation.Great.tactical.additionalLimits[0].period,'battle');
+
+assert.equal(E.validateBloodTravel('Brenna',{companions:2,companionsWilling:true,destinationKnown:true,destination:'Haes',connectedRoads:true}),null);
+assert.ok(E.validateBloodTravel('Brenna',{companions:6}));
+assert.ok(E.validateBloodTravel('Azrai',{companions:0,destinationKnown:true,destination:'Haes',night:false,shadowIntersection:true}));
+const disguise={version:1,clock:{day:1,minute:1435},uses:[],effects:[{id:'disguise',end:{minute:1450}}]};
+assert.equal(E.advanceBloodState(disguise,{day:2,minute:9}).expired.length,0);
+assert.equal(E.advanceBloodState(disguise,{day:2,minute:10}).expired.length,1);

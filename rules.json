@@ -1,5 +1,5 @@
 {
-  "version": "0.2.64",
+  "version": "0.2.65",
   "rules": [
     {
       "id": "creation.guide",
@@ -10259,8 +10259,8 @@
       "tiers": [
         "Major"
       ],
-      "status": "draft",
-      "effect": "Temporary illusory disguise.",
+      "status": "working",
+      "effect": "Once daily, alter apparent build and facial features for 15 minutes. A specific impersonation requires a prior meeting. This is an illusion, not a physical transformation; attributes, equipment and combat statistics remain unchanged. Resolve scrutiny using ordinary opposed personal checks. No automatic domain or tactical bonus.",
       "chapter": "blood",
       "derivations": [
         "Brenna",
@@ -10270,7 +10270,27 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "activation": {
+        "Major": {
+          "personal": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "requires": [
+              "validAppearance"
+            ],
+            "duration": {
+              "minutes": 15
+            },
+            "kind": "illusion",
+            "payload": {
+              "appearanceOnly": true
+            }
+          }
+        }
+      }
     },
     {
       "id": "blood.animal-affinity",
@@ -11232,8 +11252,8 @@
       "tiers": [
         "Great"
       ],
-      "status": "draft",
-      "effect": "Supernatural travel through derivation-specific means.",
+      "status": "working",
+      "effect": "Once per campaign week, teleport with carried belongings and up to five willing companions to a destination previously visited or studied by scrying. Azrai: Shadow World intersection at night; Basaia: body-sized fires at both ends, with companions protected; Brenna: connected roads or trails; Masela: shores of the same body of water; Vorynn: moonrise or moonset window. No army transport or tactical teleportation. Frequency and passenger cap are classless adaptations.",
       "chapter": "blood",
       "derivations": [
         "Azrai",
@@ -11245,7 +11265,37 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "activation": {
+        "Great": {
+          "personal": {
+            "limit": {
+              "period": "week",
+              "count": 1
+            },
+            "requires": [
+              "destinationKnown"
+            ],
+            "payload": {
+              "travel": true,
+              "maxCompanions": 5
+            }
+          },
+          "strategic": {
+            "limit": {
+              "period": "week",
+              "count": 1
+            },
+            "requires": [
+              "destinationKnown"
+            ],
+            "payload": {
+              "travel": true,
+              "maxCompanions": 5
+            }
+          }
+        }
+      }
     },
     {
       "id": "blood.unreadable-thoughts",
@@ -17912,6 +17962,30 @@
                 [
                   "Vorynn",
                   "evocation"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disguise and supernatural travel",
+          "paragraphs": [
+            "These abilities support personal adventures and strategic journeys, without automatic combat or domain-action bonuses."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "Rule"
+              ],
+              "rows": [
+                [
+                  "Alter Appearance — Major",
+                  "Once daily, alter apparent build and facial features for 15 minutes. A specific impersonation requires a prior meeting. This is an illusion, not a physical transformation; attributes, equipment and combat statistics remain unchanged. Resolve scrutiny using ordinary opposed personal checks. No automatic domain or tactical bonus."
+                ],
+                [
+                  "Travel — Great",
+                  "Once per campaign week, teleport with carried belongings and up to five willing companions to a destination previously visited or studied by scrying. Azrai: Shadow World intersection at night; Basaia: body-sized fires at both ends, with companions protected; Brenna: connected roads or trails; Masela: shores of the same body of water; Vorynn: moonrise or moonset window. No army transport or tactical teleportation. Frequency and passenger cap are classless adaptations."
                 ]
               ]
             }

@@ -332,20 +332,23 @@ function bloodCommandModifier(record,rules,request,options={}){
    GM supplies authoritative time; round is a separate battle-local clock. */
 function bloodClock(clock){
  if(!clock||!Number.isSafeInteger(clock.day)||clock.day<1)throw Error('Invalid campaign day');
+ if(clock.minute!=null&&(!Number.isSafeInteger(clock.minute)||clock.minute<0||clock.minute>=1440))throw Error('Invalid campaign minute');
  const tactical=clock.battle!=null;
  if(tactical&&(typeof clock.battle!=='string'||!clock.battle.trim()||!Number.isSafeInteger(clock.round)||clock.round<1))throw Error('Invalid battle clock');
  if(!tactical&&clock.round!=null)throw Error('Round requires battle');
- return {day:clock.day,battle:tactical?clock.battle:null,round:tactical?clock.round:null};
+ return {day:clock.day,minute:clock.minute??null,battle:tactical?clock.battle:null,round:tactical?clock.round:null};
 }
 function advanceBloodState(state,clock){
  const now=bloodClock(clock);
  const s=state==null?{version:1,clock:null,uses:[],effects:[]}:JSON.parse(JSON.stringify(state));
  if(s.version!==1||!Array.isArray(s.uses)||!Array.isArray(s.effects))throw Error('Invalid blood state');
  if(s.clock&&(now.day<s.clock.day||(now.battle!==null&&now.battle===s.clock.battle&&now.round<s.clock.round)))throw Error('Blood clock cannot go backwards');
+ if(s.clock&&now.day===s.clock.day&&s.clock.minute!=null&&(now.minute==null||now.minute<s.clock.minute))throw Error('Campaign minute cannot go backwards or be omitted');
+ if(now.minute==null&&s.effects.some(e=>e.end.minute!=null))throw Error('Timed effect requires campaign minute');
  const expired=[],active=[];
  for(const effect of s.effects){
  const end=effect.end;
- const done=(end.day!=null&&now.day>=end.day)||(end.battle!=null&&(now.battle!==end.battle||(end.round!=null&&now.round>=end.round)));
+ const done=(end.minute!=null&&((now.day-1)*1440+now.minute)>=end.minute)||(end.day!=null&&now.day>=end.day)||(end.battle!=null&&(now.battle!==end.battle||(end.round!=null&&now.round>=end.round)));
  (done?expired:active).push(effect);
  }
  return {state:{...s,clock:now,effects:active},expired};
@@ -357,6 +360,15 @@ function bloodUsageAvailable(uses,id,clock,limit){
  if(!Number.isSafeInteger(count)||count<1||!['day','week','battle'].includes(period))throw Error('Invalid blood use limit');
  if(period==='battle'&&!now.battle)return false;
  return uses.filter(u=>u.id===id&&(period==='day'?u.day===now.day:period==='week'?Math.floor((u.day-1)/7)===Math.floor((now.day-1)/7):u.battle===now.battle)).length<count;
+}
+function validateBloodTravel(derivation,request){
+ if(!Number.isInteger(request.companions)||request.companions<0||request.companions>5)return 'Travel permits up to five companions';
+ if(request.companions>0&&request.companionsWilling!==true)return 'Companions must be willing';
+ if(request.destinationKnown!==true||typeof request.destination!=='string'||!request.destination.trim())return 'Known destination required';
+ const conditions={Azrai:['night','shadowIntersection'],Basaia:['entryFireLarge','exitFireLarge'],Brenna:['connectedRoads'],Masela:['connectedWater'],Vorynn:['moonWindow']};
+ if(!conditions[derivation]||conditions[derivation].some(k=>request[k]!==true))return 'Derivation travel conditions not met';
+ if(derivation==='Basaia'&&request.companions>0&&request.companionsProtected!==true)return 'Companions require protection from fire';
+ return null;
 }
 function activateBloodPower(record,rules,request,options={}){
  try{
@@ -371,6 +383,8 @@ function activateBloodPower(record,rules,request,options={}){
  if([spec.limit,...(spec.additionalLimits||[])].some(limit=>!bloodUsageAvailable(uses,request.id,state.clock,limit)))return {ok:false,errors:['Blood power unavailable']};
  if(spec.phase&&request.phase!==spec.phase)return {ok:false,errors:['Wrong activation phase']};
  if(spec.requires?.some(k=>request[k]!==true))return {ok:false,errors:['Activation prerequisites not satisfied']};
+ if(request.id==='blood.alter-appearance'&&(request.impersonation===true&&request.metSubject!==true))return {ok:false,errors:['Impersonation requires prior meeting']};
+ if(request.id==='blood.travel'){const error=validateBloodTravel(record.derivation,request);if(error)return {ok:false,errors:[error]};}
  if(spec.kind==='transformation'&&state.effects.some(e=>e.kind==='transformation'))return {ok:false,errors:['Already transformed']};
  if(spec.limit||spec.additionalLimits?.length)state.uses.push({id:request.id,...state.clock});
  let effect=null;
@@ -379,6 +393,7 @@ function activateBloodPower(record,rules,request,options={}){
  if(d.rounds!=null){if(!state.clock.battle)throw Error('Round duration requires battle');end.battle=state.clock.battle;end.round=state.clock.round+d.rounds;}
  if(d.battle)end.battle=state.clock.battle;
  if(d.days!=null)end.day=state.clock.day+d.days;
+ if(d.minutes!=null){if(state.clock.minute==null)throw Error('Minute duration requires campaign minute');end.minute=(state.clock.day-1)*1440+state.clock.minute+d.minutes;}
  effect={id:request.id,kind:spec.kind||'temporary',end,payload:spec.payload||{}};
  state.effects.push(effect);
  }
@@ -391,5 +406,5 @@ function endBloodEffect(state,id,clock){
  return {state:{...next.state,effects:next.state.effects.filter(e=>e.id!==id)},expired:[...next.expired,...ended]};
 }
 
-const engine={bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+const engine={validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
