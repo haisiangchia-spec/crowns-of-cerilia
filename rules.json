@@ -1,5 +1,5 @@
 {
-  "version": "0.2.86",
+  "version": "0.2.87",
   "rules": [
     {
       "id": "creation.guide",
@@ -10605,13 +10605,13 @@
       "name": "Inspiring Commander",
       "dp": 10,
       "prerequisite": "Leadership 18; Battle 16; exceptional achievement",
-      "effect": "Allied banner effect reference; combat implementation pending",
+      "effect": "One allied Duel die reroll per side per engagement if an eligible commander is within 3 inches. Does not stack with other commander rerolls or reroll the same die twice.",
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
       "creationAllowed": false,
       "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
-      "effectPending": true
+      "effectPending": false
     },
     {
       "id": "talent.lord-of-the-west",
@@ -10631,13 +10631,13 @@
       "name": "Foresight",
       "dp": 10,
       "prerequisite": "Divination 16; exceptional achievement",
-      "effect": "Priority manipulation reference; combat implementation pending",
+      "effect": "Once per battle per side, reroll the side's Priority die before Priority is chosen.",
       "chapter": "talents",
       "category": "Learned",
       "status": "draft",
       "creationAllowed": false,
       "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
-      "effectPending": true
+      "effectPending": false
     }
   ],
   "blood": [
@@ -11878,7 +11878,7 @@
         "Great"
       ],
       "status": "working",
-      "effect": "Great, Azrai only. Once daily destroy ordinary nonliving material by touch, up to 0.5 cubic metres (classless conversion). In tactical combat, after winning a Duel, replace all Strikes with an attempt to destroy one ordinary weapon, shield or armour item belonging to an engaged opponent. An eligible target may resist using Will under the normal magical resistance procedure; resistance consumes the daily use. No living targets, magical equipment or automatic structural collapse. Personal and tactical uses share the daily limit. Approximately monthly the GM may adjudicate an involuntary manifestation, independent of voluntary expenditure.",
+      "effect": "Great, Azrai only. Once daily destroy ordinary nonliving material by touch, up to 0.5 cubic metres (classless conversion). In tactical combat, after winning a Duel, replace all Strikes with an attempt to destroy one ordinary weapon, shield or armour item belonging to an engaged opponent. An eligible target may resist using Will against a provisional fixed resistance value of 4+ using the normal Will and Might procedure; resistance consumes the daily use. No living targets, magical equipment or automatic structural collapse. Personal and tactical uses share the daily limit. Approximately monthly the GM may adjudicate an involuntary manifestation, independent of voluntary expenditure.",
       "chapter": "blood",
       "derivations": [
         "Azrai"
