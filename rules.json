@@ -1,5 +1,5 @@
 {
-  "version": "0.2.52",
+  "version": "0.2.53",
   "rules": [
     {
       "id": "creation.guide",
@@ -3525,7 +3525,7 @@
       "chapter": "generation",
       "category": "Character creation",
       "name": "Starting troupe DP guidelines",
-      "effect": "Choose race and adult age freely. Starting DP follows racial base and maturity plus adult years times troupe rate (grog 5, companion 6, main 7). Existing 100 DP innate ceiling and starting combat/talent restrictions remain. Actual earned DP replaces background accrual after creation.",
+      "effect": "Choose any supported race and adult age. All races receive 100 DP at maturity, plus 3/4/5 DP per adult year for grogs/companions/main characters. The 100 DP innate foundation ceiling and starting combat/talent restrictions remain. Actual earned DP replaces background accrual after creation.",
       "status": "working"
     },
     {
@@ -4133,7 +4133,7 @@
       "id": "npc.wizard",
       "chapter": "generation",
       "category": "NPC profession template",
-      "name": "Blooded magician",
+      "name": "Blooded mage",
       "status": "draft",
       "mode": "blooded",
       "attributes": {
@@ -7448,6 +7448,14 @@
       "name": "Half-elven priest",
       "status": "working",
       "effect": "half-elf, age 35, main; 185/185 DP, 0 remaining. Foundation 59, skills 90, Arts 36, talents 0, spells 0. priest. Full editable record available in character laboratory."
+    },
+    {
+      "id": "generation.source-conversion",
+      "chapter": "generation",
+      "category": "Character conversion",
+      "name": "Source-based established NPCs",
+      "status": "working",
+      "effect": "Convert significant NPCs from Birthright sources, using MESBG tactical comparators for martial characters. Record sources, assumptions and GM approval. Retrospective DP costing ignores routine background allowance as a hard ceiling but retains normal foundation, eligibility and prerequisite rules. Implied adult annual DP is diagnostic, not a restriction."
     }
   ],
   "skills": [
@@ -14646,6 +14654,180 @@
           185,
           185
         ]
+      ]
+    },
+    "generation": {
+      "intro": "A Cerilian household is more than its regent. Players may take different characters into different stories, while the GM portrays the wider world. Troupe role, divine inheritance and social rank are separate choices; all characters use the same underlying rules.",
+      "sections": [
+        {
+          "title": "1. The troupe",
+          "paragraphs": [
+            "Your main character is a principal protagonist, whether a ruler, heir, adventurer or other figure. Companions are recurring characters with their own expertise, goals and relationships. Grogs are supporting characters such as guards, scouts, servants and retainers. A retainer is a social or employment relationship, not a separate rules class.",
+            "Choose the character appropriate to the situation. A player need not bring their main character into every scene. Agree with the GM who portrays supporting characters and which characters are committed elsewhere. Troupe play does not create extra personal or domain actions."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Role",
+                "Typical contribution",
+                "Background DP/year"
+              ],
+              "rows": [
+                [
+                  "Main character",
+                  "Principal protagonist",
+                  5
+                ],
+                [
+                  "Companion",
+                  "Recurring specialist or adventurer",
+                  4
+                ],
+                [
+                  "Grog",
+                  "Supporting household member",
+                  3
+                ]
+              ]
+            }
+          ],
+          "links": [
+            [
+              "Character creation",
+              "creation"
+            ],
+            [
+              "Troupe and turn management",
+              "troupe"
+            ]
+          ]
+        },
+        {
+          "title": "2. Blooded and unblooded characters",
+          "paragraphs": [
+            "Divine inheritance is independent of troupe role. A blooded character has a positive Bloodline rating and one of the seven derivations. An unblooded character has BLD 0. Neither status by itself determines profession, rank, wealth or combat ability.",
+            "An unblooded arcane caster is a magician; a blooded arcane caster is a mage. Both may learn the same personal spells. Mages may also qualify for battlefield rituals and realm spells; realm casting requires access to suitable sources. Ordained priests follow their deity's permissions and the separate divine realm requirements.",
+            "A bloodline grants no automatic domain, title or treasury. Determine political authority, household obligations and rights of succession separately."
+          ],
+          "links": [
+            [
+              "Bloodline and blood powers",
+              "blood"
+            ],
+            [
+              "Magic and spell acquisition",
+              "magic"
+            ],
+            [
+              "Realm actions",
+              "realm"
+            ]
+          ]
+        },
+        {
+          "title": "3. Household characters",
+          "paragraphs": [
+            "For a newly created grog or companion, use the normal character creation procedure: 100 DP at racial maturity, then 3 or 4 DP per adult year respectively. Choose any supported adult age. The profession suggests useful skills, talents and equipment rather than granting free capabilities.",
+            "For an ordinary NPC, the GM may use a profession template in the character laboratory, then adjust it to reflect the individual's actual duties. The template spends DP within the same background allowance. It need not spend every point or represent every possible skill. For minor encounters the GM may use only the relevant portion of the character record."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Role in household",
+                "Useful skills and capabilities"
+              ],
+              "rows": [
+                [
+                  "Levy or infantry",
+                  "Weapon, Shield, Drill, endurance"
+                ],
+                [
+                  "Archer or scout",
+                  "Bow, Awareness, Stealth, Survival"
+                ],
+                [
+                  "Captain",
+                  "Weapon, Leadership, Battle, Strategy"
+                ],
+                [
+                  "Steward or guild factor",
+                  "Administration, Finance, Law, Commerce"
+                ],
+                [
+                  "Priest",
+                  "Divine Magic, Theology, relevant Arts"
+                ],
+                [
+                  "Magician or mage",
+                  "Arcane Magic, relevant Arts and learned spells"
+                ]
+              ]
+            }
+          ],
+          "links": [
+            [
+              "Character laboratory",
+              "lab"
+            ],
+            [
+              "Skills",
+              "skills"
+            ],
+            [
+              "Equipment",
+              "equipment"
+            ]
+          ]
+        },
+        {
+          "title": "4. Established characters of Cerilia",
+          "paragraphs": [
+            "For important NPCs, begin with published Birthright descriptions, statistics, age, bloodline, possessions and accomplishments. Translate the capabilities actually supported by the source into our attributes, skills, talents, Arts and blood powers. Where the source is silent, use a reasoned estimate and record it.",
+            "For martial characters, use an appropriate MESBG profile as a comparison of tactical capability, not as an automatic class-level conversion. Match the relevant combat characteristics and special rules, while taking account of the character's noncombat duties. Prefer source-supported details over generic assumptions.",
+            "Calculate the resulting DP cost retrospectively. The 3/4/5 background guidelines are not a ceiling on established source characters. A renowned hero may have accumulated far more experience than an ordinary professional. Do not award random exceptional talents or extra DP merely to fill a budget. Established achievements may justify milestone-gated talents, provided their ordinary prerequisites are satisfied."
+          ],
+          "links": [
+            [
+              "MESBG tactical profiles",
+              "profiles"
+            ],
+            [
+              "Characters and households",
+              "people"
+            ]
+          ]
+        },
+        {
+          "title": "5. Recruitment and promotion",
+          "paragraphs": [
+            "A recruited NPC retains their existing purchased capabilities. Before promotion, the GM may fill in historically plausible details that were omitted from a compact record. Ordinary NPCs remain within their original background allowance; established source characters retain their source-based capabilities.",
+            "Record the actual cost of the completed character. Unspent historical allowance is not a reserve of spendable DP. Once the NPC becomes a continuing player-controlled character, freeze the actual expenditure as their opening allowance and add only DP earned through campaign activities. Changing troupe role does not recalculate past experience."
+          ],
+          "example": "A household guard created as a grog at age 30 has 136 DP available if human. If the completed record costs 125 DP, promoting the guard to companion does not award the unused 11 DP or a retroactive companion allowance. The guard begins active play with 125 DP of purchased capabilities.",
+          "links": [
+            [
+              "Progression, ageing and succession",
+              "progression"
+            ]
+          ]
+        },
+        {
+          "title": "6. Household obligations and campaign time",
+          "paragraphs": [
+            "Record personal possessions separately from household-issued equipment. Recruitment or promotion does not transfer ownership of issued items. The household's resources and a regent's domain treasury remain distinct from personal wealth.",
+            "All characters share the same campaign calendar. During play, ordinary service or practice earns 1 DP per season; dedicated training, study, research or adventure earns 2; approved exceptional achievement or enhanced instruction may add 1, without stacking. Rest earns none. Winter is normally reserved for rest and annual reckoning. The award depends on activity, not troupe role."
+          ],
+          "links": [
+            [
+              "Troupe and turn management",
+              "troupe"
+            ],
+            [
+              "Progression, ageing and succession",
+              "progression"
+            ]
+          ]
+        }
       ]
     }
   }
