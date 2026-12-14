@@ -1,5 +1,5 @@
 {
-  "version": "0.2.48",
+  "version": "0.2.49",
   "rules": [
     {
       "id": "rule.1",
@@ -69,7 +69,7 @@
       "id": "rule.9",
       "category": "Magic",
       "name": "Three scales",
-      "effect": "Personal magic uses MESBG power ceiling for magicians, priests and wizards. Greater rituals require preparation and appropriate power; realm magic uses holdings, ley lines and regency. No direct conversion of RP or ley-line power into tactical Will.",
+      "effect": "Personal magic uses MESBG power ceiling for magicians, priests and mages. Greater rituals require preparation and appropriate power; realm magic uses holdings, ley lines and regency. No direct conversion of RP or ley-line power into tactical Will.",
       "status": "working",
       "chapter": "magic"
     },
@@ -110,7 +110,7 @@
       "chapter": "magic",
       "category": "Chapter guide",
       "name": "Magic eligibility and learning",
-      "effect": "Distinguish unblooded magicians, true wizards and divine casters. Personal spells use limited MESBG-scale effects; greater and realm magic require separate eligibility. Spell acquisition, repertoire and DP prices pending.",
+      "effect": "Distinguish unblooded magicians, blooded mages and divine casters. Both arcane paths share the same MESBG-scale personal repertoire; battlefield rituals and realm magic require separate eligibility.",
       "status": "draft"
     },
     {
@@ -862,7 +862,7 @@
       "chapter": "magic",
       "category": "Setting boundary",
       "name": "Lesser and true magic",
-      "effect": "Lesser magician and true wizard use arcane Arts; true wizard requires elven/half-elven ancestry or divine blood (blooded nonhuman extension is a Crowns adaptation). Lesser personal access covers Intellego, Imaginem and complexity <=8 spells, including limited destructive magic; this is an explicit proxy for original divination/illusion and low-level other schools. Priest requires recognised deity and ordination; Sidhelien priests require an explicit GM setting exception. Divine spells obey deity grants. Realm potential requires blooded wizard or ordained priest; actual realm spells require appropriate holdings, resources and separate knowledge. Arts alone never grant realm access.",
+      "effect": "Arcane magicians and mages share unrestricted personal spell eligibility regardless of race, Arts or complexity, subject to knowledge and ordinary Art/DP requirements. Blooded arcane casters are mages and may learn battlefield-scale rituals and realm spells; actual realm casting requires access to appropriate source holdings and other casting prerequisites. Unblooded arcane casters are magicians, including elves and half-elves. Personal tactical spells remain distinct from battlefield-level rituals. Ordained priests retain deity permissions and bloodline/temple requirements for realm magic; divine battlefield ritual rules are unchanged.",
       "status": "draft"
     },
     {
@@ -888,8 +888,7 @@
       ],
       "divineMinor": [
         "Sera"
-      ],
-      "arcaneAccess": "lesser"
+      ]
     },
     {
       "id": "spell.fireball",
@@ -911,8 +910,7 @@
       "divineMajor": [
         "Laerme"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "lesser"
+      "divineMinor": []
     },
     {
       "id": "spell.lantern",
@@ -939,8 +937,7 @@
       "divineMinor": [
         "Nesirie"
       ],
-      "castingFloor": 2,
-      "arcaneAccess": "lesser"
+      "castingFloor": 2
     },
     {
       "id": "spell.extinguish",
@@ -963,8 +960,7 @@
         "Laerme",
         "Kriesha"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "lesser"
+      "divineMinor": []
     },
     {
       "id": "spell.find-water",
@@ -990,8 +986,7 @@
       ],
       "divineMinor": [
         "Haelyn"
-      ],
-      "arcaneAccess": "lesser"
+      ]
     },
     {
       "id": "spell.read-trace",
@@ -1014,8 +1009,7 @@
         "Ruornil",
         "Avani"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "lesser"
+      "divineMinor": []
     },
     {
       "id": "spell.mend",
@@ -1038,8 +1032,7 @@
         "Erik",
         "Laerme"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "lesser"
+      "divineMinor": []
     },
     {
       "id": "spell.voice",
@@ -1062,8 +1055,7 @@
         "Eloéle",
         "Laerme"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "lesser"
+      "divineMinor": []
     },
     {
       "id": "spell.conceal",
@@ -1086,8 +1078,7 @@
         "Eloéle",
         "Ruornil"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "lesser"
+      "divineMinor": []
     },
     {
       "id": "spell.calm",
@@ -1112,8 +1103,7 @@
       ],
       "divineMinor": [
         "Sera"
-      ],
-      "arcaneAccess": "lesser"
+      ]
     },
     {
       "id": "spell.binding",
@@ -1138,8 +1128,7 @@
         "Kriesha"
       ],
       "divineMinor": [],
-      "castingFloor": 3,
-      "arcaneAccess": "true"
+      "castingFloor": 3
     },
     {
       "id": "spell.command",
@@ -1163,8 +1152,7 @@
         "Belinik"
       ],
       "divineMinor": [],
-      "castingFloor": 3,
-      "arcaneAccess": "true"
+      "castingFloor": 3
     },
     {
       "id": "spell.heal",
@@ -1188,8 +1176,7 @@
         "Haelyn"
       ],
       "divineMinor": [],
-      "castingFloor": 3,
-      "arcaneAccess": "true"
+      "castingFloor": 3
     },
     {
       "id": "spell.ward",
@@ -1216,8 +1203,7 @@
         "Kriesha"
       ],
       "divineMinor": [],
-      "castingFloor": 3,
-      "arcaneAccess": "true"
+      "castingFloor": 3
     },
     {
       "id": "spell.counter",
@@ -1241,8 +1227,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "castingFloor": 4,
-      "arcaneAccess": "true"
+      "castingFloor": 4
     },
     {
       "id": "spell.wind",
@@ -1265,8 +1250,7 @@
         "Cuiraécen",
         "Nesirie"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "true"
+      "divineMinor": []
     },
     {
       "id": "spell.blast",
@@ -1289,8 +1273,7 @@
         "Cuiraécen"
       ],
       "divineMinor": [],
-      "castingFloor": 5,
-      "arcaneAccess": "true"
+      "castingFloor": 5
     },
     {
       "id": "spell.vines",
@@ -1312,8 +1295,7 @@
       "divineMajor": [
         "Erik"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "true"
+      "divineMinor": []
     },
     {
       "id": "spell.courage",
@@ -1336,8 +1318,7 @@
         "Haelyn",
         "Cuiraécen"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "true"
+      "divineMinor": []
     },
     {
       "id": "spell.fear",
@@ -1360,8 +1341,7 @@
         "Belinik",
         "Kriesha"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "true"
+      "divineMinor": []
     },
     {
       "id": "spell.stone",
@@ -1383,8 +1363,7 @@
       "divineMajor": [
         "Erik"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "true"
+      "divineMinor": []
     },
     {
       "id": "spell.dart",
@@ -1407,8 +1386,7 @@
         "Belinik",
         "Kriesha"
       ],
-      "divineMinor": [],
-      "arcaneAccess": "true"
+      "divineMinor": []
     },
     {
       "id": "magic.tradition-access",
@@ -2008,8 +1986,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.ease-pain",
@@ -2029,8 +2006,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.cleanse-poison",
@@ -2050,8 +2026,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.still-fever",
@@ -2071,8 +2046,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.set-broken-bone",
@@ -2092,8 +2066,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.restful-sleep",
@@ -2113,8 +2086,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.ease-grief",
@@ -2135,8 +2107,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.preserve-the-fallen",
@@ -2156,8 +2127,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.detect-infection",
@@ -2177,8 +2147,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.detect-distant-fire",
@@ -2199,8 +2168,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.read-the-forest",
@@ -2220,8 +2188,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.detect-buried-metal",
@@ -2241,8 +2208,7 @@
         "Sera"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.identify-enchantment",
@@ -2263,8 +2229,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.discern-falsehood",
@@ -2285,8 +2250,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.trace-footsteps",
@@ -2306,8 +2270,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.read-the-current",
@@ -2327,8 +2290,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.hear-distant-words",
@@ -2349,8 +2311,7 @@
         "Ruornil"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.sense-living-creatures",
@@ -2370,8 +2331,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.examine-timber",
@@ -2391,8 +2351,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.read-the-wind",
@@ -2413,8 +2372,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.recognise-a-voice",
@@ -2434,8 +2392,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.measure-the-stone",
@@ -2455,8 +2412,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.sense-shadow-taint",
@@ -2476,8 +2432,7 @@
         "Ruornil"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.conceal-magical-presence",
@@ -2498,8 +2453,7 @@
         "Ruornil"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.send-whispered-message",
@@ -2519,8 +2473,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.phantom-footsteps",
@@ -2540,8 +2493,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.mute-a-sound",
@@ -2561,8 +2513,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.painted-mirage",
@@ -2583,8 +2534,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.mask-a-scent",
@@ -2605,8 +2555,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.false-insignia",
@@ -2626,8 +2575,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.hidden-inscription",
@@ -2647,8 +2595,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.calm-anger",
@@ -2669,8 +2616,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.recall-a-memory",
@@ -2691,8 +2637,7 @@
         "Ruornil"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.conceal-intentions",
@@ -2712,8 +2657,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.inspire-artisan",
@@ -2733,8 +2677,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.steady-the-bargainer",
@@ -2754,8 +2697,7 @@
         "Sera"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.recognise-emotion",
@@ -2776,8 +2718,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.clear-the-mind",
@@ -2797,8 +2738,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.oath-witness",
@@ -2818,8 +2758,7 @@
         "Haelyn"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.soothing-lullaby",
@@ -2839,8 +2778,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.remember-the-departed",
@@ -2860,8 +2798,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.shape-soft-stone",
@@ -2879,8 +2816,7 @@
       "sphere": "craft",
       "divineMajor": [],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.open-the-sealed-door",
@@ -2900,8 +2836,7 @@
         "Eloéle"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.season-timber",
@@ -2921,8 +2856,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.clean-metal",
@@ -2940,8 +2874,7 @@
       "sphere": "craft",
       "divineMajor": [],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.polish-gem",
@@ -2961,8 +2894,7 @@
         "Sera"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.bind-broken-wood",
@@ -2982,8 +2914,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.colour-cloth",
@@ -3003,8 +2934,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.even-kiln-heat",
@@ -3024,8 +2954,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.preserve-ink",
@@ -3045,8 +2974,7 @@
         "Avani"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.detect-weak-join",
@@ -3064,8 +2992,7 @@
       "sphere": "craft",
       "divineMajor": [],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.purify-water",
@@ -3086,8 +3013,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.ward-against-rain",
@@ -3107,8 +3033,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.preserve-warmth",
@@ -3129,8 +3054,7 @@
         "Kriesha"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.walk-through-flame",
@@ -3150,8 +3074,7 @@
         "Laerme"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.guide-the-boat",
@@ -3171,8 +3094,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.dry-clothing",
@@ -3192,8 +3114,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.gentle-landing",
@@ -3211,8 +3132,7 @@
       "sphere": "travel",
       "divineMajor": [],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.clear-the-trail",
@@ -3232,8 +3152,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.mark-the-way",
@@ -3253,8 +3172,7 @@
         "Sera"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.encourage-seed",
@@ -3274,8 +3192,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.repel-vermin",
@@ -3295,8 +3212,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.tend-the-orchard",
@@ -3316,8 +3232,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.speak-with-beasts",
@@ -3337,8 +3252,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.still-the-breeze",
@@ -3359,8 +3273,7 @@
         "Nesirie"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.gather-dew",
@@ -3381,8 +3294,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.shelter-from-frost",
@@ -3402,8 +3314,7 @@
         "Kriesha"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.sense-soil-moisture",
@@ -3423,8 +3334,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.guide-the-flock",
@@ -3444,8 +3354,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "true"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "spell.preserve-harvest",
@@ -3465,8 +3374,7 @@
         "Erik"
       ],
       "divineMinor": [],
-      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default.",
-      "arcaneAccess": "lesser"
+      "divinePermission": "Provisional explicit grant; original sphere audit pending. No tactical or strategic effect by default."
     },
     {
       "id": "conversion.courage",
@@ -6166,8 +6074,7 @@
       "divineMajor": [],
       "divineMinor": [],
       "status": "draft",
-      "effect": "Native battlefield control spell reference; exact range and combat effect pending",
-      "arcaneAccess": "true"
+      "effect": "Native battlefield control spell reference; exact range and combat effect pending"
     },
     {
       "id": "calibration.legendary-2026",
@@ -7387,8 +7294,8 @@
       "category": "Magical eligibility",
       "name": "Choose magical path",
       "status": "working",
-      "effect": "Lesser magician and true wizard use arcane Arts; true wizard requires elven/half-elven ancestry or divine blood (blooded nonhuman extension is a Crowns adaptation). Lesser personal access covers Intellego, Imaginem and complexity <=8 spells, including limited destructive magic; this is an explicit proxy for original divination/illusion and low-level other schools. Priest requires recognised deity and ordination; Sidhelien priests require an explicit GM setting exception. Divine spells obey deity grants. Realm potential requires blooded wizard or ordained priest; actual realm spells require appropriate holdings, resources and separate knowledge. Arts alone never grant realm access.",
-      "source": "https://anyflip.com/cmjgl/okan/basic/"
+      "effect": "Arcane magicians and mages share unrestricted personal spell eligibility regardless of race, Arts or complexity, subject to knowledge and ordinary Art/DP requirements. Blooded arcane casters are mages and may learn battlefield-scale rituals and realm spells; actual realm casting requires access to appropriate source holdings and other casting prerequisites. Unblooded arcane casters are magicians, including elves and half-elves. Personal tactical spells remain distinct from battlefield-level rituals. Ordained priests retain deity permissions and bloodline/temple requirements for realm magic; divine battlefield ritual rules are unchanged.",
+      "source": "Crowns of Cerilia agreed scale-based adaptation of Birthright"
     }
   ],
   "skills": [
