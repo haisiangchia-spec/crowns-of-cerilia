@@ -1,5 +1,5 @@
 {
-  "version": "0.2.55",
+  "version": "0.2.56",
   "rules": [
     {
       "id": "creation.guide",
@@ -7472,6 +7472,14 @@
       "name": "Purchasing and retaining abilities",
       "status": "working",
       "effect": "Pay each tier separately; highest active tier replaces lower values. Losing effective prerequisites suspends benefits without refund. Exceptional gameplay milestones gate starting access; established source NPCs require equivalent documented achievements. Pending effects are not available for ordinary purchase."
+    },
+    {
+      "id": "talents.learning",
+      "chapter": "talents",
+      "category": "Virtues and Flaws",
+      "name": "Seasonal learning advantages",
+      "status": "working",
+      "effect": "Apply these only during completed, approved seasonal activities. Apt Student requires instruction, Book Learner requires suitable texts, and Free Study requires independent research. A Good Teacher must spend the season teaching; the GM confirms the instructor, subject and pupils. The pupil receives the bonus only for approved instruction. A positive learning bonus does not stack with achievement or facility bonuses. Take the highest applicable bonus, to a maximum seasonal award of 3 DP. Apply Slow Learner after positive bonuses; its penalty cannot be cancelled merely by choosing enhanced instruction. Rest and ordinary service are unaffected. These prices are Crowns adaptations, not the original Ars Magica experience-point rules."
     }
   ],
   "skills": [
@@ -8885,98 +8893,111 @@
       "id": "talent.apt-student",
       "name": "Apt Student",
       "category": "Virtue",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "None; named learning circumstances must be GM-approved",
+      "effect": "Training with a qualified teacher: +1 seasonal DP.",
+      "dp": 6,
+      "status": "draft",
+      "chapter": "talents",
+      "source": "https://redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Four%3A_Virtues_and_Flaws",
+      "acquisition": "Creation DP only; later narrative changes free"
     },
     {
       "id": "talent.book-learner",
       "name": "Book Learner",
       "category": "Virtue",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "None; named learning circumstances must be GM-approved",
+      "effect": "Study with suitable accessible books: +1 seasonal DP.",
+      "dp": 6,
+      "status": "draft",
+      "chapter": "talents",
+      "source": "https://redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Four%3A_Virtues_and_Flaws",
+      "acquisition": "Creation DP only; later narrative changes free"
     },
     {
       "id": "talent.free-study",
       "name": "Free Study",
       "category": "Virtue",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "None; named learning circumstances must be GM-approved",
+      "effect": "Independent research: +1 seasonal DP.",
+      "dp": 6,
+      "status": "draft",
+      "chapter": "talents",
+      "source": "https://redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Four%3A_Virtues_and_Flaws",
+      "acquisition": "Creation DP only; later narrative changes free"
     },
     {
       "id": "talent.good-teacher",
       "name": "Good Teacher",
       "category": "Virtue",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "None; named learning circumstances must be GM-approved",
+      "effect": "May provide +1 seasonal DP to approved pupils when teaching is the instructor's primary activity.",
+      "dp": 6,
+      "status": "draft",
+      "chapter": "talents",
+      "source": "https://redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Four%3A_Virtues_and_Flaws",
+      "acquisition": "Creation DP only; later narrative changes free"
     },
     {
       "id": "talent.educated",
       "name": "Educated",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Allocate appropriate starting academic skills.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.privileged-upbringing",
       "name": "Privileged Upbringing",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Establish social position, education and possessions in background.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.keen-senses",
       "name": "Keen Senses",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Puissant (Awareness) or Affinity (Awareness) as appropriate.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.clear-thinker",
       "name": "Clear Thinker",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use appropriate Puissant or Affinity in a named skill.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.common-sense",
       "name": "Common Sense",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Represent through Prudent and relevant knowledge skills.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.light-sleeper",
       "name": "Light Sleeper",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Needs defined sleep, surprise and rest consequences.",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -8986,7 +9007,7 @@
       "name": "Rapid Recovery",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Needs recovery and mortality audit before pricing.",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -8996,307 +9017,338 @@
       "name": "Enduring Constitution",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Great Attribute (CON) or Affinity (Endurance).",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.strong-willed",
       "name": "Strong-Willed",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Discipline and Determination; appropriate Affinity or Puissant.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.long-lived",
       "name": "Long-Lived",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use the Long Life blood power where eligible; no independent longevity purchase.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.inspirational",
       "name": "Inspirational",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Leadership, Orate and appropriate talents.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.animal-companion",
       "name": "Animal Companion",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record a companion animal and its ownership, training and availability.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.social-contacts",
       "name": "Social Contacts",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record named relationships and obligations.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.famous-family",
       "name": "Famous Family",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record house reputation and relationships.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.patron",
       "name": "Patron",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record named patron and reciprocal obligations.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.heirloom",
       "name": "Heirloom",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record personal possessions and approval where exceptional.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.destiny",
       "name": "Destiny",
       "category": "Virtue",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use narrative goals and milestones; no guaranteed outcome.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.poor-eyesight",
       "name": "Poor Eyesight",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Deficient Aptitude in affected skill where appropriate, or record a specific impairment under recovery rules.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.poor-hearing",
       "name": "Poor Hearing",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Deficient Aptitude (Awareness) or a specific impairment.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.lame",
       "name": "Lame",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use persistent injury and movement rules; no separate DP refund yet.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.weak-arm",
       "name": "Weak Arm",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Weak Attribute (STR) or contextual Deficient Aptitude.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.frail",
       "name": "Frail",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Weak Attribute (CON) or Deficient Aptitude (Endurance).",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.poor-concentration",
       "name": "Poor Concentration",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Deficient Aptitude (Discipline) or relevant skill.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.poor-memory",
       "name": "Poor Memory",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Deficient Aptitude in appropriate knowledge skill.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.slow-learner",
       "name": "Slow Learner",
       "category": "Flaw",
-      "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "None; named learning circumstances must be GM-approved",
+      "effect": "Reduce the final award for training, study or research by 1 DP, minimum 0.",
+      "dp": -6,
+      "status": "draft",
+      "chapter": "talents",
+      "source": "https://redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Four%3A_Virtues_and_Flaws",
+      "acquisition": "Creation DP only; later narrative changes free"
     },
     {
       "id": "talent.inexperienced",
       "name": "Inexperienced",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use a younger age or fewer purchased capabilities.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.socially-awkward",
       "name": "Socially Awkward",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Use Deficient Aptitude in appropriate social skill.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.infamous",
       "name": "Infamous",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record reputation and its consequences.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.enemy",
       "name": "Enemy",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record named adversary and relationship.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.dark-secret",
       "name": "Dark Secret",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record hidden campaign information and consequences.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.debt",
       "name": "Debt",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record actual debt and creditor.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.dependant",
       "name": "Dependant",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record dependent and obligations.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.oathbound",
       "name": "Oathbound",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record oath and relevant Passion.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.feud",
       "name": "Feud",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record faction or family hostility.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.disputed-heir",
       "name": "Disputed Heir",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record competing claims and succession status.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.exile",
       "name": "Exile",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record political status and restrictions.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.outlaw",
       "name": "Outlaw",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Record legal status and jurisdiction.",
       "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "status": "superseded",
+      "chapter": "talents",
+      "disposition": "Use existing rules or narrative record; no separate DP transaction."
     },
     {
       "id": "talent.curse",
       "name": "Curse",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Needs a defined supernatural effect and removal procedure.",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -9306,7 +9358,7 @@
       "name": "Magical Restriction",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Needs magic eligibility and spellcasting audit; no refund for restrictions that do not affect the character.",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -9316,7 +9368,7 @@
       "name": "Supernatural Susceptibility",
       "category": "Flaw",
       "prerequisite": "Pending detailed conversion",
-      "effect": "Candidate from design discussion; exact effect not locked",
+      "effect": "Needs resistance and magical damage rules before pricing.",
       "dp": null,
       "status": "pending",
       "chapter": "talents"
@@ -16074,6 +16126,57 @@
                 ]
               ]
             }
+          ]
+        },
+        {
+          "title": "Learning Virtues and Flaws",
+          "paragraphs": [
+            "Apply these only during completed, approved seasonal activities. Apt Student requires instruction, Book Learner requires suitable texts, and Free Study requires independent research. A Good Teacher must spend the season teaching; the GM confirms the instructor, subject and pupils. The pupil receives the bonus only for approved instruction.",
+            "A positive learning bonus does not stack with achievement or facility bonuses. Take the highest applicable bonus, to a maximum seasonal award of 3 DP. Apply Slow Learner after positive bonuses; its penalty cannot be cancelled merely by choosing enhanced instruction. Rest and ordinary service are unaffected. These prices are Crowns adaptations, not the original Ars Magica experience-point rules."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Ability",
+                "DP",
+                "Effect"
+              ],
+              "rows": [
+                [
+                  "Apt Student",
+                  6,
+                  "Training with a qualified teacher: +1 seasonal DP."
+                ],
+                [
+                  "Book Learner",
+                  6,
+                  "Study with suitable accessible books: +1 seasonal DP."
+                ],
+                [
+                  "Free Study",
+                  6,
+                  "Independent research: +1 seasonal DP."
+                ],
+                [
+                  "Good Teacher",
+                  6,
+                  "May provide +1 seasonal DP to approved pupils when teaching is the instructor's primary activity."
+                ],
+                [
+                  "Slow Learner",
+                  -6,
+                  "Reduce the final award for training, study or research by 1 DP, minimum 0."
+                ]
+              ]
+            }
+          ],
+          "example": "A Book Learner studying suitable books earns 3 DP instead of 2. If the library also grants enhanced instruction, the award is still 3 DP. A Slow Learner undertaking ordinary study earns 1 DP; with an approved enhancement the award is 2 DP."
+        },
+        {
+          "title": "Background and story features",
+          "paragraphs": [
+            "Record family reputation, patrons, enemies, debts, dependants, oaths and succession disputes directly on the character and household records. These create real opportunities or obligations in play, but do not automatically grant or cost DP. Equipment and companion animals use the relevant possession and animal rules.",
+            "Use existing attribute and skill Virtues or Flaws for general aptitudes and weaknesses. Long Life is a blood power, not a second purchasable longevity Virtue. Specific injuries and supernatural limitations use their own rules when those effects are defined."
           ]
         }
       ]
