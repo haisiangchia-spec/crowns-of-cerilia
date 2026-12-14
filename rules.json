@@ -1,5 +1,5 @@
 {
-  "version": "0.2.84",
+  "version": "0.2.85",
   "rules": [
     {
       "id": "creation.guide",
@@ -1609,8 +1609,8 @@
       "form": "Terram",
       "complexity": 16,
       "tactical": "Tremor",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "5+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 8,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1618,7 +1618,25 @@
       "divineMajor": [
         "Erik"
       ],
-      "divineMinor": []
+      "divineMinor": [],
+      "castingFloor": 5,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "kind": "areaDamage",
+        "lineOfSight": true,
+        "target": "enemy",
+        "resistible": true,
+        "range": 12,
+        "radius": 2,
+        "maxTargets": 3,
+        "strength": 3,
+        "channelStrength": 5,
+        "prone": true
+      },
+      "tacticalEffect": "Select an enemy within 12 inches and up to two additional enemies within 2 inches of it. Each resists individually; unresisted targets take a Strength 3 hit and fall prone. Channelled: Strength 5. Mounted targets pending integration.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.dart",
@@ -6359,7 +6377,27 @@
       "divineMajor": [],
       "divineMinor": [],
       "status": "draft",
-      "effect": "Native battlefield control spell reference; exact range and combat effect pending"
+      "effect": "Native battlefield control spell reference; exact range and combat effect pending",
+      "castingValue": "4+ minimum; Arts margin applies",
+      "range": "12 inches",
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "kind": "areaDamage",
+        "lineOfSight": true,
+        "target": "enemy",
+        "resistible": true,
+        "range": 12,
+        "radius": 2,
+        "maxTargets": 3,
+        "strength": 4,
+        "channelStrength": 5,
+        "channelProne": true,
+        "requiresWater": true
+      },
+      "tacticalEffect": "Requires GM-confirmed existing water. Select an enemy within 12 inches and up to two additional enemies within 2 inches of it. Each resists individually; unresisted targets take a Strength 4 hit. Channelled: Strength 5 and knock prone. Mounted targets pending integration.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "calibration.legendary-2026",
