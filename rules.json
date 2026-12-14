@@ -1,5 +1,5 @@
 {
-  "version": "0.2.62",
+  "version": "0.2.63",
   "rules": [
     {
       "id": "creation.guide",
@@ -7497,6 +7497,14 @@
       "name": "Magical specialisation checks",
       "status": "working",
       "effect": "These talents improve specific magical project or institutional checks, not personal spell complexity, range, casting values or Will. Apply the listed bonus only when the relevant rules call for the named skill check. Use the highest applicable bonus, including Puissant; do not add overlapping specialisation bonuses. Magicians and mages may both specialise in personal enchantment or divination. Only mages qualify for arcane battlefield ritual and source or ley line specialisations. Priests require ordination and appropriate divine ritual permissions; realm spell specialisation requires bloodline and ordinary realm eligibility. A talent never grants a spell, source holding, congregation, regency or other casting resource. Mastered Spell, Master Caster and Legendary Caster remain for the personal magic chapter, where native tactical casting and rerolls can be checked together. The following prices and thresholds are provisional Crowns adaptations."
+    },
+    {
+      "id": "blood.activation-ledger",
+      "chapter": "blood",
+      "category": "Blood ability procedure",
+      "name": "Blood ability activation and expenditure",
+      "status": "working",
+      "effect": "Use one persistent ledger per scion. Daily uses reset on the next campaign day; weekly uses reset on days 1, 8, 15 and so on. Personal and tactical alternatives share expenditure. Validate context before spending. Record battle identity and round separately; temporary tactical effects expire at the specified round or on leaving battle. GM controls campaign time. Existing personal and recovery helpers remain legacy interfaces pending migration."
     }
   ],
   "skills": [
@@ -10537,7 +10545,44 @@
           }
         ]
       },
-      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending."
+      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending.",
+      "activation": {
+        "Major": {
+          "personal": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "requires": [
+              "validTarget"
+            ]
+          }
+        },
+        "Great": {
+          "personal": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "requires": [
+              "validTarget"
+            ]
+          },
+          "tactical": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "phase": "beforeMovement",
+            "duration": {
+              "rounds": 1
+            },
+            "payload": {
+              "rule": "Terror"
+            }
+          }
+        }
+      }
     },
     {
       "id": "blood.divine-wrath",
@@ -10696,7 +10741,33 @@
           }
         ]
       },
-      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending."
+      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending.",
+      "activation": {
+        "Major": {
+          "personal": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "requires": [
+              "validTarget"
+            ]
+          },
+          "tactical": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "phase": "beforeMovement",
+            "duration": {
+              "rounds": 1
+            },
+            "payload": {
+              "rule": "Terror"
+            }
+          }
+        }
+      }
     },
     {
       "id": "blood.healing",

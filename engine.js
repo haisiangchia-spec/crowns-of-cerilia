@@ -325,5 +325,66 @@ function bloodCommandModifier(record,rules,request,options={}){
  return {bonus,errors:[]};
 }
 
-const engine={bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+/* Serializable per-character blood power ledger. Absolute campaign days start at 1.
+   GM supplies authoritative time; round is a separate battle-local clock. */
+function bloodClock(clock){
+ if(!clock||!Number.isSafeInteger(clock.day)||clock.day<1)throw Error('Invalid campaign day');
+ const tactical=clock.battle!=null;
+ if(tactical&&(typeof clock.battle!=='string'||!clock.battle.trim()||!Number.isSafeInteger(clock.round)||clock.round<1))throw Error('Invalid battle clock');
+ if(!tactical&&clock.round!=null)throw Error('Round requires battle');
+ return {day:clock.day,battle:tactical?clock.battle:null,round:tactical?clock.round:null};
+}
+function advanceBloodState(state,clock){
+ const now=bloodClock(clock);
+ const s=state==null?{version:1,clock:null,uses:[],effects:[]}:JSON.parse(JSON.stringify(state));
+ if(s.version!==1||!Array.isArray(s.uses)||!Array.isArray(s.effects))throw Error('Invalid blood state');
+ if(s.clock&&(now.day<s.clock.day||(now.battle!==null&&now.battle===s.clock.battle&&now.round<s.clock.round)))throw Error('Blood clock cannot go backwards');
+ const expired=[],active=[];
+ for(const effect of s.effects){
+ const end=effect.end;
+ const done=(end.day!=null&&now.day>=end.day)||(end.battle!=null&&(now.battle!==end.battle||(end.round!=null&&now.round>=end.round)));
+ (done?expired:active).push(effect);
+ }
+ return {state:{...s,clock:now,effects:active},expired};
+}
+function bloodUsageAvailable(uses,id,clock,limit){
+ const now=bloodClock(clock);
+ if(!limit)return true;
+ const {period,count}=limit;
+ if(!Number.isSafeInteger(count)||count<1||!['day','week','battle'].includes(period))throw Error('Invalid blood use limit');
+ if(period==='battle'&&!now.battle)return false;
+ return uses.filter(u=>u.id===id&&(period==='day'?u.day===now.day:period==='week'?Math.floor((u.day-1)/7)===Math.floor((now.day-1)/7):u.battle===now.battle)).length<count;
+}
+function activateBloodPower(record,rules,request,options={}){
+ try{
+ const {state,expired}=advanceBloodState(record.bloodState,request.clock);
+ const x=evaluate(record,rules,options),p=x.bloodPowers.find(p=>p.id===request.id),b=rules.blood.find(b=>b.id===request.id);
+ const spec=b?.activation?.[p?.tier]?.[request.mode];
+ if(x.errors.length||record.dead||!p||!spec||request.approved!==true)return {ok:false,errors:[...x.errors,'Eligible power, mode and GM approval required']};
+ if((request.mode==='tactical')!==Boolean(state.clock.battle))return {ok:false,errors:['Wrong activation context']};
+ if(!bloodUsageAvailable(state.uses,request.id,state.clock,spec.limit))return {ok:false,errors:['Blood power unavailable']};
+ if(spec.phase&&request.phase!==spec.phase)return {ok:false,errors:['Wrong activation phase']};
+ if(spec.requires?.some(k=>request[k]!==true))return {ok:false,errors:['Activation prerequisites not satisfied']};
+ if(spec.kind==='transformation'&&state.effects.some(e=>e.kind==='transformation'))return {ok:false,errors:['Already transformed']};
+ if(spec.limit)state.uses.push({id:request.id,...state.clock});
+ let effect=null;
+ if(spec.duration){
+ const d=spec.duration,end={};
+ if(d.rounds!=null){if(!state.clock.battle)throw Error('Round duration requires battle');end.battle=state.clock.battle;end.round=state.clock.round+d.rounds;}
+ if(d.battle)end.battle=state.clock.battle;
+ if(d.days!=null)end.day=state.clock.day+d.days;
+ effect={id:request.id,kind:spec.kind||'temporary',end,payload:spec.payload||{}};
+ state.effects.push(effect);
+ }
+ return {ok:true,state,expired,effect,payload:spec.payload||{},requiresGMAdjudication:true};
+ }catch(e){return {ok:false,errors:[e.message]};}
+}
+function endBloodEffect(state,id,clock){
+ const next=advanceBloodState(state,clock);
+ const ended=next.state.effects.filter(e=>e.id===id);
+ return {state:{...next.state,effects:next.state.effects.filter(e=>e.id!==id)},expired:[...next.expired,...ended]};
+}
+
+const engine={bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
