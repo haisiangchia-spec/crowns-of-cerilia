@@ -891,13 +891,15 @@ function validateTacticalMove(enc,model,request){
  const targets=request.targets??[],entered=request.enteredZones??[],start=request.startZones??[];
  if(!Array.isArray(targets)||!Array.isArray(entered)||!Array.isArray(start)||new Set(targets.map(t=>t.id)).size!==targets.length)return fail('Invalid zone or target data');
  const charge=request.intent==='charge';
+ const wrath=tacticalWrath(enc,model);
+ if(wrath&&request.wrongdoerReachable===true&&(!charge||!targets.some(t=>t.id===wrath.targetId)))return fail('Divine Wrath requires legal charge against wrongdoer');
  if(charge&&tacticalMoraleSpellState(enc,model).fear)return fail('Magical fear prevents charging');
  const marching=tacticalMarchActive(enc,model);
  if(marching&&charge)return fail('Marching models cannot charge');
  const control=tacticalControlState(enc,model);
  if(control.bound&&request.intent!=='hold'||control.vines&&charge)return fail('Magical restraint prevents movement or charge');
  const allowance=control.bound?0:(model.M+(marching?(model.mounted?5:3):0))*(control.vines?0.5:1);
- if(charge&&(!targets.length||targets.some(t=>!t.id||t.side===model.side||!enc.sides.includes(t.side)||t.visibleAtStart!==true||t.baseContact!==true||t.terror===true&&t.couragePassed!==true)))return fail('Charge requires visible legal targets and any Courage tests');
+ if(charge&&(!targets.length||targets.some(t=>!t.id||t.side===model.side||!enc.sides.includes(t.side)||t.visibleAtStart!==true||t.baseContact!==true||(t.terror===true||tacticalTerror(enc,t))&&t.couragePassed!==true&&!tacticalFearless(model,request))))return fail('Charge requires visible legal targets and any Courage tests');
  if(!charge&&targets.length)return fail('Ordinary movement cannot contact enemies');
  if(start.some(z=>!targets.some(t=>t.id===z.id)&&z.noCloser!==true)&&request.intent!=='hold')return fail('Cannot approach an uncharged starting zone');
  const newZones=entered.filter(z=>!start.some(s=>s.id===z.id));
@@ -1137,7 +1139,7 @@ function resolveTacticalFight(enc,models,request){
  const front=groups.map(g=>g.filter(m=>!m.supports));
  if(front.some(g=>!g.length))throw Error('Both sides need combatants');
  const chargeBonus=m=>m.mounted&&m.lastMoveEncounter===enc.id&&m.lastMoveRound===enc.round&&m.engagedTargets?.length>0&&m.engagedTargets.every(id=>front[1-enc.sides.indexOf(m.side)].some(t=>t.id===id&&!t.mounted&&!t.chariot&&!t.warBeast))&&front[1-enc.sides.indexOf(m.side)].every(t=>!t.mounted&&!t.chariot&&!t.warBeast)&&!m.difficultTerrain&&!m.transfixed&&!m.barrierCharge;
- const attacks=m=>tacticalControlState(enc,m).weak?1:m.supports?1:Math.max(m.A,m.mounted?m.mount.A:0)+Number(!!chargeBonus(m));
+ const attacks=m=>tacticalControlState(enc,m).weak?1:m.supports?1:(tacticalWrath(enc,m)?Math.min(3,Math.max(m.A,m.mounted?m.mount.A:0)+1):Math.max(m.A,m.mounted?m.mount.A:0))+Number(!!chargeBonus(m));
  const mods=new Map(models.map(m=>[m.id,tacticalFightModifiers(enc,m,request.heroicRolls?.[m.id]??{})]));
  const fightValue=m=>mods.get(m.id).F;
  const strength=m=>mods.get(m.id).S;
@@ -1672,5 +1674,52 @@ function resolveTacticalMovementMagic(enc,caster,target,request){
  }catch(error){return {ok:false,error:error.message};}
 }
 
-const engine={expandTacticalAreaSpell,resolveTacticalAreaHit,resolveTacticalMovementMagic,tacticalMoraleSpellState,resolveTacticalSupportSpell,tacticalSupportState,resolveTacticalControlSpell,tacticalControlState,resolveTacticalDamageSpell,tacticalWillRemaining,spendTacticalWill,tacticalWillCarryover,resolveTacticalCast,resolveTacticalMagicResistance,tacticalCharacteristicTest,tacticalFearless,tacticalArmyMorale,resolveTacticalMorale,spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+/* Use the campaign blood ledger for limited tactical manifestations. The caller
+   must persist returned character and encounter together. */
+function tacticalBloodPowerActive(enc,model,id){
+ return (enc.bloodManifestations??[]).some(e=>e.modelId===model.id&&e.id===id&&e.round===enc.round);
+}
+function tacticalTerror(enc,model){
+ return tacticalHasRule(model,'Terror')||['blood.fear','blood.divine-aura'].some(id=>tacticalBloodPowerActive(enc,model,id))||!!tacticalWrath(enc,model);
+}
+function tacticalWrath(enc,model){
+ return (enc.divineWrath??[]).find(e=>e.modelId===model.id&&!e.ended);
+}
+function activateTacticalBlood(enc,record,model,rules,request,options={}){
+ try{
+ requireTacticalPhase(enc,'move');
+ if(request.approved!==true||!model.id||model.removed||model.engaged||model.activationLost||!['blood.fear','blood.divine-aura','blood.healing'].includes(request.id))throw Error('Invalid tactical blood activation');
+ tacticalPhasePermission(enc,model,'Move');
+ if(model.lastMoveEncounter===enc.id&&model.lastMoveRound===enc.round||(enc.magicAttempts??[]).some(x=>x.round===enc.round&&x.casterId===model.id))throw Error('Activate before movement or casting');
+ const healing=request.id==='blood.healing',target=request.target;
+ if(healing&&(!target?.id||target.side!==model.side||target.removed||!Number.isInteger(target.W)||!Number.isInteger(target.woundsLost)||target.woundsLost<1||target.woundsLost>=target.W||request.adjacent!==true))throw Error('Living adjacent wounded ally required');
+ if(tacticalBloodPowerActive(enc,model,request.id))throw Error('Power already used this round');
+ const result=activateBloodPower(record,rules,{...request,mode:'tactical',clock:tacticalEncounterClock(enc,request.minute),phase:healing?'activation':'beforeMovement',...(healing?{targetAlive:true,targetInjured:true,forgoMovementAndCasting:true}:{})},options);
+ if(!result.ok)return result;
+ const updated=healing?{...model,lastMoveEncounter:enc.id,lastMoveRound:enc.round,moved:false,movementSpent:0}:model;
+ const restored=healing?{...target,woundsLost:target.woundsLost-1}:null;
+ return {ok:true,record:{...record,bloodState:result.state},model:healing&&target.id===model.id?{...updated,woundsLost:restored.woundsLost}:updated,target:restored,encounter:{...enc,bloodManifestations:[...(enc.bloodManifestations??[]),{id:request.id,modelId:model.id,round:enc.round}]}};
+ }catch(error){return {ok:false,error:error.message};}
+}
+function triggerTacticalWrath(enc,model,wrongdoer,request){
+ if(enc.status!=='active'||request.approved!==true||request.grievousWrongConfirmed!==true||model.removed||wrongdoer.removed||model.side===wrongdoer.side||!(model.blood??[]).some(b=>b.power==='blood.divine-wrath')||(enc.divineWrath??[]).some(e=>e.modelId===model.id))throw Error('GM-triggered Divine Wrath requires eligible wrongdoer');
+ return {...enc,divineWrath:[...(enc.divineWrath??[]),{modelId:model.id,targetId:wrongdoer.id,ended:false}]};
+}
+function endTacticalWrath(enc,model,request){
+ if(request.approved!==true||request.wrongdoerGone!==true||!tacticalWrath(enc,model))throw Error('Confirm end of Divine Wrath');
+ return {...enc,divineWrath:enc.divineWrath.map(e=>e.modelId===model.id?{...e,ended:true}:e)};
+}
+function resolveTacticalRegeneration(enc,model,request){
+ try{
+ requireTacticalPhase(enc,'end');
+ if(request.approved!==true||model.removed||!(model.blood??[]).some(b=>b.power==='blood.regeneration'&&b.tier==='Great')||!Number.isInteger(model.W)||!Number.isInteger(model.woundsLost)||model.woundsLost<1||model.woundsLost>=model.W||!Number.isInteger(request.roll)||request.roll<1||request.roll>6)throw Error('Eligible living wounded scion required');
+ const used=enc.regenerationRolls??[];
+ if(used.some(e=>e.modelId===model.id&&e.round===enc.round))throw Error('Regeneration already attempted');
+ const restored=Number(request.roll===6);
+ return {ok:true,restored,model:{...model,woundsLost:model.woundsLost-restored},encounter:{...enc,regenerationRolls:[...used,{modelId:model.id,round:enc.round}]}};
+ }catch(error){return {ok:false,error:error.message};}
+}
+
+const engine={activateTacticalBlood,tacticalTerror,triggerTacticalWrath,endTacticalWrath,resolveTacticalRegeneration,expandTacticalAreaSpell,resolveTacticalAreaHit,resolveTacticalMovementMagic,tacticalMoraleSpellState,resolveTacticalSupportSpell,tacticalSupportState,resolveTacticalControlSpell,tacticalControlState,resolveTacticalDamageSpell,tacticalWillRemaining,spendTacticalWill,tacticalWillCarryover,resolveTacticalCast,resolveTacticalMagicResistance,tacticalCharacteristicTest,tacticalFearless,tacticalArmyMorale,resolveTacticalMorale,spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
