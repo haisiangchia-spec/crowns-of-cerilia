@@ -1213,6 +1213,8 @@ function resolveTacticalFight(enc,models,request){
  if(assigned.length||m.supports||!target||decay.contactApproved!==true||!(m.blood??[]).some(b=>b.power==='blood.touch-of-decay'&&b.tier==='Great')||!Array.isArray(target.equipmentInstances))throw Error('Touch of Decay replaces all Strikes against an engaged opponent');
  const item=target.equipmentInstances.find(i=>i.id===decay.itemId);
  const error=decayTarget({mode:'tactical',item,resisted:false});if(error)throw Error(error);
+ if(decays.some(d=>d.targetId===target.id&&d.item.id===item.id))throw Error('Equipment already targeted by decay in this Duel');
+ if((enc.pendingDecay??[]).some(d=>d.attackerId===m.id&&d.used&&d.day===enc.day))throw Error('Touch of Decay already used today in this encounter');
  decays.push({id:JSON.stringify([enc.round,request.id,m.id,'decay']),attackerId:m.id,targetId:target.id,item:{...item},resolved:false});
  continue;
  }
@@ -1832,6 +1834,7 @@ function registerTacticalWoundRoster(enc,models,request={}){
  return next;
 }
 function tacticalWoundModel(enc,model){
+ model={...model,...(enc.decayEquipment?.[model.id]??{})};
  const row=enc.woundRoster?.[model.id];
  if(!row)return model;
  if(row.maxW!==model.W&&model.W!==undefined)throw Error('Wound capacity differs from deployed profile');
@@ -1894,6 +1897,8 @@ function resolveTacticalDecay(enc,record,attacker,target,rules,request,options={
  requireTacticalPhase(enc,'fight');
  const d=(enc.pendingDecay??[]).find(x=>x.id===request.id&&!x.resolved);
  if(request.approved!==true||!d||d.attackerId!==attacker.id||d.targetId!==target.id)throw Error('No pending Touch of Decay');
+ if(request.cancel===true){if(typeof request.reason!=='string'||!request.reason.trim())throw Error('GM cancellation reason required');return {ok:true,cancelled:true,record,target:tacticalWoundModel(enc,target),encounter:{...enc,pendingDecay:enc.pendingDecay.map(x=>x.id===d.id?{...x,resolved:true,cancelled:true,reason:request.reason}:x)}};}
+ target=tacticalWoundModel(enc,target);
  const item=target.equipmentInstances?.find(i=>i.id===d.item.id);
  if(!item||item.destroyed||item.kind!==d.item.kind)throw Error('Original eligible equipment required');
  const rolls=request.rolls??[],freeRolls=request.freeRolls??[];
@@ -1906,8 +1911,9 @@ function resolveTacticalDecay(enc,record,attacker,target,rules,request,options={
  if(!result.ok)return result;
  const equipmentInstances=applyEquipmentDecay(target.equipmentInstances,item.id,resisted);
  const destroyed=!resisted;
- const patch=destroyed?(item.kind==='shield'?{shield:false,D:Math.max(1,target.D-(item.defenceBonus??1))}:item.kind==='armour'?{D:Math.max(1,target.D-(item.defenceBonus??1))}:{meleeWeapon:null}):{};
- return {ok:true,resisted,record:{...record,bloodState:result.state},target:{...target,...patch,equipmentInstances},encounter:{...next,pendingDecay:next.pendingDecay.map(x=>x.id===d.id?{...x,resolved:true,resisted}:x)}};
+ const patch=destroyed?(item.kind==='shield'?{shield:false,D:Math.max(1,target.D-(item.defenceBonus??1))}:item.kind==='armour'?{D:Math.max(1,target.D-(item.defenceBonus??1))}:item.slot==='ranged'?{rangedWeapon:null}:item.slot==='melee'?{meleeWeapon:null}:item.id===target.rangedWeapon&&item.id!==target.meleeWeapon?{rangedWeapon:null}:item.id===target.meleeWeapon&&item.id!==target.rangedWeapon?{meleeWeapon:null}:{}):{};
+ const equipmentPatch={...(next.decayEquipment?.[target.id]??{}),...patch,equipmentInstances};
+ return {ok:true,resisted,record:{...record,bloodState:result.state},target:{...target,...equipmentPatch},encounter:{...next,decayEquipment:{...(next.decayEquipment??{}),[target.id]:equipmentPatch},pendingDecay:next.pendingDecay.map(x=>x.id===d.id?{...x,resolved:true,resisted,used:true,day:enc.day}:x)}};
  }catch(error){return {ok:false,error:error.message};}
 }
 
