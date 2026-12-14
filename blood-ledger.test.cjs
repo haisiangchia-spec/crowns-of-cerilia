@@ -224,3 +224,14 @@ assert.equal(fallen.ok,true,JSON.stringify(fallen));assert.equal(fallen.model.pr
 const charging={...knight,lastMoveEncounter:fe.id,lastMoveRound:fe.round,engagedTargets:['foe']};
 const chargeFight=E.resolveTacticalFight(fe,[charging,fighters[2]],{...fightReq,duelRolls:{sword:[6,5,4],foe:[3]},retreat:{foe:'backedAway'},strikes:Array.from({length:3},()=>({attackerId:'sword',targetId:'foe',woundRolls:[[5],[5]]}))});
 assert.equal(chargeFight.ok,true,JSON.stringify(chargeFight));assert.deepEqual(chargeFight.knockedProne,['foe']);
+
+const mountedMover={...knight,side:moveEnc.activeSide};
+const dismount=E.tacticalDismount(moveEnc,mountedMover,{approved:true,geometryApproved:true});
+assert.equal(dismount.ok,true,JSON.stringify(dismount));assert.equal(dismount.model.mounted,false);assert.equal(dismount.model.M,6);
+assert.equal(E.tacticalDismount(moveEnc,dismount.model,{approved:true,geometryApproved:true}).ok,false);
+assert.throws(()=>E.tacticalMount(knight,horse));
+const nextRoundRider=E.tacticalRoundModel({...fe,round:fe.round+1},fallen.model);
+assert.equal(nextRoundRider.prone,true);assert.equal(!!nextRoundRider.cannotStrike,false);assert.equal(!!nextRoundRider.activationLost,false);
+const difficultMove=E.validateTacticalMove(moveEnc,mountedMover,{approved:true,geometryApproved:true,pathClear:true,intent:'move',segments:[{terrain:'difficult',distance:2}]});
+assert.equal(difficultMove.ok,true,JSON.stringify(difficultMove));assert.equal(difficultMove.cost,8);assert.equal(difficultMove.model.difficultTerrain,true);
+assert.equal(E.validateTacticalMove(moveEnc,mountedMover,{approved:true,geometryApproved:true,pathClear:true,intent:'move',segments:[{terrain:'climb',distance:1}]}).ok,false);
