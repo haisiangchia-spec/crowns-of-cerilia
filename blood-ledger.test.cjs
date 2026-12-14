@@ -277,3 +277,38 @@ assert.equal(marchApplied.ok,true,JSON.stringify(marchApplied));
 const marchMove=E.validateTacticalMove(marchApplied.encounter,{...ha,side:moveEnc.activeSide,M:6},{...holdPath,intent:'move',segments:[{terrain:'open',distance:9}]});
 assert.equal(marchMove.ok,true,JSON.stringify(marchMove));
 assert.equal(marchMove.remaining,0);
+
+
+/* Tracked wound lifecycle, including mounted casualties and healing. */
+{
+ const init=E.startTacticalEncounter({id:'tracked',day:1,sides:['a','b']});
+ const hero={id:'trackedHero',side:'a',W:2,Fate:1,Might:0,D:5,M:6,C:'7+'};
+ const ally={id:'trackedAlly',side:'a',W:1,D:4,M:6};
+ const foe={id:'trackedFoe',side:'b',W:1,D:4,M:6};
+ const rider=E.tacticalMount({id:'trackedRider',side:'b',W:2,D:5,M:6,Fate:1,Might:0,specialRules:['Horse Lord']},{id:'trackedHorse',M:10,W:1,D:4,S:3,F:2,A:0});
+ const roster=E.registerTacticalWoundRoster(init,[hero,ally,foe,rider],{approved:true});
+ assert.equal(roster.armyMorale.a.starting,2);assert.equal(roster.armyMorale.b.starting,2);
+ assert.throws(()=>E.registerTacticalWoundRoster(init,[hero,hero,foe],{approved:true}));
+ const fight={...roster,phase:'fight',pendingHeroicWounds:[{id:'w1',modelId:hero.id,resolved:false},{id:'w2',modelId:hero.id,resolved:false},{id:'w3',modelId:hero.id,resolved:false},{id:'w4',modelId:hero.id,resolved:false}]};
+ const save=E.resolveTacticalFate(fight,hero,{approved:true,woundId:'w1',rolls:[{roll:4}]});
+ assert.equal(save.ok,true);assert.equal(save.model.woundsLost,0);assert.equal(save.encounter.pendingHeroicWounds[0].applied,true);
+ const hit=E.resolveTacticalFate(save.encounter,hero,{approved:true,woundId:'w2',rolls:[]});
+ assert.equal(hit.ok,true);assert.equal(hit.model.woundsLost,1);assert.equal(hit.model.removed,false);
+ const dead=E.resolveTacticalFate(hit.encounter,hero,{approved:true,woundId:'w3',rolls:[]});
+ assert.equal(dead.ok,true);assert.equal(dead.model.removed,true);assert.equal(dead.model.woundsLost,2);assert.equal(dead.encounter.armyMorale.a.lost,1);assert.equal(dead.encounter.casualties.length,1);
+ assert.equal(dead.encounter.pendingHeroicWounds[3].discarded,true);assert.equal(E.tacticalPendingDamage(dead.encounter),false);
+ assert.equal(E.resolveTacticalFate(dead.encounter,hero,{approved:true,woundId:'w3',rolls:[]}).ok,false);
+ assert.equal(E.tacticalRoundModel(dead.encounter,hero).removed,true);
+ const shot={...roster,phase:'shoot',pendingHeroicWounds:[{id:'horse1',modelId:rider.mount.id,resolved:false}]};
+ const mountSaved=E.resolveTacticalMountFate(shot,rider,{approved:true,woundId:'horse1',rolls:[{roll:4}]});
+ assert.equal(mountSaved.ok,true);assert.equal(mountSaved.model.mount.removed,false);
+ const mountLost=E.resolveTacticalMountFate(shot,rider,{approved:true,woundId:'horse1',rolls:[]});
+ assert.equal(mountLost.ok,true);assert.equal(mountLost.model.mount.removed,true);assert.equal(mountLost.encounter.armyMorale.b.lost,0);
+ assert.equal(E.tacticalPendingDamage(mountLost.encounter),true);
+ assert.throws(()=>E.advanceTacticalPhase({...mountLost.encounter,completedSides:['a','b']},{approved:true,phaseEffectsResolved:true}));
+ const fall=E.tacticalThrownRider(mountLost.encounter,rider,{approved:true,cause:'mountSlain',roll:6});
+ assert.equal(fall.ok,true);assert.equal(fall.model.mounted,false);assert.equal(E.tacticalPendingDamage(fall.encounter),false);
+ const healEncounter={...hit.encounter,phase:'move',pendingHeroicWounds:[],pendingMagic:[{id:'heal1',casterId:ally.id,targetId:hero.id,resolved:true,resisted:false,definition:{kind:'heal'},channelled:false}]};
+ const healed=E.resolveTacticalSupportSpell(healEncounter,ally,hero,{approved:true,id:'heal1'});
+ assert.equal(healed.ok,true);assert.equal(healed.model.woundsLost,0);assert.equal(healed.encounter.woundRoster[hero.id].lost,0);
+}
