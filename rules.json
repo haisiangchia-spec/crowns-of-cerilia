@@ -1,5 +1,5 @@
 {
-  "version": "0.2.44",
+  "version": "0.2.45",
   "rules": [
     {
       "id": "rule.1",
@@ -7185,6 +7185,81 @@
       "name": "Innate potential and exceptional backgrounds",
       "status": "superseded",
       "effect": "Superseded: routine troupe generation does not randomly assign exceptional achievements or accelerated background rates. Significant NPCs use source-driven character conversion, with MESBG comparators for martial profiles and retrospective DP costing."
+    },
+    {
+      "id": "creation.personality",
+      "chapter": "creation",
+      "category": "Personality",
+      "name": "Starting Traits and Passions",
+      "status": "working",
+      "effect": "Thirteen opposing Trait pairs start 10/10. Martial upbringing sets Valorous 15. Practising faith sets three associated Traits to at least 13; no spellcasting threshold. Optionally select one defining Trait at 16. Allocate up to six additional points, no other Trait above 15 and no spending on either side of defining pair. Opposites sum to 20. Grogs may choose one starting Passion, companions two, main characters three, each 6–15 with a named subject where directed. No DP cost. Culture and upbringing inform choices without automatic ethnic modifiers. These are Crowns adaptations of Pendragon.",
+      "source": "https://www.kingarthurpendragonrpg.com/play-pendragon/"
+    },
+    {
+      "id": "creation.faith-ideals",
+      "chapter": "creation",
+      "category": "Personality",
+      "name": "Cerilian religious ideals",
+      "status": "working",
+      "ideals": {
+        "Haelyn": [
+          "Just",
+          "Honest",
+          "Valorous"
+        ],
+        "Nesirie": [
+          "Merciful",
+          "Forgiving",
+          "Generous"
+        ],
+        "Cuiraécen": [
+          "Valorous",
+          "Energetic",
+          "Reckless"
+        ],
+        "Avani": [
+          "Prudent",
+          "Temperate",
+          "Just"
+        ],
+        "Erik": [
+          "Temperate",
+          "Prudent",
+          "Modest"
+        ],
+        "Sera": [
+          "Worldly",
+          "Energetic",
+          "Prudent"
+        ],
+        "Ruornil": [
+          "Prudent",
+          "Pious",
+          "Suspicious"
+        ],
+        "Laerme": [
+          "Lustful",
+          "Generous",
+          "Forgiving"
+        ],
+        "Eloéle": [
+          "Deceitful",
+          "Suspicious",
+          "Prudent"
+        ],
+        "Belinik": [
+          "Cruel",
+          "Vengeful",
+          "Valorous"
+        ],
+        "Kriesha": [
+          "Cruel",
+          "Suspicious",
+          "Temperate"
+        ]
+      },
+      "effect": "Haelyn: Just, Honest, Valorous; Nesirie: Merciful, Forgiving, Generous; Cuiraécen: Valorous, Energetic, Reckless; Avani: Prudent, Temperate, Just; Erik: Temperate, Prudent, Modest; Sera: Worldly, Energetic, Prudent; Ruornil: Prudent, Pious, Suspicious; Laerme: Lustful, Generous, Forgiving; Eloéle: Deceitful, Suspicious, Prudent; Belinik: Cruel, Vengeful, Valorous; Kriesha: Cruel, Suspicious, Temperate. Provisional Crowns interpretation of Birthright deity portfolios; local church variants may differ.",
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
     }
   ],
   "skills": [
