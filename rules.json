@@ -1,5 +1,5 @@
 {
-  "version": "0.2.82",
+  "version": "0.2.83",
   "rules": [
     {
       "id": "creation.guide",
@@ -1042,8 +1042,8 @@
       "form": "Ignem",
       "complexity": 8,
       "tactical": "Blinding Light",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "3+ minimum; Arts margin applies",
+      "range": "Self",
       "arcaneDP": 4,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1056,7 +1056,19 @@
       "divineMinor": [
         "Nesirie"
       ],
-      "castingFloor": 2
+      "castingFloor": 3,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "resistible": false,
+        "lineOfSight": true,
+        "kind": "light",
+        "range": 0,
+        "target": "self"
+      },
+      "tacticalEffect": "Caster and eligible friendly models within 3 inches gain protection imposing a one-point shooting penalty on enemies targeting them until end of round. Channelled radius 6 inches. GM confirms aura membership.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.extinguish",
@@ -1308,8 +1320,8 @@
       "form": "Corpus",
       "complexity": 12,
       "tactical": "Renew",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "3+ minimum; Arts margin applies",
+      "range": "6 inches",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1319,7 +1331,19 @@
         "Haelyn"
       ],
       "divineMinor": [],
-      "castingFloor": 3
+      "castingFloor": 3,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "resistible": false,
+        "lineOfSight": true,
+        "kind": "heal",
+        "range": 6,
+        "target": "friendly"
+      },
+      "tacticalEffect": "Restore one tactical Wound to a living friendly model within 6 inches, or two when channelled. Cannot exceed normal Wounds, resurrect casualties or remove RPG injuries.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.ward",
@@ -1332,8 +1356,8 @@
       "form": "Vim",
       "complexity": 12,
       "tactical": "Fortify Spirit",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "3+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1346,7 +1370,19 @@
         "Kriesha"
       ],
       "divineMinor": [],
-      "castingFloor": 3
+      "castingFloor": 3,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "resistible": false,
+        "lineOfSight": true,
+        "kind": "ward",
+        "range": 12,
+        "target": "friendly"
+      },
+      "tacticalEffect": "Friendly target within 12 inches gains one free magical resistance die until end of round; two when channelled. Use the strongest applicable free resistance benefit.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.counter",
@@ -1359,8 +1395,8 @@
       "form": "Vim",
       "complexity": 12,
       "tactical": "Foil Magic",
-      "castingValue": "Pending profile calibration",
-      "range": "Pending profile calibration",
+      "castingValue": "4+ minimum; Arts margin applies",
+      "range": "12 inches",
       "arcaneDP": 6,
       "divineDP": 0,
       "divinePermission": "Explicit provisional spell grant; no other deity eligible. Minor limited to personal complexity 8. Original 2e sphere audit pending.",
@@ -1370,7 +1406,19 @@
         "Avani"
       ],
       "divineMinor": [],
-      "castingFloor": 4
+      "castingFloor": 4,
+      "tacticalDefinition": {
+        "approved": true,
+        "provisional": true,
+        "scale": "personal",
+        "resistible": false,
+        "lineOfSight": true,
+        "kind": "counter",
+        "range": 12,
+        "target": "any"
+      },
+      "tacticalEffect": "Remove one eligible active spell effect attached to a model within 12 inches. Cannot reverse instant damage or healing, or remove innate blood powers. No additional channelled effect provisionally.",
+      "tacticalVerification": "Approved for provisional Crowns playtesting; not verified native MESBG profile."
     },
     {
       "id": "spell.wind",
