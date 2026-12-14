@@ -1,5 +1,5 @@
 {
-  "version": "0.2.85",
+  "version": "0.2.86",
   "rules": [
     {
       "id": "creation.guide",
@@ -10213,11 +10213,13 @@
       "id": "talent.mastered-spell",
       "name": "Mastered Spell",
       "category": "Magic learned",
-      "prerequisite": "Eligible known or granted personal spell and its relevant Arts; threshold pending",
-      "effect": "A spell-specific talent is retained for the personal magic chapter; native casting values, rerolls and resource costs must be verified before pricing.",
-      "dp": null,
-      "status": "pending",
-      "chapter": "talents"
+      "prerequisite": "Eligible known or granted personal tactical spell; Arts margin 8; relevant Magic 12",
+      "effect": "Purchase separately for each spell. Reroll one failed casting die for that spell; does not stack with broader casting mastery.",
+      "dp": 5,
+      "status": "draft",
+      "chapter": "talents",
+      "parameter": "spellId",
+      "effectPending": false
     },
     {
       "id": "talent.expanded-reserves",
@@ -10244,26 +10246,26 @@
       "name": "Master Caster",
       "category": "Magic learned",
       "prerequisite": "Magic 20",
-      "effect": "Casting reroll candidate; effect not activated",
+      "effect": "Reroll one failed casting die per tactical casting attempt. Does not stack with Mastered Spell.",
       "dp": 10,
       "status": "draft",
       "chapter": "talents",
       "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false,
-      "effectPending": true
+      "effectPending": false
     },
     {
       "id": "talent.legendary-caster",
       "name": "Legendary Caster",
       "category": "Magic learned",
       "prerequisite": "Magic 24; Master Caster",
-      "effect": "Exceptional casting candidate; effect not activated",
+      "effect": "Reroll up to two distinct failed casting dice per tactical casting attempt; each die only once. Replaces lesser mastery.",
       "dp": 15,
       "status": "draft",
       "chapter": "talents",
       "acquisition": "Recorded gameplay milestone and listed DP cost; established source NPCs require documented equivalent achievement.",
       "creationAllowed": false,
-      "effectPending": true
+      "effectPending": false
     },
     {
       "id": "talent.ritual-specialist",
