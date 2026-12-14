@@ -1,0 +1,468 @@
+{
+  "version": "0.2.87",
+  "seed": 73219,
+  "trialsPerScenario": 5000,
+  "elite": {
+    "F": 5,
+    "S": 4,
+    "D": 6,
+    "A": 2,
+    "W": 2,
+    "Might": 2,
+    "Fate": 1
+  },
+  "soldier": {
+    "F": 4,
+    "S": 3,
+    "D": 5,
+    "A": 1,
+    "W": 1,
+    "Might": 0,
+    "Fate": 0
+  },
+  "limitations": [
+    "Simplified repeated fights, not full engine encounters; no positional retreat, charge, heroic actions or group morale.",
+    "Might heuristic only boosts lower Duel die to tie; no wound or Fate boosts; no counter-spending after boost.",
+    "Three soldiers pool attacks and wounds; no trapped multiplier; no overkill allocation limits.",
+    "Spell cases cast one Will per round before melee; fireball preferred, binding suppresses enemy strikes but not Duel dice; resistance spends one die for first two successful casts.",
+    "Regeneration and Lord of the West approximated; all other talents omitted."
+  ],
+  "results": [
+    {
+      "name": "warrior",
+      "budget": 100,
+      "elite": {
+        "win": 0.08,
+        "draw": 0,
+        "rounds": 1.94,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 7.32,
+        "draw": 0.48,
+        "rounds": 3.83,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "warrior",
+      "budget": 185,
+      "elite": {
+        "win": 21.48,
+        "draw": 0.18,
+        "rounds": 5.46,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 89.3,
+        "draw": 0.06,
+        "rounds": 5.42,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "warrior",
+      "budget": 300,
+      "elite": {
+        "win": 99.76,
+        "draw": 0,
+        "rounds": 2.23,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 99.82,
+        "draw": 0,
+        "rounds": 2.66,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "scion",
+      "budget": 100,
+      "elite": {
+        "win": 0.06,
+        "draw": 0,
+        "rounds": 1.99,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 6.8,
+        "draw": 0.28,
+        "rounds": 3.84,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "scion",
+      "budget": 185,
+      "elite": {
+        "win": 21.36,
+        "draw": 0.18,
+        "rounds": 5.54,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 88.86,
+        "draw": 0.08,
+        "rounds": 5.56,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "scion",
+      "budget": 300,
+      "elite": {
+        "win": 29.78,
+        "draw": 1.18,
+        "rounds": 7.03,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 93.12,
+        "draw": 0.1,
+        "rounds": 5.73,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "magician",
+      "budget": 100,
+      "elite": {
+        "win": 0.02,
+        "draw": 0,
+        "rounds": 1.45,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.08,
+        "draw": 0,
+        "rounds": 1.73,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 68.06,
+        "draw": 0.02,
+        "rounds": 1.58,
+        "casts": 1.71,
+        "applied": 1.16
+      },
+      "resisted": {
+        "win": 55.48,
+        "draw": 0.06,
+        "rounds": 2.22,
+        "casts": 1.94,
+        "applied": 0.78
+      }
+    },
+    {
+      "name": "magician",
+      "budget": 185,
+      "elite": {
+        "win": 0,
+        "draw": 0,
+        "rounds": 1.43,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.14,
+        "draw": 0,
+        "rounds": 1.77,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 71.9,
+        "draw": 0.04,
+        "rounds": 1.4,
+        "casts": 1.83,
+        "applied": 1.22
+      },
+      "resisted": {
+        "win": 58.22,
+        "draw": 0.1,
+        "rounds": 2.07,
+        "casts": 2.14,
+        "applied": 0.89
+      }
+    },
+    {
+      "name": "magician",
+      "budget": 300,
+      "elite": {
+        "win": 0.02,
+        "draw": 0,
+        "rounds": 1.45,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.22,
+        "draw": 0,
+        "rounds": 1.77,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 80.82,
+        "draw": 0,
+        "rounds": 0.99,
+        "casts": 1.71,
+        "applied": 1.52
+      },
+      "resisted": {
+        "win": 71.08,
+        "draw": 0.02,
+        "rounds": 1.49,
+        "casts": 2.06,
+        "applied": 1.22
+      }
+    },
+    {
+      "name": "mage",
+      "budget": 100,
+      "elite": {
+        "win": 0.02,
+        "draw": 0,
+        "rounds": 1.44,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.14,
+        "draw": 0,
+        "rounds": 1.77,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 68.14,
+        "draw": 0.18,
+        "rounds": 1.66,
+        "casts": 1.75,
+        "applied": 1.16
+      },
+      "resisted": {
+        "win": 55.6,
+        "draw": 0.14,
+        "rounds": 2.25,
+        "casts": 1.93,
+        "applied": 0.79
+      }
+    },
+    {
+      "name": "mage",
+      "budget": 185,
+      "elite": {
+        "win": 0,
+        "draw": 0,
+        "rounds": 1.46,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.1,
+        "draw": 0,
+        "rounds": 1.72,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 70.14,
+        "draw": 0,
+        "rounds": 1.44,
+        "casts": 1.84,
+        "applied": 1.23
+      },
+      "resisted": {
+        "win": 59.72,
+        "draw": 0.08,
+        "rounds": 2.04,
+        "casts": 2.14,
+        "applied": 0.89
+      }
+    },
+    {
+      "name": "mage",
+      "budget": 300,
+      "elite": {
+        "win": 0.04,
+        "draw": 0,
+        "rounds": 1.44,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.14,
+        "draw": 0,
+        "rounds": 1.76,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 80.56,
+        "draw": 0.02,
+        "rounds": 0.93,
+        "casts": 1.65,
+        "applied": 1.46
+      },
+      "resisted": {
+        "win": 71.8,
+        "draw": 0,
+        "rounds": 1.47,
+        "casts": 2.06,
+        "applied": 1.22
+      }
+    },
+    {
+      "name": "priest",
+      "budget": 100,
+      "elite": {
+        "win": 0.02,
+        "draw": 0,
+        "rounds": 1.42,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.08,
+        "draw": 0,
+        "rounds": 1.74,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "priest",
+      "budget": 185,
+      "elite": {
+        "win": 0,
+        "draw": 0,
+        "rounds": 1.45,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.54,
+        "draw": 0.04,
+        "rounds": 1.99,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 41.68,
+        "draw": 0.5,
+        "rounds": 5.08,
+        "casts": 3.11,
+        "applied": 1.57
+      },
+      "resisted": {
+        "win": 39.2,
+        "draw": 0.56,
+        "rounds": 4.63,
+        "casts": 2.95,
+        "applied": 1.05
+      }
+    },
+    {
+      "name": "priest",
+      "budget": 300,
+      "elite": {
+        "win": 0,
+        "draw": 0,
+        "rounds": 1.43,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 0.34,
+        "draw": 0.02,
+        "rounds": 2,
+        "casts": 0,
+        "applied": 0
+      },
+      "magic": {
+        "win": 56.62,
+        "draw": 0.94,
+        "rounds": 6.69,
+        "casts": 4.66,
+        "applied": 4.14
+      },
+      "resisted": {
+        "win": 49.82,
+        "draw": 0.9,
+        "rounds": 5.97,
+        "casts": 4.19,
+        "applied": 2.98
+      }
+    },
+    {
+      "name": "commander",
+      "budget": 100,
+      "elite": {
+        "win": 0.02,
+        "draw": 0,
+        "rounds": 1.97,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 2.06,
+        "draw": 0.16,
+        "rounds": 3.07,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "commander",
+      "budget": 185,
+      "elite": {
+        "win": 1.1,
+        "draw": 0,
+        "rounds": 2.11,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 42.5,
+        "draw": 0,
+        "rounds": 3.98,
+        "casts": 0,
+        "applied": 0
+      }
+    },
+    {
+      "name": "commander",
+      "budget": 300,
+      "elite": {
+        "win": 36.4,
+        "draw": 0.04,
+        "rounds": 4.15,
+        "casts": 0,
+        "applied": 0
+      },
+      "three": {
+        "win": 97.02,
+        "draw": 0,
+        "rounds": 3.45,
+        "casts": 0,
+        "applied": 0
+      }
+    }
+  ]
+}
