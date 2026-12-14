@@ -1,5 +1,5 @@
 {
-  "version": "0.2.61",
+  "version": "0.2.62",
   "rules": [
     {
       "id": "creation.guide",
@@ -10289,7 +10289,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Army command and battlefield judgement.",
+      "effect": "Major: +3 on personal Battle and strategic Strategy checks when personally commanding troops. In army battles, retain the original +1 attack and defence ratings for the army personally commanded; opposing Battlewise commanders cancel these army bonuses. Tactical: Master of Battle (6+); use the best rating, not multiple attempts.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10298,7 +10298,16 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Major": [
+          {
+            "rule": "Master of Battle (6+)",
+            "scope": "self; best rating only"
+          }
+        ]
+      },
+      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending."
     },
     {
       "id": "blood.blood-history",
@@ -10506,7 +10515,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Manifest divine authority; stronger manifestation inspires awe or fear.",
+      "effect": "Major: +3 Leadership or Intimidation when manifesting divine authority. Once daily, concentrate to enthrall susceptible unblooded listeners within 9 m for the scene. Great: +5 instead; the daily manifestation may inspire awe or fear in susceptible listeners. Tactical: Terror while the Great aura is deliberately manifested, once daily for one turn. No automatic loyalty or domain success.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10519,7 +10528,16 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Great": [
+          {
+            "rule": "Terror",
+            "scope": "once daily; declare before movement, lasts one turn; shared daily manifestation"
+          }
+        ]
+      },
+      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending."
     },
     {
       "id": "blood.divine-wrath",
@@ -10528,7 +10546,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Involuntary supernatural fury triggered by a grave personal wrong.",
+      "effect": "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10538,7 +10556,16 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Major": [
+          {
+            "rule": "Divine Wrath (adapted)",
+            "scope": "GM-triggered; +1 Attack and Terror; compulsory pursuit; no voluntary activation"
+          }
+        ]
+      },
+      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending."
     },
     {
       "id": "blood.elemental-control",
@@ -10652,7 +10679,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Supernatural terror conveyed by touch.",
+      "effect": "Major: once daily touch one living susceptible target; failed Discipline resistance causes flight from the scion for the scene where possible. Tactical alternative: once daily before movement gain Terror for one turn, sharing the same daily use. No permanent Terror or automatic forced movement in tactical combat.",
       "chapter": "blood",
       "derivations": [
         "Azrai"
@@ -10660,7 +10687,16 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Major": [
+          {
+            "rule": "Terror",
+            "scope": "once daily before movement; one turn"
+          }
+        ]
+      },
+      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending."
     },
     {
       "id": "blood.healing",
@@ -10853,7 +10889,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Minor/Major/Great: +2/+5/+10 on personal resistance checks against the derivation-specific hazard. No general damage reduction. Major or Great tactical equivalent is deferred until the exact hazard and native rule are matched.",
+      "effect": "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10867,9 +10903,51 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true,
-      "tactical": {},
-      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
+      "effectPending": false,
+      "tactical": {
+        "Major": [
+          {
+            "rule": "Resistant to Magic",
+            "scope": "matching derivation-specific resistible magical powers only"
+          }
+        ],
+        "Great": [
+          {
+            "rule": "Resistant to Magic",
+            "scope": "matching derivation-specific resistible magical powers only"
+          }
+        ]
+      },
+      "implementation": "Draft adaptation; scoped profile descriptors and personal modifiers; strategic and tactical execution pending.",
+      "hazards": {
+        "Anduiras": [
+          "charm",
+          "domination"
+        ],
+        "Azrai": [
+          "necromancy",
+          "life-drain"
+        ],
+        "Basaia": [
+          "fire",
+          "light"
+        ],
+        "Brenna": [
+          "magical-restraint"
+        ],
+        "Masela": [
+          "water",
+          "drowning"
+        ],
+        "Reynir": [
+          "cold",
+          "hunger",
+          "exposure"
+        ],
+        "Vorynn": [
+          "evocation"
+        ]
+      }
     },
     {
       "id": "blood.shadow-form",
@@ -17154,7 +17232,7 @@
                   "Battlewise",
                   "Major",
                   "Anduiras, Azrai",
-                  "Army command and battlefield judgement."
+                  "Major: +3 on personal Battle and strategic Strategy checks when personally commanding troops. In army battles, retain the original +1 attack and defence ratings for the army personally commanded; opposing Battlewise commanders cancel these army bonuses. Tactical: Master of Battle (6+); use the best rating, not multiple attempts."
                 ],
                 [
                   "Blood History",
@@ -17202,13 +17280,13 @@
                   "Divine Aura",
                   "Major / Great",
                   "Anduiras, Azrai, Basaia, Masela, Reynir, Vorynn",
-                  "Manifest divine authority; stronger manifestation inspires awe or fear."
+                  "Major: +3 Leadership or Intimidation when manifesting divine authority. Once daily, concentrate to enthrall susceptible unblooded listeners within 9 m for the scene. Great: +5 instead; the daily manifestation may inspire awe or fear in susceptible listeners. Tactical: Terror while the Great aura is deliberately manifested, once daily for one turn. No automatic loyalty or domain success."
                 ],
                 [
                   "Divine Wrath",
                   "Major",
                   "Anduiras, Basaia, Masela",
-                  "Involuntary supernatural fury triggered by a grave personal wrong."
+                  "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance."
                 ],
                 [
                   "Elemental Control",
@@ -17226,7 +17304,7 @@
                   "Fear",
                   "Major",
                   "Azrai",
-                  "Supernatural terror conveyed by touch."
+                  "Major: once daily touch one living susceptible target; failed Discipline resistance causes flight from the scion for the scene where possible. Tactical alternative: once daily before movement gain Terror for one turn, sharing the same daily use. No permanent Terror or automatic forced movement in tactical combat."
                 ],
                 [
                   "Healing",
@@ -17274,7 +17352,7 @@
                   "Resistance",
                   "Minor / Major / Great",
                   "All",
-                  "Minor/Major/Great: +2/+5/+10 on personal resistance checks against the derivation-specific hazard. No general damage reduction. Major or Great tactical equivalent is deferred until the exact hazard and native rule are matched."
+                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance."
                 ],
                 [
                   "Shadow Form",
@@ -17476,7 +17554,7 @@
           "title": "Physical enhancement, protection and recovery",
           "paragraphs": [
             "Use the following Crowns adaptations only in their specified scope. Fearless and Resistant to Magic are MESBG rule references; the restricted aura, healing and regeneration procedures are custom adaptations. Identical effects do not stack. Personal care modifiers use the existing maximum of medical or magical care, not their sum.",
-            "Resistance's exact derivation-specific hazards and tactical effects remain pending. Heightened Ability's contextual attribute assignments are provisional. A blood power never grants additional personal Will or bypasses the injury or mortality procedures."
+            "Resistance uses the hazard table in the following section. Heightened Ability's contextual attribute assignments are provisional. A blood power never grants additional personal Will or bypasses the injury or mortality procedures."
           ],
           "tables": [
             {
@@ -17507,11 +17585,84 @@
                 ],
                 [
                   "Resistance",
-                  "Minor/Major/Great: +2/+5/+10 on personal resistance checks against the derivation-specific hazard. No general damage reduction. Major or Great tactical equivalent is deferred until the exact hazard and native rule are matched."
+                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance."
                 ],
                 [
                   "Regeneration",
                   "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Permanent limb restoration remains subject to GM adjudication."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Command, wrath and supernatural resistance",
+          "paragraphs": [
+            "Use these powers only in their specified circumstances. Tactical rules are conditional profile references, not additional permanent statistics. Identical rules do not stack. Divine Wrath is involuntary; its temporary profile adjustments are a custom adaptation. Divine Aura and Fear share their respective daily use across modes. The original aura is temporary, so Great Divine Aura does not grant permanent Terror.",
+            "The Resistance hazards follow the original 1995 Birthright core descriptions; the D20 bonuses and conditional tactical die are Crowns adaptations. No die is granted against an effect that does not normally permit magical resistance."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Power",
+                "Effect"
+              ],
+              "rows": [
+                [
+                  "Battlewise",
+                  "Major: +3 on personal Battle and strategic Strategy checks when personally commanding troops. In army battles, retain the original +1 attack and defence ratings for the army personally commanded; opposing Battlewise commanders cancel these army bonuses. Tactical: Master of Battle (6+); use the best rating, not multiple attempts."
+                ],
+                [
+                  "Divine Aura",
+                  "Major: +3 Leadership or Intimidation when manifesting divine authority. Once daily, concentrate to enthrall susceptible unblooded listeners within 9 m for the scene. Great: +5 instead; the daily manifestation may inspire awe or fear in susceptible listeners. Tactical: Terror while the Great aura is deliberately manifested, once daily for one turn. No automatic loyalty or domain success."
+                ],
+                [
+                  "Divine Wrath",
+                  "Major: involuntary fury when battling someone who grievously wronged the scion or loved ones; GM alone approves trigger. For that battle, gain +1 Attack and Terror, and must attempt to engage the wrongdoer where legally possible. Ends when battle ends or wrongdoer is defeated or gone. These are provisional Crowns adaptations, not the native Berserk Rage rule; no extra casting or damage resistance."
+                ],
+                [
+                  "Fear",
+                  "Major: once daily touch one living susceptible target; failed Discipline resistance causes flight from the scion for the scene where possible. Tactical alternative: once daily before movement gain Terror for one turn, sharing the same daily use. No permanent Terror or automatic forced movement in tactical combat."
+                ],
+                [
+                  "Resistance",
+                  "Minor, Major and Great: personal resistance checks against the derivation's listed hazard gain +2, +5 or +10 respectively. Major and Great also grant one conditional Resistant to Magic die against matching resistible tactical magical powers only. Mundane damage, drowning and environmental hazards have no tactical resistance die. No universal Defence or Fate bonus. Great retains the same tactical die pending combat balance."
+                ]
+              ]
+            },
+            {
+              "headers": [
+                "Derivation",
+                "Resistance scope"
+              ],
+              "rows": [
+                [
+                  "Anduiras",
+                  "charm, domination"
+                ],
+                [
+                  "Azrai",
+                  "necromancy, life-drain"
+                ],
+                [
+                  "Basaia",
+                  "fire, light"
+                ],
+                [
+                  "Brenna",
+                  "magical-restraint"
+                ],
+                [
+                  "Masela",
+                  "water, drowning"
+                ],
+                [
+                  "Reynir",
+                  "cold, hunger, exposure"
+                ],
+                [
+                  "Vorynn",
+                  "evocation"
                 ]
               ]
             }
