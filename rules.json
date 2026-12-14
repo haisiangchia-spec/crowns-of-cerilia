@@ -1,5 +1,5 @@
 {
-  "version": "0.2.45",
+  "version": "0.2.46",
   "rules": [
     {
       "id": "rule.1",
@@ -7260,6 +7260,24 @@
       },
       "effect": "Haelyn: Just, Honest, Valorous; Nesirie: Merciful, Forgiving, Generous; Cuiraécen: Valorous, Energetic, Reckless; Avani: Prudent, Temperate, Just; Erik: Temperate, Prudent, Modest; Sera: Worldly, Energetic, Prudent; Ruornil: Prudent, Pious, Suspicious; Laerme: Lustful, Generous, Forgiving; Eloéle: Deceitful, Suspicious, Prudent; Belinik: Cruel, Vengeful, Valorous; Kriesha: Cruel, Suspicious, Temperate. Provisional Crowns interpretation of Birthright deity portfolios; local church variants may differ.",
       "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_four/Gods_and_religion"
+    },
+    {
+      "id": "creation.possessions",
+      "chapter": "creation",
+      "category": "Starting possessions",
+      "name": "Career-appropriate starting possessions",
+      "status": "working",
+      "effect": "No DP cost or universal wealth allowance. Agree ordinary equipment and personal cash with GM based on career, social position, family and household. Profession packages are references. Grogs normally receive issued professional equipment; companions and mains normally own their possessions unless recorded as issued. All issued gear identifies its owner and remains their property. Exceptional artefacts require explicit GM approval. Personal cash recorded in SP; domain treasury, holdings and household assets recorded separately, never automatically personal property. No automatic conversion from GB pending economic calibration.",
+      "source": "https://redcap.org/page/Ars_Magica_5E_Standard_Edition%2C_Chapter_Three%3A_Characters"
+    },
+    {
+      "id": "creation.possessions-domain",
+      "chapter": "creation",
+      "category": "Starting possessions",
+      "name": "Personal versus domain resources",
+      "status": "working",
+      "effect": "Regents use the same personal possession procedure as other main characters. Domain assets are determined separately from the chosen domain and published Birthright information. No automatic personal claim to domain treasury. Personal coin and domain GB remain distinct accounting units; conversion and transfer procedures belong to the realm economy chapter.",
+      "source": "https://birthright.net/wiki/index.php/BRCS%3AChapter_five/Ruling_a_domain/Domain_collections"
     }
   ],
   "skills": [
