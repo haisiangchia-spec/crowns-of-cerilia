@@ -1,5 +1,5 @@
 {
-  "version": "0.2.60",
+  "version": "0.2.61",
   "rules": [
     {
       "id": "creation.guide",
@@ -149,7 +149,7 @@
       "id": "rule.6",
       "category": "Bloodline",
       "name": "Divine inheritance",
-      "effect": "BLD shares creation budget; no ordinary growth cap after creation. Bloodtheft and investiture can change BLD; no ordinary DP advancement. Blood powers are supernatural talents, purchased individually with DP, restricted by derivation and BLD. Draft tiers: Minor 1/5 DP, Major 10/10 DP, Great 20/20 DP. Only Great may directly confer tactical rules.",
+      "effect": "BLD shares creation budget; no ordinary growth cap after creation. Bloodtheft and investiture can change BLD; no ordinary DP advancement. Blood powers are supernatural talents, purchased individually with DP, restricted by derivation and BLD. Draft tiers: Minor 1/5 DP, Major 10/10 DP, Great 20/20 DP. Major and Great powers may confer individually specified tactical rules where appropriate. Minor powers normally remain personal; exceptions require explicit mapping. Identical special rules do not stack.",
       "status": "working",
       "chapter": "blood"
     },
@@ -10389,7 +10389,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Protection against fear; stronger tiers extend protection to allies.",
+      "effect": "Minor: +5 to personal fear resistance. Major: personal immunity to ordinary and supernatural fear; Fearless in tactical combat. Great: extends Major protection to willing nearby allies within 3 inches in tactical combat and within the immediate group in personal scenes.",
       "chapter": "blood",
       "derivations": [
         "Anduiras"
@@ -10397,7 +10397,26 @@
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Major": [
+          {
+            "rule": "Fearless",
+            "scope": "self"
+          }
+        ],
+        "Great": [
+          {
+            "rule": "Fearless",
+            "scope": "self"
+          },
+          {
+            "rule": "Fearless",
+            "scope": "friendly models within 3 inches"
+          }
+        ]
+      },
+      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
     },
     {
       "id": "blood.detect-lie",
@@ -10652,7 +10671,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Supernatural healing and progressively broader remedies.",
+      "effect": "Minor: once daily touch one living injured target, granting +5 magical care on its next scheduled recovery check. Major: +10 instead. Great: +10 care or, once per battle, restore one lost Wound to one living adjacent model during the healer's activation instead of moving or casting. No resurrection, extra Wounds, repeated immediate survival checks or removal of permanent scars. The tactical use consumes the same daily use.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10662,7 +10681,16 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Great": [
+          {
+            "rule": "Healing (adapted)",
+            "scope": "one adjacent living model, once daily instead of movement or casting"
+          }
+        ]
+      },
+      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
     },
     {
       "id": "blood.heightened-ability",
@@ -10671,7 +10699,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Exceptional ancestral aptitude, specific to derivation.",
+      "effect": "Minor: +1 contextual aptitude for personal checks using the derivation's ancestral attribute: Anduiras STR, Azrai INT, Basaia INT, Brenna DEX, Reynir CON, Vorynn INT. Apply +1 to relevant personal check targets only, not permanent attributes, mortality or tactical profile. GM determines whether the attribute is actually used.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10684,7 +10712,9 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {},
+      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
     },
     {
       "id": "blood.iron-will",
@@ -10693,7 +10723,7 @@
         "Minor"
       ],
       "status": "draft",
-      "effect": "Supernatural endurance and mental resistance.",
+      "effect": "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10703,7 +10733,9 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {},
+      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
     },
     {
       "id": "blood.persuasion",
@@ -10760,7 +10792,7 @@
         "Major"
       ],
       "status": "draft",
-      "effect": "Supernatural ward against hostile influence.",
+      "effect": "Major: +5 personal resistance against hostile supernatural domination by malevolent beings; in combat gain Resistant to Magic only against powers from GM-designated eligible supernatural enemies. No duplicate resistance die from an identical rule.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10773,7 +10805,16 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Major": [
+          {
+            "rule": "Resistant to Magic",
+            "scope": "eligible hostile supernatural casters only"
+          }
+        ]
+      },
+      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
     },
     {
       "id": "blood.regeneration",
@@ -10782,7 +10823,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Accelerated natural healing and restoration of damaged tissue.",
+      "effect": "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Permanent limb restoration remains subject to GM adjudication.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10792,7 +10833,16 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "tactical": {
+        "Great": [
+          {
+            "rule": "Regeneration (adapted)",
+            "scope": "self; end of turn, 6+ restores one lost Wound"
+          }
+        ]
+      },
+      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
     },
     {
       "id": "blood.resistance",
@@ -10803,7 +10853,7 @@
         "Great"
       ],
       "status": "draft",
-      "effect": "Derivation-specific resistance to harmful effects.",
+      "effect": "Minor/Major/Great: +2/+5/+10 on personal resistance checks against the derivation-specific hazard. No general damage reduction. Major or Great tactical equivalent is deferred until the exact hazard and native rule are matched.",
       "chapter": "blood",
       "derivations": [
         "Anduiras",
@@ -10817,7 +10867,9 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": true,
+      "tactical": {},
+      "implementation": "Draft Crowns conversion; tactical mappings are profile descriptors, not a complete combat engine."
     },
     {
       "id": "blood.shadow-form",
@@ -17036,7 +17088,7 @@
           "title": "2. Acquiring powers",
           "paragraphs": [
             "Purchase each power individually using DP. Meet both its tier's minimum BLD and its derivation restrictions. A power family can have only one active tier. Great powers require a recorded gameplay milestone and are not available to starting players.",
-            "Blood abilities are separate from Arts and spells. Minor and Major powers do not directly modify MESBG combat; Great powers may have tactical effects if specifically defined. Their narrative and strategic applications are otherwise governed by the relevant rules.",
+            "Blood abilities are separate from Arts and spells. Major and Great powers may confer tactical effects where explicitly mapped. Minor powers normally remain personal; any exception must be individually specified. Their narrative and strategic applications are otherwise governed by the relevant rules.",
             "The original Birthright random acquisition system is replaced by our DP system. The reference lists original core abilities and our adopted Long Life rule. Detailed personal effects are given below; remaining powers are scope descriptions until their resolution rules are completed."
           ],
           "tables": [
@@ -17126,7 +17178,7 @@
                   "Courage",
                   "Minor / Major / Great",
                   "Anduiras",
-                  "Protection against fear; stronger tiers extend protection to allies."
+                  "Minor: +5 to personal fear resistance. Major: personal immunity to ordinary and supernatural fear; Fearless in tactical combat. Great: extends Major protection to willing nearby allies within 3 inches in tactical combat and within the immediate group in personal scenes."
                 ],
                 [
                   "Detect Lie",
@@ -17180,19 +17232,19 @@
                   "Healing",
                   "Minor / Major / Great",
                   "Anduiras, Basaia, Reynir",
-                  "Supernatural healing and progressively broader remedies."
+                  "Minor: once daily touch one living injured target, granting +5 magical care on its next scheduled recovery check. Major: +10 instead. Great: +10 care or, once per battle, restore one lost Wound to one living adjacent model during the healer's activation instead of moving or casting. No resurrection, extra Wounds, repeated immediate survival checks or removal of permanent scars. The tactical use consumes the same daily use."
                 ],
                 [
                   "Heightened Ability",
                   "Minor",
                   "Anduiras, Azrai, Basaia, Brenna, Reynir, Vorynn",
-                  "Exceptional ancestral aptitude, specific to derivation."
+                  "Minor: +1 contextual aptitude for personal checks using the derivation's ancestral attribute: Anduiras STR, Azrai INT, Basaia INT, Brenna DEX, Reynir CON, Vorynn INT. Apply +1 to relevant personal check targets only, not permanent attributes, mortality or tactical profile. GM determines whether the attribute is actually used."
                 ],
                 [
                   "Iron Will",
                   "Minor",
                   "Anduiras, Azrai, Reynir",
-                  "Supernatural endurance and mental resistance."
+                  "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality."
                 ],
                 [
                   "Persuasion",
@@ -17210,19 +17262,19 @@
                   "Protection from Evil",
                   "Major",
                   "Anduiras, Basaia, Brenna, Masela, Reynir, Vorynn",
-                  "Supernatural ward against hostile influence."
+                  "Major: +5 personal resistance against hostile supernatural domination by malevolent beings; in combat gain Resistant to Magic only against powers from GM-designated eligible supernatural enemies. No duplicate resistance die from an identical rule."
                 ],
                 [
                   "Regeneration",
                   "Great",
                   "Anduiras, Reynir, Azrai",
-                  "Accelerated natural healing and restoration of damaged tissue."
+                  "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Permanent limb restoration remains subject to GM adjudication."
                 ],
                 [
                   "Resistance",
                   "Minor / Major / Great",
                   "All",
-                  "Derivation-specific resistance to harmful effects."
+                  "Minor/Major/Great: +2/+5/+10 on personal resistance checks against the derivation-specific hazard. No general damage reduction. Major or Great tactical equivalent is deferred until the exact hazard and native rule are matched."
                 ],
                 [
                   "Shadow Form",
@@ -17418,6 +17470,51 @@
               "Progression and succession",
               "progression"
             ]
+          ]
+        },
+        {
+          "title": "Physical enhancement, protection and recovery",
+          "paragraphs": [
+            "Use the following Crowns adaptations only in their specified scope. Fearless and Resistant to Magic are MESBG rule references; the restricted aura, healing and regeneration procedures are custom adaptations. Identical effects do not stack. Personal care modifiers use the existing maximum of medical or magical care, not their sum.",
+            "Resistance's exact derivation-specific hazards and tactical effects remain pending. Heightened Ability's contextual attribute assignments are provisional. A blood power never grants additional personal Will or bypasses the injury or mortality procedures."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Power",
+                "Effect"
+              ],
+              "rows": [
+                [
+                  "Heightened Ability",
+                  "Minor: +1 contextual aptitude for personal checks using the derivation's ancestral attribute: Anduiras STR, Azrai INT, Basaia INT, Brenna DEX, Reynir CON, Vorynn INT. Apply +1 to relevant personal check targets only, not permanent attributes, mortality or tactical profile. GM determines whether the attribute is actually used."
+                ],
+                [
+                  "Iron Will",
+                  "Minor: +5 to personal Discipline checks resisting coercion, fear or supernatural mental influence; not general concentration, Will reserves or mortality."
+                ],
+                [
+                  "Courage",
+                  "Minor: +5 to personal fear resistance. Major: personal immunity to ordinary and supernatural fear; Fearless in tactical combat. Great: extends Major protection to willing nearby allies within 3 inches in tactical combat and within the immediate group in personal scenes."
+                ],
+                [
+                  "Healing",
+                  "Minor: once daily touch one living injured target, granting +5 magical care on its next scheduled recovery check. Major: +10 instead. Great: +10 care or, once per battle, restore one lost Wound to one living adjacent model during the healer's activation instead of moving or casting. No resurrection, extra Wounds, repeated immediate survival checks or removal of permanent scars. The tactical use consumes the same daily use."
+                ],
+                [
+                  "Protection from Evil",
+                  "Major: +5 personal resistance against hostile supernatural domination by malevolent beings; in combat gain Resistant to Magic only against powers from GM-designated eligible supernatural enemies. No duplicate resistance die from an identical rule."
+                ],
+                [
+                  "Resistance",
+                  "Minor/Major/Great: +2/+5/+10 on personal resistance checks against the derivation-specific hazard. No general damage reduction. Major or Great tactical equivalent is deferred until the exact hazard and native rule are matched."
+                ],
+                [
+                  "Regeneration",
+                  "Great: +5 magical care on scheduled personal injury recovery for self. In tactical combat, at end of turn if alive and below starting Wounds, roll D6; on 6 restore one lost Wound. No resurrection or restoration above starting Wounds. Permanent limb restoration remains subject to GM adjudication."
+                ]
+              ]
+            }
           ]
         }
       ]
