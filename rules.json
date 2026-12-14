@@ -1,5 +1,5 @@
 {
-  "version": "0.2.50",
+  "version": "0.2.51",
   "rules": [
     {
       "id": "creation.guide",
@@ -14150,5 +14150,503 @@
       },
       "magic": "priest"
     }
-  ]
+  ],
+  "rulebook": {
+    "creation": {
+      "intro": "Create a character suited to your troupe and the stories you wish to tell in Cerilia. Follow these ten steps in order. Development Points (DP) buy innate potential and learned capabilities; personality, possessions and social circumstances are established separately.",
+      "sections": [
+        {
+          "title": "1. Choose your character",
+          "paragraphs": [
+            "A troupe consists of main characters, companions and grogs. Your main character is a principal protagonist; companions bring specialist skills and alternative perspectives, while grogs are the retainers, soldiers and servants who support the troupe. All use the same rules.",
+            "Choose any playable race and adult starting age. Older characters have more experience but may suffer ageing penalties. There is no universal maximum starting age or total DP limit. Decide your character's name, homeland, culture, profession, religion, household and social standing with the GM."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Troupe role",
+                "DP per adult year"
+              ],
+              "rows": [
+                [
+                  "Grog",
+                  5
+                ],
+                [
+                  "Companion",
+                  6
+                ],
+                [
+                  "Main character",
+                  7
+                ]
+              ]
+            },
+            {
+              "headers": [
+                "Race",
+                "Maturity (years)",
+                "DP at maturity"
+              ],
+              "rows": [
+                [
+                  "Human, half-elf, halfling",
+                  18,
+                  125
+                ],
+                [
+                  "Orc",
+                  12,
+                  125
+                ],
+                [
+                  "Dwarf",
+                  30,
+                  125
+                ],
+                [
+                  "Sidhelien (elf)",
+                  6,
+                  100
+                ]
+              ]
+            }
+          ],
+          "formula": "Starting DP = maturity allowance + (starting age − maturity age) × annual DP rate.",
+          "example": "A human main character aged 28 receives 125 + 10 × 7 = 195 DP."
+        },
+        {
+          "title": "2. Buy innate attributes",
+          "paragraphs": [
+            "Your attributes describe natural potential, rather than learned expertise. Rate Strength (STR), Dexterity (DEX), Constitution (CON), Intelligence (INT) and Appearance (APP) from 6 to 20. Constitution represents physical and mental durability. Bloodline (BLD) measures inherited divine essence.",
+            "The total cost of these six attributes may not exceed 100 DP. This is part of your starting allowance, not an additional grant. Any unused foundation allowance may be spent on learned capabilities. Ordinary innate attributes cannot be increased by training after creation."
+          ],
+          "formula": "C(n) = floor[n(n + 1)/10]. An ordinary attribute costs C(n) − C(6); Bloodline costs C(n).",
+          "tables": [
+            {
+              "headers": [
+                "Rating",
+                "Ordinary attribute cost",
+                "Skill or BLD cost"
+              ],
+              "rows": [
+                [
+                  6,
+                  0,
+                  4
+                ],
+                [
+                  8,
+                  3,
+                  7
+                ],
+                [
+                  10,
+                  7,
+                  11
+                ],
+                [
+                  12,
+                  11,
+                  15
+                ],
+                [
+                  14,
+                  17,
+                  21
+                ],
+                [
+                  16,
+                  23,
+                  27
+                ],
+                [
+                  18,
+                  30,
+                  34
+                ],
+                [
+                  20,
+                  38,
+                  42
+                ]
+              ]
+            }
+          ],
+          "example": "STR 14 costs 21 − 4 = 17 DP. BLD 10 costs 11 DP."
+        },
+        {
+          "title": "3. Choose your bloodline",
+          "paragraphs": [
+            "You may play a blooded or unblooded character regardless of troupe role. An unblooded character has BLD 0 and no derivation or blood powers. A blooded character chooses a divine derivation appropriate to their ancestry: Anduiras, Azrai, Basaïa, Brenna, Masela, Reynir or Vorynn.",
+            "Purchase blood powers separately from the remaining total DP. Select only one tier of each power, and meet its derivation requirement. Where eligibility is uncertain, seek GM approval. Bloodline does not grant free powers. Great powers require a gameplay milestone and cannot be purchased at creation."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Power tier",
+                "Minimum BLD",
+                "DP cost",
+                "At creation"
+              ],
+              "rows": [
+                [
+                  "Minor",
+                  1,
+                  5,
+                  "Yes"
+                ],
+                [
+                  "Major",
+                  10,
+                  10,
+                  "Yes"
+                ],
+                [
+                  "Great",
+                  20,
+                  20,
+                  "No"
+                ]
+              ]
+            }
+          ],
+          "links": [
+            [
+              "Bloodline and blood powers",
+              "blood"
+            ]
+          ]
+        },
+        {
+          "title": "4. Choose Virtues and Flaws",
+          "paragraphs": [
+            "Virtues and Flaws represent unusual innate aptitudes and weaknesses. Select priced entries from the catalogue, specifying the relevant skill or attribute where required. Add their signed DP costs to your expenditure. Identical targets cannot be duplicated; the strongest applicable positive and negative contextual modifiers combine. Legendary Affinity requires an earned milestone. Attribute Virtues and Flaws cannot modify BLD."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Virtue or Flaw",
+                "DP",
+                "Effect"
+              ],
+              "rows": [
+                [
+                  "Affinity",
+                  3,
+                  "+2 aptitude for one skill ceiling"
+                ],
+                [
+                  "Puissant",
+                  3,
+                  "+2 roleplaying check for one skill"
+                ],
+                [
+                  "Great Attribute",
+                  6,
+                  "+1 effective ordinary attribute"
+                ],
+                [
+                  "Magical Prodigy",
+                  3,
+                  "+2 aptitude for Art ceilings"
+                ],
+                [
+                  "Deficient Aptitude",
+                  -3,
+                  "−2 aptitude for one skill ceiling"
+                ],
+                [
+                  "Weak Attribute",
+                  -6,
+                  "−1 effective ordinary attribute"
+                ]
+              ]
+            }
+          ],
+          "links": [
+            [
+              "Talents, Virtues and Flaws",
+              "talents"
+            ]
+          ]
+        },
+        {
+          "title": "5. Purchase skills and talents",
+          "paragraphs": [
+            "Buy learned skill ratings using C(n). To improve a rating later, pay the difference between the old and new costs. Your learned skill normally cannot exceed the highest eligible innate attribute plus five, including applicable aptitude modifiers. Where a skill lists several alternative attributes, use the highest, not their sum.",
+            "Your effective skill is the lesser of your learned rating and the ceiling calculated from your current effective attributes. Ageing and conditions may reduce effectiveness without erasing learned experience.",
+            "Buy talents at their listed DP cost and satisfy their prerequisites. Exceptional talents require a recorded gameplay milestone and cannot be justified solely by backstory. Starting Fight may not exceed 5, and starting Shoot may not be better than 3+. Starting Fate 1 requires GM-approved background."
+          ],
+          "example": "A character with eligible innate attribute 14 can learn a skill up to 19. If ageing reduces the effective attribute to 11, the effective skill cannot exceed 16.",
+          "links": [
+            [
+              "Skills",
+              "skills"
+            ],
+            [
+              "Talents, Virtues and Flaws",
+              "talents"
+            ]
+          ]
+        },
+        {
+          "title": "6. Learn magic",
+          "paragraphs": [
+            "An unblooded arcane caster is a magician; a blooded arcane caster is a mage. Both may learn the same personal spells, including spells used in MESBG-scale combat. Bloodline does not improve personal spellcasting by itself. Only mages may learn battlefield-scale arcane rituals or realm spells; realm casting requires access to appropriate source holdings and other prerequisites.",
+            "Priests require ordination and a recognised deity. Their personal spells are granted according to deity permissions; bloodline and temple access are required for divine realm magic. Sidhelien priests require a GM-approved setting exception.",
+            "Purchase magical skills and Arts using the ordinary DP cost formula. Arcane spells have individual DP costs; permitted divine spells require the relevant Arts but no separate spell purchase. Magical reserve talents are purchased separately. Spell knowledge and Arts do not automatically grant ritual or realm spell access."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Arcane path",
+                "Personal magic",
+                "Army rituals",
+                "Realm spells"
+              ],
+              "rows": [
+                [
+                  "Magician",
+                  "Yes",
+                  "No",
+                  "No"
+                ],
+                [
+                  "Mage",
+                  "Yes",
+                  "Eligible",
+                  "Eligible with sources"
+                ]
+              ]
+            }
+          ],
+          "links": [
+            [
+              "Magic and spell acquisition",
+              "magic"
+            ],
+            [
+              "Army-level magic",
+              "war-magic"
+            ],
+            [
+              "Realm spells",
+              "realm-magic"
+            ]
+          ]
+        },
+        {
+          "title": "7. Establish personality",
+          "paragraphs": [
+            "Traits describe opposing aspects of personality. Start each pair at 10/10; the two ratings always total 20. Martial upbringing sets Valorous to 15. Practising religious characters may raise their three faith-associated Traits to at least 13. You may then choose one defining Trait at 16 and distribute up to six additional points among other pairs, increasing a chosen Trait and reducing its opposite. No other Trait may be raised above 15, and neither side of the defining pair receives these additional points.",
+            "Passions express commitments rather than skills. Choose up to one for a grog, two for a companion or three for a main character, each rated 6–15. Name the subject of directed Passions, such as Loyalty (Household) or Love (Family). Traits and Passions cost no DP and develop through play."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Trait",
+                "Opposite"
+              ],
+              "rows": [
+                [
+                  "Chaste",
+                  "Lustful"
+                ],
+                [
+                  "Energetic",
+                  "Lazy"
+                ],
+                [
+                  "Forgiving",
+                  "Vengeful"
+                ],
+                [
+                  "Generous",
+                  "Selfish"
+                ],
+                [
+                  "Honest",
+                  "Deceitful"
+                ],
+                [
+                  "Just",
+                  "Arbitrary"
+                ],
+                [
+                  "Merciful",
+                  "Cruel"
+                ],
+                [
+                  "Modest",
+                  "Proud"
+                ],
+                [
+                  "Pious",
+                  "Worldly"
+                ],
+                [
+                  "Prudent",
+                  "Reckless"
+                ],
+                [
+                  "Temperate",
+                  "Indulgent"
+                ],
+                [
+                  "Trusting",
+                  "Suspicious"
+                ],
+                [
+                  "Valorous",
+                  "Cowardly"
+                ]
+              ]
+            },
+            {
+              "headers": [
+                "Deity",
+                "Associated Traits"
+              ],
+              "rows": [
+                [
+                  "Haelyn",
+                  "Just, Honest, Valorous"
+                ],
+                [
+                  "Nesirie",
+                  "Merciful, Forgiving, Generous"
+                ],
+                [
+                  "Cuiraécen",
+                  "Valorous, Energetic, Reckless"
+                ],
+                [
+                  "Avani",
+                  "Prudent, Temperate, Just"
+                ],
+                [
+                  "Erik",
+                  "Temperate, Prudent, Modest"
+                ],
+                [
+                  "Sera",
+                  "Worldly, Energetic, Prudent"
+                ],
+                [
+                  "Ruornil",
+                  "Prudent, Pious, Suspicious"
+                ],
+                [
+                  "Laerme",
+                  "Lustful, Generous, Forgiving"
+                ],
+                [
+                  "Eloéle",
+                  "Deceitful, Suspicious, Prudent"
+                ],
+                [
+                  "Belinik",
+                  "Cruel, Vengeful, Valorous"
+                ],
+                [
+                  "Kriesha",
+                  "Cruel, Suspicious, Temperate"
+                ]
+              ]
+            }
+          ],
+          "example": "A knight with martial upbringing starts Valorous 15 / Cowardly 5. Choosing Honest as a defining Trait sets Honest 16 / Deceitful 4. Passions include Love, Loyalty, Devotion, Honour, Hate, Fear, Ambition and Hospitality."
+        },
+        {
+          "title": "8. Agree starting possessions",
+          "paragraphs": [
+            "With the GM, select equipment and personal cash appropriate to your profession, wealth and history. Possessions cost no DP. Grogs normally receive professional equipment from their household; companions and main characters normally own their equipment unless it is explicitly issued. Record the owner of issued items. Extraordinary artefacts require specific GM approval.",
+            "Record personal cash in silver pieces. Household property and domain treasuries are separate from personal assets; a regent does not automatically own the domain treasury. Gold Bar conversion is handled in the realm economy rules."
+          ],
+          "example": "A household infantryman may be issued a sword, mail and shield. The equipment belongs to the household, not the soldier.",
+          "links": [
+            [
+              "Equipment",
+              "equipment"
+            ]
+          ]
+        },
+        {
+          "title": "9. Calculate effective statistics",
+          "paragraphs": [
+            "Use the racial age curve to adjust ordinary attributes at your biological age. Human, half-elf and halfling decline begins at 40, orc at 28, dwarf at 55 and Sidhelien at 40. Chronological adult years determine background DP, while biological age determines ageing modifiers. Long Life requires an approved manifestation history.",
+            "Recalculate effective skill ratings, active talents and the tactical profile after applying age and aptitude modifiers. A renewed Sidhelien retains identity and innate foundation but loses acquired skills, Arts, spells and learned talents; use the renewal rules rather than generating a fresh lifetime of background DP."
+          ],
+          "links": [
+            [
+              "Progression, ageing and succession",
+              "progression"
+            ],
+            [
+              "MESBG tactical profiles",
+              "profiles"
+            ]
+          ]
+        },
+        {
+          "title": "10. Finalise your character",
+          "paragraphs": [
+            "Confirm that all purchased capabilities meet their prerequisites and that total expenditure fits the starting allowance. Record your attributes, learned and effective skills, talents, blood powers, Arts and spells, Traits, Passions, possessions, cash and any GM approvals. Record your starting age, troupe role, original allowance and actual DP spent.",
+            "Once play begins, add only DP earned through campaign activities. Do not grant another automatic background award each year. A promoted NPC instead begins with actual purchased DP; unused historical allowance is discarded."
+          ],
+          "links": [
+            [
+              "Character laboratory and editable examples",
+              "lab"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Human household infantryman",
+          24,
+          "grog",
+          120,
+          155
+        ],
+        [
+          "Dwarven veteran",
+          48,
+          "grog",
+          161,
+          215
+        ],
+        [
+          "Halfling scout",
+          30,
+          "companion",
+          171,
+          197
+        ],
+        [
+          "Elven magician",
+          28,
+          "companion",
+          192,
+          232
+        ],
+        [
+          "Human blooded knight",
+          30,
+          "main",
+          182,
+          209
+        ],
+        [
+          "Half-elven priest",
+          30,
+          "main",
+          185,
+          209
+        ]
+      ]
+    }
+  }
 }
