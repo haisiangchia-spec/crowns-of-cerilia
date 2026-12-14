@@ -1,5 +1,5 @@
 {
-  "version": "0.2.73",
+  "version": "0.2.74",
   "rules": [
     {
       "id": "creation.guide",
@@ -7560,6 +7560,30 @@
       "effect": "For pursuits, negotiations or other sustained opposition, declare stakes, interval, victory threshold (default 3 wins) and maximum rounds (default 5). Each interval use the ordinary opposed D20 procedure. Winner gains one point, ties and mutual failure gain none; individual fumbles cause complications. First to threshold wins; at deadline higher score wins, equal score preserves status quo. Critical superiority already counts in the opposed roll; no extra point. Stop on completion or when circumstances end the contest.",
       "chapter": "roleplay",
       "category": "Core resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.social-encounters",
+      "name": "Social encounters",
+      "effect": "Declare a concrete request, approach, stakes, feasibility and willingness before rolling. Routine mutually acceptable requests need no check. If uncertain but open, use one ordinary skill check; reluctant targets use an opposed check. Refused or impossible requests cannot be forced by an ordinary social skill. Critical success may improve terms within the agreed stakes, success obtains the declared feasible outcome, failure leaves it unresolved or refused, and fumble introduces a relevant complication. A roll never compels affection, violates a player's agency or automatically rewrites Traits, Passions or oaths. Intimidation requires credible leverage; deception changes beliefs only within plausible evidence; Folk Ken and Intrigue reveal clues rather than guaranteed truth. Use extended contests only for genuinely sustained negotiations.",
+      "chapter": "roleplay",
+      "category": "Social resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.social-ties",
+      "name": "Social ties and consequences",
+      "effect": "Record directed attitude separately from Traits and Passions: hostile −2, wary −1, neutral 0, friendly +1, devoted +2. Only GM-approved consequential events change it by at most one step, once per distinct event. A successful social roll alone grants no automatic change. Attitude may inform willingness and circumstances, but never adds an automatic bonus on top of the same situational advantage. Record promises, debts, secrets and obligations separately. A marriage, oath or new Passion requires narrative establishment and relevant consent or GM adjudication.",
+      "chapter": "roleplay",
+      "category": "Social resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.social-domain",
+      "name": "Social outcomes and domain actions",
+      "effect": "A personal encounter may establish access, information, an agreement in principle or a concrete advantage for a later domain action. It does not spend or replace a domain action, transfer holdings, create regency, bypass costs or guarantee success. Apply any GM-approved relevant advantage once under the receiving domain procedure; no automatic numerical modifier or double counting.",
+      "chapter": "roleplay",
+      "category": "Social resolution",
       "status": "working"
     }
   ],
@@ -18551,6 +18575,100 @@
           "title": "8. Extended opposed contests",
           "paragraphs": [
             "For pursuits, negotiations or other sustained opposition, declare stakes, interval, victory threshold (default 3 wins) and maximum rounds (default 5). Each interval use the ordinary opposed D20 procedure. Winner gains one point, ties and mutual failure gain none; individual fumbles cause complications. First to threshold wins; at deadline higher score wins, equal score preserves status quo. Critical superiority already counts in the opposed roll; no extra point. Stop on completion or when circumstances end the contest."
+          ]
+        },
+        {
+          "title": "9. Social encounters",
+          "paragraphs": [
+            "Declare a concrete request, approach, stakes, feasibility and willingness before rolling. Routine mutually acceptable requests need no check. If uncertain but open, use one ordinary skill check; reluctant targets use an opposed check. Refused or impossible requests cannot be forced by an ordinary social skill. Critical success may improve terms within the agreed stakes, success obtains the declared feasible outcome, failure leaves it unresolved or refused, and fumble introduces a relevant complication. A roll never compels affection, violates a player's agency or automatically rewrites Traits, Passions or oaths. Intimidation requires credible leverage; deception changes beliefs only within plausible evidence; Folk Ken and Intrigue reveal clues rather than guaranteed truth. Use extended contests only for genuinely sustained negotiations."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Approach",
+                "Typical opposition"
+              ],
+              "rows": [
+                [
+                  "Courtesy",
+                  "Courtesy or Folk Ken"
+                ],
+                [
+                  "Diplomacy",
+                  "Diplomacy, Intrigue or Discipline"
+                ],
+                [
+                  "Orate",
+                  "Discipline or Orate"
+                ],
+                [
+                  "Intrigue",
+                  "Intrigue or Folk Ken"
+                ],
+                [
+                  "Deception",
+                  "Folk Ken or Awareness"
+                ],
+                [
+                  "Intimidation",
+                  "Discipline"
+                ],
+                [
+                  "Leadership",
+                  "Discipline or Leadership"
+                ],
+                [
+                  "Romance",
+                  "Folk Ken or Discipline"
+                ],
+                [
+                  "Commerce",
+                  "Commerce or Folk Ken"
+                ],
+                [
+                  "Folk Ken",
+                  "Deception or Intrigue"
+                ]
+              ]
+            }
+          ],
+          "example": "A regent seeks permission to cross a rival lord’s bridge. Agree that the request is feasible but reluctant, then oppose Diplomacy against the lord’s Intrigue. A win secures permission on the declared terms, not ownership of the bridge."
+        },
+        {
+          "title": "10. Relationships and domain consequences",
+          "paragraphs": [
+            "Record directed attitude separately from Traits and Passions: hostile −2, wary −1, neutral 0, friendly +1, devoted +2. Only GM-approved consequential events change it by at most one step, once per distinct event. A successful social roll alone grants no automatic change. Attitude may inform willingness and circumstances, but never adds an automatic bonus on top of the same situational advantage. Record promises, debts, secrets and obligations separately. A marriage, oath or new Passion requires narrative establishment and relevant consent or GM adjudication.",
+            "A personal encounter may establish access, information, an agreement in principle or a concrete advantage for a later domain action. It does not spend or replace a domain action, transfer holdings, create regency, bypass costs or guarantee success. Apply any GM-approved relevant advantage once under the receiving domain procedure; no automatic numerical modifier or double counting."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Attitude",
+                "Rating"
+              ],
+              "rows": [
+                [
+                  "Hostile",
+                  "−2"
+                ],
+                [
+                  "Wary",
+                  "−1"
+                ],
+                [
+                  "Neutral",
+                  "0"
+                ],
+                [
+                  "Friendly",
+                  "+1"
+                ],
+                [
+                  "Devoted",
+                  "+2"
+                ]
+              ]
+            }
           ]
         }
       ]

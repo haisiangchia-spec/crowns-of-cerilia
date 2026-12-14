@@ -592,5 +592,44 @@ function advancePersonalContest(state,a,b){
  return {state:{...state,left,right,used,status:ended?(winner?'completed':'draw'):'active',winner},result,complications:['left','right'].filter(k=>result[k].outcome==='fumble')};
 }
 
-const engine={startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+const socialApproaches=Object.freeze({
+ Courtesy:['Courtesy','Folk Ken'],Diplomacy:['Diplomacy','Intrigue','Discipline'],Orate:['Discipline','Orate'],Intrigue:['Intrigue','Folk Ken'],Deception:['Folk Ken','Awareness'],Intimidation:['Discipline'],Leadership:['Discipline','Leadership'],Romance:['Folk Ken','Discipline'],Commerce:['Commerce','Folk Ken'],'Folk Ken':['Deception','Intrigue']
+});
+function socialEncounter(actor,target,rules,request,options={}){
+ const fail=message=>({ok:false,errors:[message]});
+ if(!request||request.approved!==true||actor.dead||target.dead)return fail('Approved living participants required');
+ if(typeof request.stakes!=='string'||!request.stakes.trim())return fail('Declare stakes before rolling');
+ if(!Object.hasOwn(socialApproaches,request.skill))return fail('Unknown social approach');
+ if(!['open','reluctant','refused'].includes(request.disposition))return fail('Declare willingness');
+ if(request.disposition==='refused'||request.feasible===false)return {ok:true,outcome:'unavailable',agreement:false,relationshipDelta:0};
+ if(request.feasible!==true)return fail('Establish feasible stakes');
+ if(request.disposition==='reluctant'&&!request.opposed)return fail('Reluctant target requires opposition');
+ if(request.opposed&&!socialApproaches[request.skill].includes(request.defenceSkill))return fail('Invalid opposing skill');
+ try{
+ const mods=personalModifier(request.difficulty??'standard',request.circumstances??[]);
+ const left=resolveSkill(actor,rules,request.skill,request.roll,mods.total,options.actor||{});
+ if(left.validationErrors.length)return {ok:false,errors:left.validationErrors};
+ let right=null,winner=null;
+ if(request.opposed){
+ const dm=personalModifier(request.defenceDifficulty??'standard',request.defenceCircumstances??[]);
+ right=resolveSkill(target,rules,request.defenceSkill,request.defenceRoll,dm.total,options.target||{});
+ if(right.validationErrors.length)return {ok:false,errors:right.validationErrors};
+ const contest=opposedD20({rating:left.target,roll:left.roll},{rating:right.target,roll:right.roll});
+ winner=contest.winner;
+ }else if(['success','critical'].includes(left.outcome))winner='left';
+ const success=winner==='left';
+ const outcome=success?(left.outcome==='critical'?'strongSuccess':'success'):left.outcome==='fumble'?'fumble':winner==='right'?'resisted':request.opposed?'unresolved':'failure';
+ const agreement=success&&!['Folk Ken','Intrigue','Deception','Courtesy'].includes(request.skill);
+ return {ok:true,outcome,agreement,left,right,winner,relationshipDelta:0,requiresGMAdjudication:true,complications:[...(left.outcome==='fumble'?['actor']:[]),...(right?.outcome==='fumble'?['target']:[])]};
+ }catch(error){return fail(error.message);}
+}
+function updateSocialTie(tie,event){
+ if(!tie||typeof tie.subject!=='string'||!tie.subject.trim()||!Number.isInteger(tie.attitude)||tie.attitude< -2||tie.attitude>2||!Array.isArray(tie.events))throw Error('Invalid social tie');
+ if(!event||event.approved!==true||typeof event.id!=='string'||!event.id.trim()||typeof event.reason!=='string'||!event.reason.trim()||![-1,0,1].includes(event.delta))throw Error('Approved consequential event required');
+ if(tie.events.some(e=>e.id===event.id))throw Error('Social event already recorded');
+ return {...tie,attitude:Math.max(-2,Math.min(2,tie.attitude+event.delta)),events:[...tie.events,{id:event.id,reason:event.reason,delta:event.delta}]};
+}
+
+const engine={socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);

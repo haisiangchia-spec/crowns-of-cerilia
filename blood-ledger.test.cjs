@@ -86,3 +86,15 @@ contest=E.advancePersonalContest(contest,{rating:10,roll:10},{rating:10,roll:10}
 assert.equal(contest.left,1);assert.equal(contest.right,0);
 contest=E.advancePersonalContest(contest,{rating:10,roll:8},{rating:10,roll:9}).state;assert.equal(contest.status,'draw');
 assert.throws(()=>E.advancePersonalContest(contest,{rating:10,roll:1},{rating:10,roll:1}));
+
+const tie={subject:'lord',attitude:0,events:[]};
+const ev={approved:true,id:'rescue',reason:'Rescued household',delta:1};
+const friendly=E.updateSocialTie(tie,ev);assert.equal(friendly.attitude,1);assert.equal(tie.attitude,0);
+assert.throws(()=>E.updateSocialTie(friendly,ev));
+assert.equal(E.updateSocialTie({...tie,attitude:2},ev).attitude,2);
+assert.equal(E.socialEncounter({}, {}, rules,{approved:true,stakes:'marriage',skill:'Romance',disposition:'refused',feasible:true}).outcome,'unavailable');
+assert.equal(E.socialEncounter({}, {}, rules,{approved:true,stakes:'access',skill:'Diplomacy',disposition:'reluctant',feasible:true}).ok,false);
+const actor={species:'human',age:25,attributes:{STR:10,DEX:10,CON:10,INT:12,APP:12,BLD:0},skills:{Diplomacy:12}};
+const lord={species:'human',age:25,attributes:{STR:10,DEX:10,CON:10,INT:12,APP:12,BLD:0},skills:{Intrigue:12}};
+const social=E.socialEncounter(actor,lord,rules,{approved:true,stakes:'bridge access',skill:'Diplomacy',disposition:'reluctant',feasible:true,opposed:true,defenceSkill:'Intrigue',roll:12,defenceRoll:8});
+assert.equal(social.ok,true,JSON.stringify(social));assert.equal(social.agreement,true);assert.equal(social.relationshipDelta,0);
