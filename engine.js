@@ -930,7 +930,16 @@ function resolveTacticalShot(enc,shooter,target,request){
  if(victim===target&&target.engaged&&die(request.combatInterception.roll)<4)victim=request.combatInterception;
  }
  // Cavalry allocation and exceptional rerolls are deferred; never silently resolve them as infantry.
- if(victim?.mounted)return fail('Mounted target allocation requires separate cavalry resolution');
+ let cavalryPart=null;
+ const sharp=shooter.specialRules?.includes('Sharpshooter')===true;
+ if(request.targetPart==='mount'&&(!sharp||!target.mounted))return fail('Only Sharpshooter may target a mount');
+ if(victim?.mounted){
+ if(!victim.mount?.id||!Number.isInteger(victim.mount.D))return fail('Mounted target profile required');
+ const selected=victim===target?(request.targetPart??'rider'):'rider';
+ if(!['rider','mount'].includes(selected))return fail('Invalid target part');
+ cavalryPart=sharp&&victim===target?selected:die(request.cavalryRoll)>=4?selected:selected==='rider'?'mount':'rider';
+ if(cavalryPart==='mount')victim=victim.mount;
+ }
  let wound=null;
  if(victim){
  const dice=[...(request.woundRolls??[])],amounts=request.woundMight??[],targets=woundTarget(weapon.S,victim.D);
@@ -948,7 +957,7 @@ function resolveTacticalShot(enc,shooter,target,request){
  next={...next,pendingHeroicWounds:[...(next.pendingHeroicWounds??[]),{id,modelId:victim.id,resolved:false}]};
  }
  const updated={...shooter,lastShotEncounter:enc.id,lastShotRound:enc.round,shotsUsed:used+1,...(charge?{chargeThrowEncounter:enc.id,chargeThrowRound:enc.round,chargeThrowTarget:target.id}: {})};
- return {ok:true,encounter:next,shooter:updated,hit,threshold,blocked,victimId:victim?.id??null,wound,pendingWound,chargeContinuation:charge?{targetId:target.id,requiredIfAlive:true,resolveWoundsFirst:true}:null};
+ return {ok:true,encounter:next,shooter:updated,hit,threshold,blocked,cavalryPart,victimId:victim?.id??null,wound,pendingWound,chargeContinuation:charge?{targetId:target.id,requiredIfAlive:true,resolveWoundsFirst:true}:null};
  }catch(error){return fail(error.message);}
 }
 
@@ -987,6 +996,26 @@ function resolveTacticalFate(enc,model,request){
  }catch(error){return {ok:false,error:error.message};}
 }
 
+/* Ordinary horse cavalry; exotic mount traits remain scenario-specific. */
+function tacticalMount(rider,mount){
+ if(!rider.id||!mount.id||rider.id===mount.id||!Number.isFinite(mount.M)||mount.M<=0||!['F','S','D','A','W'].every(k=>Number.isInteger(mount[k])&&mount[k]>=(k==='A'?0:1)&&mount[k]<=10)||!Number.isFinite(rider.M))throw Error('Invalid mounted profile');
+ return {...rider,mounted:true,mount:{...mount,side:rider.side},footMove:rider.M,M:mount.M};
+}
+function tacticalThrownRider(enc,rider,request){
+ try{
+ if(enc.status!=='active'||!rider.mounted||request.approved!==true||!['mountSlain','knockedProne','failedTraversal'].includes(request.cause))throw Error('Approved thrown rider required');
+ const key=JSON.stringify([enc.round,rider.id]);
+ if((enc.thrownRiders??[]).includes(key))throw Error('Already thrown');
+ const forced=request.cause!=='mountSlain';
+ if(forced&&request.might)throw Error('Forced result cannot be modified');
+ const boosted=tacticalBoostDie(enc,rider,forced?1:request.roll,request.might??0);
+ const roll=boosted.roll, wound=roll===1?tacticalWound(3,rider.D,request.woundRolls??[]):null;
+ const {mount,footMove,...rest}=rider;
+ const model={...rest,mounted:false,M:footMove,prone:roll===1,activationLost:roll<6,cannotShoot:roll<6,cannotStrike:roll<6,cannotCast:roll<6,thrownRound:enc.round,thrownEncounter:enc.id};
+ const pending=wound?.wounded?[{id:JSON.stringify([enc.round,'fall',rider.id]),modelId:rider.id,resolved:false}]:[];
+ return {ok:true,model,roll,wound,separatedMount:request.cause==='mountSlain'||mount.A===0?null:{...mount,requiresCourage:true},encounter:{...boosted.encounter,thrownRiders:[...(enc.thrownRiders??[]),key],pendingHeroicWounds:[...(enc.pendingHeroicWounds??[]),...pending]}};
+ }catch(error){return {ok:false,error:error.message};}
+}
 /* Core infantry fights; contact, support eligibility and retreat geometry are GM confirmed. */
 function resolveTacticalFight(enc,models,request){
  const fail=error=>({ok:false,error});
@@ -997,10 +1026,14 @@ function resolveTacticalFight(enc,models,request){
  if(ledger.some(x=>x.id===request.id))throw Error('Fight already resolved');
  const die=n=>Number.isInteger(n)&&n>=1&&n<=6;
  const ids=new Set(models.map(m=>m.id));
- if(ids.size!==models.length||models.some(m=>!m.id||!enc.sides.includes(m.side)||m.removed||m.mounted||ledger.some(x=>x.models.includes(m.id))||!Number.isInteger(m.F)||m.F<1||m.F>10||!Number.isInteger(m.A)||m.A<1||m.A>10))throw Error('Invalid or previously resolved infantry');
+ if(ids.size!==models.length||models.some(m=>!m.id||!enc.sides.includes(m.side)||m.removed||m.mounted&&(!m.mount?.id||!Number.isInteger(m.mount.D))||ledger.some(x=>x.models.includes(m.id))||!Number.isInteger(m.F)||m.F<1||m.F>10||!Number.isInteger(m.A)||m.A<1||m.A>10))throw Error('Invalid or previously resolved infantry');
  const groups=enc.sides.map(side=>models.filter(m=>m.side===side));
  const front=groups.map(g=>g.filter(m=>!m.supports));
  if(front.some(g=>!g.length))throw Error('Both sides need combatants');
+ const chargeBonus=m=>m.mounted&&m.lastMoveEncounter===enc.id&&m.lastMoveRound===enc.round&&m.engagedTargets?.length>0&&m.engagedTargets.every(id=>front[1-enc.sides.indexOf(m.side)].some(t=>t.id===id&&!t.mounted&&!t.chariot&&!t.warBeast))&&front[1-enc.sides.indexOf(m.side)].every(t=>!t.mounted&&!t.chariot&&!t.warBeast)&&!m.difficultTerrain&&!m.transfixed&&!m.barrierCharge;
+ const attacks=m=>m.supports?1:Math.max(m.A,m.mounted?m.mount.A:0)+Number(!!chargeBonus(m));
+ const fightValue=m=>Math.max(m.F,m.mounted?m.mount.F:0);
+ const strength=m=>Math.max(m.S,m.mounted?m.mount.S:0);
  const supported=new Set();
  for(const m of models.filter(m=>m.supports)){
  if(m.supportApproved!==true||m.engaged||!models.some(t=>t.id===m.supports&&t.side===m.side&&!t.supports)||supported.has(m.supports))throw Error('Invalid spear support');
@@ -1010,7 +1043,7 @@ function resolveTacticalFight(enc,models,request){
  const rolls=Object.fromEntries(Object.entries(request.duelRolls??{}).map(([id,dice])=>[id,Array.isArray(dice)?[...dice]:dice]));
  for(const m of models){
  const dice=rolls[m.id];
- if(!Array.isArray(dice)||dice.length!==(m.supports?1:m.A)||!dice.every(die))throw Error('Invalid Duel dice');
+ if(!Array.isArray(dice)||dice.length!==attacks(m)||!dice.every(die))throw Error('Invalid Duel dice');
  }
  const boosts=request.duelMight??[];
  if(!Array.isArray(boosts))throw Error('Invalid Duel Might');
@@ -1020,23 +1053,25 @@ function resolveTacticalFight(enc,models,request){
  const boosted=tacticalBoostDie(heroicEncounter,m,rolls[m.id][b.index],b.amount);
  heroicEncounter=boosted.encounter;rolls[m.id][b.index]=boosted.roll;
  }
- const scores=groups.map(g=>({roll:Math.max(...g.flatMap(m=>rolls[m.id])),fight:Math.max(...g.map(m=>m.F))}));
+ const scores=groups.map(g=>({roll:Math.max(...g.flatMap(m=>rolls[m.id])),fight:Math.max(...g.map(fightValue))}));
  let winner=scores[0].roll>scores[1].roll?0:scores[0].roll<scores[1].roll?1:scores[0].fight>scores[1].fight?0:scores[0].fight<scores[1].fight?1:null;
  if(winner===null){if(!die(request.tieRoll))throw Error('Tie roll required');winner=request.tieRoll<=3?0:1;}
  const losers=front[1-winner], attackers=groups[winner], retreat=request.retreat??{};
  for(const m of losers)if(!['backedAway','trapped'].includes(retreat[m.id]))throw Error('Confirm each losing model retreat');
+ const knockedProne=losers.filter(t=>!t.monster&&t.S<6&&attackers.some(m=>chargeBonus(m)&&m.engagedTargets.includes(t.id))).map(t=>t.id);
  const strikes=request.strikes??[];
  if(!Array.isArray(strikes))throw Error('Invalid Strikes');
  const wounds=new Map(), results=[];
  for(const m of attackers){
  const assigned=strikes.filter(x=>x.attackerId===m.id);
- if(m.prone){if(assigned.length)throw Error('Prone winner cannot strike');continue;}
- const count=m.supports?1:m.A;
+ if(m.prone||m.cannotStrike){if(assigned.length)throw Error('Prone winner cannot strike');continue;}
+ const count=attacks(m);
  if(assigned.length!==count)throw Error('Allocate every Strike');
  for(const a of assigned){
- const target=losers.find(t=>t.id===a.targetId);
+ const opponent=losers.find(t=>t.id===a.targetId||t.mounted&&t.mount.id===a.targetId);
+ const target=opponent?.id===a.targetId?opponent:opponent?.mount;
  if(!target||!Array.isArray(a.woundRolls)||!Number.isInteger(m.S)||!Number.isInteger(target.D))throw Error('Invalid Strike target or profile');
- const n=retreat[target.id]==='trapped'?2:1;
+ const n=retreat[opponent.id]==='trapped'||opponent.prone||knockedProne.includes(opponent.id)?2:1;
  if(a.woundRolls.length!==n)throw Error('Incorrect trapped Strike count');
  if(a.might!==undefined&&(!Array.isArray(a.might)||a.might.length!==n))throw Error('Invalid Strike Might');
  for(const [i,dice] of a.woundRolls.entries()){
@@ -1045,21 +1080,21 @@ function resolveTacticalFight(enc,models,request){
  if(!Array.isArray(amounts)||amounts.length>dice.length)throw Error('Invalid Strike Might dice');
  const adjusted=[...dice];
  for(const [j,amount] of amounts.entries()){
- if(j===1&&adjusted[0]<woundTarget(m.S,target.D)[0])throw Error('Second wound die unavailable');
- if(j>=woundTarget(m.S,target.D).length)throw Error('Unused wound die');
+ if(j===1&&adjusted[0]<woundTarget(strength(m),target.D)[0])throw Error('Second wound die unavailable');
+ if(j>=woundTarget(strength(m),target.D).length)throw Error('Unused wound die');
  const boosted=tacticalBoostDie(heroicEncounter,m,adjusted[j],amount);
  heroicEncounter=boosted.encounter;adjusted[j]=boosted.roll;
  }
- const result=tacticalWound(m.S,target.D,adjusted);
+ const result=tacticalWound(strength(m),target.D,adjusted);
  results.push({attackerId:m.id,targetId:target.id,...result});
  if(result.wounded)wounds.set(target.id,(wounds.get(target.id)??0)+1);
  }
  }
  }
  if(strikes.some(a=>!attackers.some(m=>m.id===a.attackerId)))throw Error('Only winners may strike');
- return {ok:true,winner:enc.sides[winner],scores,retreat,results,pendingWounds:[...wounds].map(([modelId,count])=>({modelId,count})),encounter:{...heroicEncounter,pendingHeroicWounds:[...(enc.pendingHeroicWounds??[]),...[...wounds].flatMap(([modelId,count])=>Array.from({length:count},(_,i)=>({id:JSON.stringify([enc.round,request.id,modelId,i]),modelId,resolved:false})))],fightLedgerRound:enc.round,fightLedger:[...ledger,{id:request.id,models:[...ids]}]}};
+ return {ok:true,winner:enc.sides[winner],scores,retreat,knockedProne,results,pendingWounds:[...wounds].map(([modelId,count])=>({modelId,count})),encounter:{...heroicEncounter,pendingHeroicWounds:[...(enc.pendingHeroicWounds??[]),...[...wounds].flatMap(([modelId,count])=>Array.from({length:count},(_,i)=>({id:JSON.stringify([enc.round,request.id,modelId,i]),modelId,resolved:false})))],fightLedgerRound:enc.round,fightLedger:[...ledger,{id:request.id,models:[...ids]}]}};
  }catch(error){return fail(error.message);}
 }
 
-const engine={tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+const engine={tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
