@@ -39,3 +39,13 @@ assert.equal(E.summonedBloodCreature(summon,air,{day:1,battle:'a',round:2}).Migh
 assert.throws(()=>E.summonedBloodCreature(summon,air,{day:1,battle:'a',round:12}));
 assert.deepEqual(E.expiredSummonIds([summon]),['elemental-1']);
 assert.equal(E.bloodUsageAvailable([{id:'blood.elemental-control:summon',day:1}],'blood.elemental-control:secondary',{day:1},{period:'day',count:1}),true);
+
+const shield={id:'shield-1',kind:'shield',living:false,magical:false};
+const sword={id:'sword-1',kind:'weapon',living:false,magical:false};
+assert.equal(E.decayTarget({mode:'personal',item:shield,volume:0.5}),null);
+assert.ok(E.decayTarget({mode:'personal',item:shield,volume:0.51}));
+assert.ok(E.decayTarget({mode:'tactical',item:{...shield,magical:true},resisted:false}));
+assert.equal(E.applyEquipmentDecay([shield,sword],'shield-1')[0].destroyed,true);
+assert.equal(E.applyEquipmentDecay([shield,sword],'shield-1',true)[0].destroyed,undefined);
+assert.equal(shield.destroyed,undefined);
+assert.throws(()=>E.applyEquipmentDecay([shield,shield],'shield-1'));

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.67",
+  "version": "0.2.68",
   "rules": [
     {
       "id": "creation.guide",
@@ -11419,8 +11419,8 @@
       "tiers": [
         "Great"
       ],
-      "status": "draft",
-      "effect": "Supernatural deterioration of inanimate material.",
+      "status": "working",
+      "effect": "Great, Azrai only. Once daily destroy ordinary nonliving material by touch, up to 0.5 cubic metres (classless conversion). In tactical combat, after winning a Duel, replace all Strikes with an attempt to destroy one ordinary weapon, shield or armour item belonging to an engaged opponent. An eligible target may resist using Will under the normal magical resistance procedure; resistance consumes the daily use. No living targets, magical equipment or automatic structural collapse. Personal and tactical uses share the daily limit. Approximately monthly the GM may adjudicate an involuntary manifestation, independent of voluntary expenditure.",
       "chapter": "blood",
       "derivations": [
         "Azrai"
@@ -11428,7 +11428,46 @@
       "source": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
       "sourceEdition": "AD&D 2e Birthright core rulebook, Table 13 and blood ability descriptions, pp. 22–29",
       "derivationSource": "https://www.scribd.com/document/704250866/DD2-Birthright-Rulebook",
-      "effectPending": true
+      "effectPending": false,
+      "activation": {
+        "Great": {
+          "personal": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "requires": [
+              "touch"
+            ],
+            "payload": {
+              "decay": true
+            }
+          },
+          "tactical": {
+            "limit": {
+              "period": "day",
+              "count": 1
+            },
+            "phase": "afterDuel",
+            "requires": [
+              "wonDuel",
+              "engagedTarget",
+              "forgoAllStrikes"
+            ],
+            "payload": {
+              "decay": true
+            }
+          }
+        }
+      },
+      "tactical": {
+        "Great": [
+          {
+            "rule": "Touch of Decay (adapted)",
+            "scope": "once daily after winning Duel, instead of all Strikes; one ordinary weapon, shield or armour; resistible"
+          }
+        ]
+      }
     },
     {
       "id": "blood.travel",
@@ -18262,6 +18301,13 @@
                 ]
               ]
             }
+          ]
+        },
+        {
+          "title": "Touch of Decay — Great",
+          "paragraphs": [
+            "Great, Azrai only. Once daily destroy ordinary nonliving material by touch, up to 0.5 cubic metres (classless conversion). In tactical combat, after winning a Duel, replace all Strikes with an attempt to destroy one ordinary weapon, shield or armour item belonging to an engaged opponent. An eligible target may resist using Will under the normal magical resistance procedure; resistance consumes the daily use. No living targets, magical equipment or automatic structural collapse. Personal and tactical uses share the daily limit. Approximately monthly the GM may adjudicate an involuntary manifestation, independent of voluntary expenditure.",
+            "Record destruction against the individual equipment instance. Recalculate equipment benefits from remaining usable items; do not subtract Defence twice. If all weapons are lost, use the unarmed rules. The GM determines involuntary manifestations and structural consequences."
           ]
         }
       ]
