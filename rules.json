@@ -1,5 +1,5 @@
 {
-  "version": "0.2.70",
+  "version": "0.2.71",
   "rules": [
     {
       "id": "creation.guide",
@@ -3574,7 +3574,7 @@
       "category": "Character laboratory",
       "name": "Blood power purchase validation",
       "status": "draft",
-      "effect": "Minor 1 BLD/5 DP, Major 10/10, Great 20/20. One tier per family. Verified derivation and tier restrictions are mandatory; GM approval is only for unmapped powers, not known incompatibility. Great powers gameplay-gated. Long Life implemented; other effects and upgrade rules pending."
+      "effect": "Minor 1 BLD/5 DP, Major 10/10, Great 20/20. One tier per family. Upgrade by paying the difference in cumulative DP cost; meet all new tier prerequisites. Great powers gameplay-gated. Preserve expenditure and active effects. Long Life requires approved manifestation history; renewed characters remain subject to their locked foundation."
     },
     {
       "id": "gear.unarmed",
@@ -7505,6 +7505,22 @@
       "name": "Blood ability activation and expenditure",
       "status": "working",
       "effect": "Use one persistent ledger per scion. Daily uses reset on the next campaign day; weekly uses reset on days 1, 8, 15 and so on. Personal and tactical alternatives share expenditure. Validate context before spending. Record battle identity and round separately; temporary tactical effects expire at the specified round or on leaving battle. GM controls campaign time. Apply the returned state to the character after each successful activation. Personal checks and healing use this same ledger; Great Healing is limited to once daily and once per battle for its tactical alternative. Passive Regeneration does not expend a use."
+    },
+    {
+      "id": "roleplay.opposed",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "name": "Opposed checks",
+      "status": "working",
+      "effect": "Both participants roll using the shared D20 resolver. Critical beats ordinary success; success beats failure or fumble. Between ordinary successes the higher adjusted roll wins. Two criticals or equal successful adjusted rolls tie. Two unsuccessful rolls produce no winner; resolve fumble consequences separately. Ties preserve the status quo unless the GM declares a new contest with changed circumstances."
+    },
+    {
+      "id": "roleplay.difficulty",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "name": "Difficulty and circumstances",
+      "status": "working",
+      "effect": "Trivial +10, easy +5, standard 0, hard −5, extreme −10. Roll only when outcome is uncertain and consequential. Circumstances from the same source group use strongest positive and strongest negative; combined circumstance modifier capped ±10. Difficulty is separate. Traits, Passions and other explicitly defined bonuses retain their own restrictions; do not double count a source."
     }
   ],
   "skills": [
@@ -17726,7 +17742,8 @@
           "paragraphs": [
             "Purchase each power individually using DP. Meet both its tier's minimum BLD and its derivation restrictions. A power family can have only one active tier. Great powers require a recorded gameplay milestone and are not available to starting players.",
             "Blood abilities are separate from Arts and spells. Major and Great powers may confer tactical effects where explicitly mapped. Minor powers normally remain personal; any exception must be individually specified. Their narrative and strategic applications are otherwise governed by the relevant rules.",
-            "The original Birthright random acquisition system is replaced by our DP system. The reference lists original core abilities and our adopted Long Life rule. Detailed personal effects are given below; remaining powers are scope descriptions until their resolution rules are completed."
+            "The original Birthright random acquisition system is replaced by our DP system. The reference lists original core abilities and our adopted Long Life rule. Detailed personal effects are given below; remaining powers are scope descriptions until their resolution rules are completed.",
+            "Upgrade a power by paying only the difference between the old and new cumulative costs. Minor to Major costs 5 DP, Major to Great 10 DP, Minor to Great 15 DP. Meet the new tier's BLD, derivation and milestone requirements. No refund, duplicate lower-tier benefit or reset of spent uses. Long Life and renewed elves require their special progression procedures."
           ],
           "tables": [
             {
@@ -18410,6 +18427,61 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "roleplay": {
+      "intro": "Use one Pendragon-derived D20 system for personal actions outside tactical combat.",
+      "sections": [
+        {
+          "title": "1. When to roll",
+          "paragraphs": [
+            "Roll only when failure matters and the outcome is uncertain. The GM identifies the skill, stakes and difficulty before the roll. Routine actions succeed without a roll. Impossible actions cannot be attempted without changing circumstances. Use the common D20 resolver for all checks.",
+            "Use modified target including situational modifiers. Target 1–19: roll below success, equal critical, natural 20 fumble. Target >=20: add excess above 20 to die, cap adjusted roll at 20; 20 critical, otherwise success. Target <=0: no success, natural 20 fumble, all other rolls failure. Maximum fumble probability 5% per D20 check regardless of negative target. Shared resolver used for recovery and mortality; other RPG checks should call it. Annual experience improvement is separate."
+          ]
+        },
+        {
+          "title": "2. Difficulty and circumstances",
+          "paragraphs": [
+            "Trivial +10, easy +5, standard 0, hard −5, extreme −10. Roll only when outcome is uncertain and consequential. Circumstances from the same source group use strongest positive and strongest negative; combined circumstance modifier capped ±10. Difficulty is separate. Traits, Passions and other explicitly defined bonuses retain their own restrictions; do not double count a source."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Difficulty",
+                "Modifier"
+              ],
+              "rows": [
+                [
+                  "Trivial",
+                  "+10"
+                ],
+                [
+                  "Easy",
+                  "+5"
+                ],
+                [
+                  "Standard",
+                  "0"
+                ],
+                [
+                  "Hard",
+                  "−5"
+                ],
+                [
+                  "Extreme",
+                  "−10"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "3. Opposed checks",
+          "paragraphs": [
+            "Both participants roll using the shared D20 resolver. Critical beats ordinary success; success beats failure or fumble. Between ordinary successes the higher adjusted roll wins. Two criticals or equal successful adjusted rolls tie. Two unsuccessful rolls produce no winner; resolve fumble consequences separately. Ties preserve the status quo unless the GM declares a new contest with changed circumstances."
+          ],
+          "example": "A character with Stealth 14 rolls 12; a guard with Awareness 15 rolls 9. Both succeed, but the higher successful roll wins. If the guard rolled 15, the critical would beat the intruder's success."
         }
       ]
     }

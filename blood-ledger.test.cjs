@@ -57,3 +57,11 @@ assert.equal(rules.blood.find(b=>b.id==='blood.courage').tactical.Minor[0].rule,
 assert.throws(()=>E.summonedBloodCreature(summon,{...air,A:3},{day:1,battle:'a',round:2}));
 assert.equal(E.summonedBloodCreature(summon,{...air,Will:5,Fate:2},{day:1,battle:'a',round:2}).Will,0);
 assert.equal(rules.blood.find(b=>b.id==='blood.fear').activation.Major.tactical.additionalLimits[0].count,2);
+
+assert.equal(E.opposedD20({rating:14,roll:12},{rating:15,roll:9}).winner,'left');
+assert.equal(E.opposedD20({rating:14,roll:12},{rating:15,roll:15}).winner,'right');
+assert.equal(E.opposedD20({rating:14,roll:14},{rating:15,roll:15}).outcome,'tie');
+assert.equal(E.opposedD20({rating:0,roll:1},{rating:0,roll:20}).outcome,'bothFailed');
+assert.equal(E.personalModifier('hard',[{group:'weather',value:-3},{group:'weather',value:-5},{group:'equipment',value:2}]).total,-8);
+assert.equal(E.personalModifier('standard',[{group:'a',value:10},{group:'b',value:10}]).total,10);
+assert.equal(E.upgradeBloodPower({dead:true},rules,{approved:true},{phase:'developedPlayer'}).ok,false);

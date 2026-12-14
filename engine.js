@@ -77,7 +77,7 @@ for(const [name,v] of Object.entries(c.skills||{})){let t=skillMap.get(name),n=N
  if(c.mode==='blooded'&&bld===0)errors.push('Blooded mode requires BLD above zero');
  if(inactive.length)warnings.push('Inactive talents: '+inactive.join(', '));if(unresolved.length)warnings.push('Unimplemented prerequisites: '+unresolved.join(', '));
  if(tradition!=='none')warnings.push('Verified spell casting values remain pending');
- if(c.mode==='blooded')warnings.push('Blood power effects and canonical derivation mapping remain pending');
+ if(c.mode==='blooded')warnings.push('Blood powers use approved contextual effects; full tactical execution remains pending');
  const equipment={armour:equipped?(slots.armour?.defence||0):Number(c.armour??0),shield:equipped?!!slots.shield:!!c.shield};if(![0,1,2,3].includes(equipment.armour))errors.push('Armour bonus must be 0–3 (lab proxy)');
  return {age,totalChronologicalAge:age+(c.renewal?.priorYears||0),combatEligible:age>=maturity,biologicalAge:ageHistory.age,species:c.species||'human',specialRules:{blood:bloodTacticalRules(rules,bloodPowers),renewableMight:has('Mighty Hero')?1:0,renewableWill:items.some(x=>x.nativeRule==='Staff of Power')?1:0,artefacts:items.filter(x=>x.nativeRule).map(x=>x.nativeRule),talents:active.filter(x=>['Resistant to Magic','Heroic Resolve','Heroic Challenge','Heroic Channelling','Master Caster','Legendary Caster'].includes(x))},equipment:{items:items.map(x=>x.id),priceSP:equipmentSP,legacy:!equipped},attributes:effective,unflooredAttributes,skills,ceilings,arts,virtues,checkBonus,bloodPowers,active,inactive,unresolved,spells,dp:{foundation:origin,skills:skillDP,arts:artDP,talents:talentDP,spells:spellDP,virtues:virtueDP,bloodPowers:bloodDP,total,budget:canonicalCosting?total:allowance,remaining:canonicalCosting?0:allowance-total,...(canonicalCosting?{backgroundBenchmark:allowance}: {})},profile:{M:6,F:Math.min(fight(equipped?s(slots.melee?.skill||'Brawling'):weapon),options.phase==='npc'&&options.canonical===true?7:creation?5:earned.has('Legendary Fight')&&earned.has('Exceptional Fight')?7:earned.has('Exceptional Fight')?6:5),Sv:equipped&&!slots.ranged?'—':shoot(Math.min(equipped?s(slots.ranged.skill):bow,options.phase==='npc'&&options.canonical===true||!creation&&earned.has('Exceptional Shoot')?30:23)),S:s('Athletics')>=19?4:s('Athletics')>=6?3:2,D:3+equipment.armour+(equipment.shield?1:0),A:has('Supreme Martial Mastery')?3:has('Martial Mastery')?2:1,W:has('Greater Resilience')?3:has('Heroic Resilience')?2:1,C:courage(val)+'+',I:intelligence(Math.max(s('Awareness'),battle,s('Discipline')))+'+',Might:pool('Heroic Initiative'),Will:Math.max(pool('Determination'),magicWill),Fate:pool('Heroic Fortune')},errors,warnings};
 }
@@ -481,5 +481,45 @@ function summonedBloodCreature(effect,profile,clock){
 }
 function expiredSummonIds(expired){return expired.filter(e=>e.kind==='summon'&&e.payload?.entityId).map(e=>e.payload.entityId);}
 
-const engine={decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+const bloodTierCost=Object.freeze({Minor:5,Major:10,Great:20});
+function upgradeBloodPower(record,rules,request,options={}){
+ const fail=message=>({ok:false,errors:[message]});
+ if(record.dead||request.approved!==true||!['developedPlayer','renewedPlayer'].includes(options.phase))return fail('Approved living developed character required');
+ const current=evaluate(record,rules,options);
+ if(current.errors.length)return {ok:false,errors:current.errors};
+ const old=(record.bloodPowers||[]).find(p=>p.id===request.id);
+ const price=bloodTierCost[request.tier],previous=old?bloodTierCost[old.tier]:0;
+ if(!price||price<=previous)return fail('Select a higher available tier');
+ if(current.dp.remaining<price-previous)return fail('Insufficient unspent DP');
+ if(record.renewal)return fail('Renewed foundation is locked; blood upgrades require a separate renewal policy');
+ if(request.id==='blood.long-life')return fail('Long Life upgrades require approved biological age history');
+ const next={...record,bloodPowers:[...(record.bloodPowers||[]).filter(p=>p.id!==request.id),{id:request.id,tier:request.tier}]};
+ const result=evaluate(next,rules,options);
+ if(result.errors.length)return {ok:false,errors:result.errors};
+ return {ok:true,record:next,spentDP:price-previous,remainingDP:result.dp.remaining};
+}
+const personalDifficulty=Object.freeze({trivial:10,easy:5,standard:0,hard:-5,extreme:-10});
+function personalModifier(difficulty='standard',circumstances=[]){
+ if(!Object.hasOwn(personalDifficulty,difficulty)||!Array.isArray(circumstances))throw Error('Invalid difficulty');
+ const groups=new Map();
+ for(const c of circumstances){
+ if(typeof c.group!=='string'||!c.group.trim()||!Number.isInteger(c.value)||Math.abs(c.value)>10)throw Error('Invalid circumstance');
+ const g=groups.get(c.group)||{positive:0,negative:0};
+ g.positive=Math.max(g.positive,c.value);g.negative=Math.min(g.negative,c.value);groups.set(c.group,g);
+ }
+ const situational=Math.max(-10,Math.min(10,[...groups.values()].reduce((n,g)=>n+g.positive+g.negative,0)));
+ return {difficulty:personalDifficulty[difficulty],situational,total:personalDifficulty[difficulty]+situational};
+}
+function opposedD20(a,b){
+ const left=resolveD20(a.rating,a.roll,a.modifier??0),right=resolveD20(b.rating,b.roll,b.modifier??0);
+ const rank={critical:2,success:1,failure:0,fumble:0};
+ const l=rank[left.outcome],r=rank[right.outcome];
+ let winner=null;
+ if(l!==r)winner=l>r?'left':'right';
+ else if(l===1&&left.adjustedRoll!==right.adjustedRoll)winner=left.adjustedRoll>right.adjustedRoll?'left':'right';
+ return {left,right,winner,outcome:winner?'win':l===0?'bothFailed':'tie'};
+}
+
+const engine={upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
