@@ -312,3 +312,20 @@ assert.equal(marchMove.remaining,0);
  const healed=E.resolveTacticalSupportSpell(healEncounter,ally,hero,{approved:true,id:'heal1'});
  assert.equal(healed.ok,true);assert.equal(healed.model.woundsLost,0);assert.equal(healed.encounter.woundRoster[hero.id].lost,0);
 }
+
+
+{
+ const p=E.startTacticalEncounter({id:'leadership-check',day:1,sides:['a','b']});
+ const initial=E.tacticalPriorityRoll(p,[2,5]);
+ const seer={id:'seer',side:'a',specialRules:['Foresight']};
+ const foresight=E.tacticalForesight(initial,seer,{approved:true,roll:6});
+ assert.equal(foresight.ok,true);assert.equal(foresight.encounter.chooser,'a');
+ assert.equal(E.tacticalForesight(foresight.encounter,seer,{approved:true,roll:6}).ok,false);
+ const target={id:'resister',side:'b',Will:0,Might:0,blood:[{power:'blood.resistance',tier:'Great',rule:'Resistant to Magic'}]};
+ const magic={...p,phase:'move',pendingMagic:[{id:'resist',targetId:target.id,definition:{resistible:true},castingValue:5}]};
+ const resistance=E.resolveTacticalMagicResistance(magic,target,{approved:true,id:'resist',greatResistance:true,matchingHazardApproved:true,freeRolls:[2,5]});
+ assert.equal(resistance.ok,true);assert.equal(resistance.resisted,true);
+ const again={...resistance.encounter,pendingMagic:magic.pendingMagic};
+ assert.equal(E.resolveTacticalMagicResistance(again,target,{approved:true,id:'resist',greatResistance:true,matchingHazardApproved:true,freeRolls:[2,5]}).ok,false);
+ assert.equal(E.resolveTacticalMagicResistance(magic,target,{approved:true,id:'resist',greatResistance:true,freeRolls:[2,5]}).ok,false);
+}
