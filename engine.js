@@ -193,14 +193,15 @@ function startingBloodline(rules,config={}){
 
 function magicEligibility(record,rules,options={}){
  const species=record.species||'human',bld=Number(record.attributes?.BLD??0),tradition=record.tradition||'none',deity=record.deity||'',errors=[];
- const truePotential=['elf','half-elf'].includes(species)||bld>0;
- const path=record.magicPath||(tradition==='arcane'?(truePotential?'wizard':'magician'):tradition==='divine'?'priest':'none');
- if(!['none','magician','wizard','priest'].includes(path)||({none:'none',magician:'arcane',wizard:'arcane',priest:'divine'}[path]!==tradition))errors.push('Magic path does not match tradition');
- if(path==='wizard'&&!truePotential)errors.push('True wizard requires elven ancestry or divine blood');
+ const requested=record.magicPath;
+ const path=tradition==='arcane'?(bld>0?'mage':'magician'):tradition==='divine'?'priest':'none';
+ const compatible=!requested||requested===path||(tradition==='arcane'&&['wizard','magician','mage'].includes(requested));
+ if(!compatible||!['arcane','divine','none'].includes(tradition))errors.push('Magic path does not match tradition');
+ if(requested==='mage'&&bld<=0)errors.push('Mage requires divine blood');
  if(path==='priest'&&(!Object.hasOwn(faithIdeals,deity)||record.ordained!==true))errors.push('Priest requires recognised deity and ordination');
  if(path==='priest'&&species==='elf'&&options.approvedElvenPriest!==true)errors.push('Sidhelien priest requires explicit setting exception');
- const permitted=sp=>path==='wizard'||path==='magician'&&sp.arcaneAccess==='lesser'||path==='priest'&&(sp.divineMajor?.includes(deity)||sp.divineMinor?.includes(deity)&&sp.complexity<=8);
- return {path,truePotential,personalSpellIds:rules.rules.filter(sp=>sp.id.startsWith('spell.')&&permitted(sp)).map(sp=>sp.id),realmPotential:errors.length===0&&bld>0&&['wizard','priest'].includes(path),realmAccessRequiresHoldings:true,errors};
+ const permitted=sp=>['mage','magician'].includes(path)||path==='priest'&&(sp.divineMajor?.includes(deity)||sp.divineMinor?.includes(deity)&&sp.complexity<=8);
+ return {path,truePotential:bld>0,personalSpellIds:rules.rules.filter(sp=>sp.id.startsWith('spell.')&&permitted(sp)).map(sp=>sp.id),battlefieldRitualPotential:errors.length===0&&path==='mage',realmPotential:errors.length===0&&bld>0&&['mage','priest'].includes(path),realmAccessRequiresHoldings:true,errors};
 }
 
 const engine={magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
