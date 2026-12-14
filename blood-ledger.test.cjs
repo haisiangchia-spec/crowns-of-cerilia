@@ -98,3 +98,12 @@ const actor={species:'human',age:25,attributes:{STR:10,DEX:10,CON:10,INT:12,APP:
 const lord={species:'human',age:25,attributes:{STR:10,DEX:10,CON:10,INT:12,APP:12,BLD:0},skills:{Intrigue:12}};
 const social=E.socialEncounter(actor,lord,rules,{approved:true,stakes:'bridge access',skill:'Diplomacy',disposition:'reluctant',feasible:true,opposed:true,defenceSkill:'Intrigue',roll:12,defenceRoll:8});
 assert.equal(social.ok,true,JSON.stringify(social));assert.equal(social.agreement,true);assert.equal(social.relationshipDelta,0);
+
+const explorer={species:'human',age:25,attributes:{STR:10,DEX:10,CON:10,INT:12,APP:10,BLD:0},skills:{Endurance:10,Swimming:10,Awareness:10}};
+const hazard={approved:true,hazard:'drowning',severity:'lethal',eventId:'river-1',roll:20};
+const drowning=E.resolveEnvironmentalHazard(explorer,rules,hazard);
+assert.equal(drowning.ok,true,JSON.stringify(drowning));assert.equal(drowning.injury.level,'mortal');assert.equal(drowning.requiresImmediateCheck,true);assert.equal(explorer.injuries,undefined);
+assert.equal(E.resolveEnvironmentalHazard(drowning.record,rules,hazard).ok,false);
+const tired=E.resolveEnvironmentalHazard(explorer,rules,{approved:true,hazard:'fatigue',severity:'minor',eventId:'march-1',roll:20});assert.equal(tired.fatigue.penalty,-5);assert.equal(tired.injury,null);
+const trap=E.resolveEnvironmentalHazard(explorer,rules,{approved:true,hazard:'trap',severity:'lethal',eventId:'trap-1',roll:20});assert.equal(trap.detected,false);assert.equal(trap.injury,null);
+assert.equal(E.resolveEnvironmentalHazard(explorer,rules,{...hazard,roll:5}).injury,null);

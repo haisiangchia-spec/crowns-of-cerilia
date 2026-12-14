@@ -631,5 +631,52 @@ function updateSocialTie(tie,event){
  return {...tie,attitude:Math.max(-2,Math.min(2,tie.attitude+event.delta)),events:[...tie.events,{id:event.id,reason:event.reason,delta:event.delta}]};
 }
 
-const engine={socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+const explorationHazards=Object.freeze({
+ fatigue:{skill:'Endurance',kind:'fatigue',affected:['Athletics','Endurance','Awareness']},
+ hunger:{skill:'Endurance',kind:'hunger',affected:['Athletics','Endurance','Awareness']},
+ exposure:{skill:'Endurance',kind:'exposure',affected:['Athletics','Endurance','Awareness']},
+ cold:{skill:'Endurance',kind:'cold',affected:['Athletics','Endurance','Awareness']},
+ drowning:{skill:'Swimming',kind:'drowning',affected:['Swimming','Athletics','Endurance']},
+ falling:{skill:'Athletics',kind:'falling',affected:['Athletics','Riding','Stealth']},
+ trap:{skill:'Awareness',kind:'trap',affected:['Athletics','Awareness']},
+ fire:{skill:'Endurance',kind:'fire',affected:['Athletics','Endurance']},
+ surprise:{skill:'Awareness',kind:'surprise',affected:[]}
+});
+function explorationCheck(record,rules,request,options={}){
+ const fail=message=>({ok:false,errors:[message]});
+ if(!request||request.approved!==true||record.dead||injuryModifiers(record.injuries||[],'').blocked)return fail('Approved living active character required');
+ const allowed=['Navigation','Survival','Hunting','Awareness','Stealth','Athletics','Swimming','Boating','Seamanship','Riding','Natural Lore','Endurance','Engineering','Legerdemain'];
+ if(!allowed.includes(request.skill))return fail('Invalid exploration skill');
+ try{
+ const mod=personalModifier(request.difficulty??'standard',request.circumstances??[]);
+ const result=resolveSkill(record,rules,request.skill,request.roll,mod.total,options);
+ if(result.validationErrors.length)return {ok:false,errors:result.validationErrors};
+ return {ok:true,result,success:['success','critical'].includes(result.outcome),complication:result.outcome==='fumble'};
+ }catch(error){return fail(error.message);}
+}
+function resolveEnvironmentalHazard(record,rules,request,options={}){
+ const fail=message=>({ok:false,errors:[message]});
+ if(!request||request.approved!==true||!Object.hasOwn(explorationHazards,request.hazard))return fail('Approved known hazard required');
+ const h=explorationHazards[request.hazard];
+ if(!['minor','serious','lethal'].includes(request.severity))return fail('Declare hazard severity');
+ if(typeof request.eventId!=='string'||!request.eventId.trim())return fail('Unique hazard event required');
+ if(record.hazardEvents?.includes(request.eventId))return fail('Hazard event already resolved');
+ if(record.dead||injuryModifiers(record.injuries||[],'').blocked)return fail('Inactive character');
+ const context={approved:true,resisting:true,hazard:h.kind,fatigue:h.kind==='fatigue',surprise:h.kind==='surprise'};
+ const check=explorationCheck(record,rules,{...request,skill:h.skill},{...options,bloodContext:context});
+ if(!check.ok)return check;
+ const outcome=check.result.outcome;
+ let level=null;
+ // Stakes are declared before rolling. Fatigue and detection never cause wounds by themselves.
+ if(!['fatigue','surprise','trap'].includes(h.kind)&&!check.success){
+ level=request.severity==='minor'?(outcome==='fumble'?'moderate':null):request.severity==='serious'?(outcome==='fumble'?'serious':'moderate'):(outcome==='fumble'?'mortal':'serious');
+ }
+ const injury=level?{...mortalWound(request.eventId,h.affected,request.description||h.kind),level}:null;
+ if(injury&&(record.injuries||[]).some(i=>i.id===injury.id))return fail('Duplicate injury identifier');
+ const next={...record,hazardEvents:[...(record.hazardEvents||[]),request.eventId],injuries:[...(record.injuries||[]),...(injury?[injury]:[])]};
+ return {...check,record:next,injury,requiresImmediateCheck:level==='mortal',fatigue: h.kind==='fatigue'&&!check.success?{penalty:-5,skills:h.affected,expires:'adequate rest'}:null,detected:['surprise','trap'].includes(h.kind)?check.success:null};
+}
+
+const engine={explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);

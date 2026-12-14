@@ -1,5 +1,5 @@
 {
-  "version": "0.2.74",
+  "version": "0.2.75",
   "rules": [
     {
       "id": "creation.guide",
@@ -7584,6 +7584,30 @@
       "effect": "A personal encounter may establish access, information, an agreement in principle or a concrete advantage for a later domain action. It does not spend or replace a domain action, transfer holdings, create regency, bypass costs or guarantee success. Apply any GM-approved relevant advantage once under the receiving domain procedure; no automatic numerical modifier or double counting.",
       "chapter": "roleplay",
       "category": "Social resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.exploration",
+      "name": "Exploration and travel",
+      "effect": "Set route, interval and meaningful stakes before rolling. Navigation establishes direction, Survival finds shelter and provisions, Hunting obtains food or tracks quarry, Awareness notices danger, Stealth avoids detection. Riding, Swimming, Boating and Seamanship handle transport as appropriate. Use one check per meaningful obstacle; ordinary travel requires no roll. Failure costs time, supplies, position or information as declared; fumble introduces a complication. Use group checks only when individual performance matters, extended tasks only for sustained effort. Do not replace domain travel, seasonal activity or strategic army logistics.",
+      "chapter": "roleplay",
+      "category": "Exploration",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.hazards",
+      "name": "Environmental hazards",
+      "effect": "Declare severity before rolling: minor (failure complication, fumble moderate injury), serious (failure moderate, fumble serious injury), lethal (failure serious, fumble mortal injury). Success avoids the declared injury; critical may improve position. Endurance resists hunger, cold, exposure and fire; Swimming resists drowning; Athletics resists falls when avoidance is possible. Unavoidable damage needs no avoidance roll. Mortal injuries invoke the existing immediate Constitution survival procedure; no second avoidance attempt. Record unique event and affected skills; injuries use existing recovery and nonstacking penalties. Severity reflects actual circumstances, not a fixed universal damage table.",
+      "chapter": "roleplay",
+      "category": "Exploration",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.fatigue",
+      "name": "Fatigue, traps and surprise",
+      "effect": "Failed fatigue checks impose a temporary −5 on affected physical exertion and vigilance checks until adequate rest. Repeated fatigue does not stack; worsening deprivation may create a distinct hunger or exposure hazard. No new resource pool. Awareness detects traps or surprise; failure does not automatically injure, but exposes the character to the separately established consequence. Alertness guarantees its existing opportunity to check. Apply matching blood protections, equipment and preparation once. Do not make repeated checks against unchanged circumstances.",
+      "chapter": "roleplay",
+      "category": "Exploration",
       "status": "working"
     }
   ],
@@ -18669,6 +18693,24 @@
                 ]
               ]
             }
+          ]
+        },
+        {
+          "title": "11. Exploration and travel",
+          "paragraphs": [
+            "Set route, interval and meaningful stakes before rolling. Navigation establishes direction, Survival finds shelter and provisions, Hunting obtains food or tracks quarry, Awareness notices danger, Stealth avoids detection. Riding, Swimming, Boating and Seamanship handle transport as appropriate. Use one check per meaningful obstacle; ordinary travel requires no roll. Failure costs time, supplies, position or information as declared; fumble introduces a complication. Use group checks only when individual performance matters, extended tasks only for sustained effort. Do not replace domain travel, seasonal activity or strategic army logistics."
+          ]
+        },
+        {
+          "title": "12. Environmental hazards",
+          "paragraphs": [
+            "Declare severity before rolling: minor (failure complication, fumble moderate injury), serious (failure moderate, fumble serious injury), lethal (failure serious, fumble mortal injury). Success avoids the declared injury; critical may improve position. Endurance resists hunger, cold, exposure and fire; Swimming resists drowning; Athletics resists falls when avoidance is possible. Unavoidable damage needs no avoidance roll. Mortal injuries invoke the existing immediate Constitution survival procedure; no second avoidance attempt. Record unique event and affected skills; injuries use existing recovery and nonstacking penalties. Severity reflects actual circumstances, not a fixed universal damage table."
+          ]
+        },
+        {
+          "title": "13. Fatigue, traps and surprise",
+          "paragraphs": [
+            "Failed fatigue checks impose a temporary −5 on affected physical exertion and vigilance checks until adequate rest. Repeated fatigue does not stack; worsening deprivation may create a distinct hunger or exposure hazard. No new resource pool. Awareness detects traps or surprise; failure does not automatically injure, but exposes the character to the separately established consequence. Alertness guarantees its existing opportunity to check. Apply matching blood protections, equipment and preparation once. Do not make repeated checks against unchanged circumstances."
           ]
         }
       ]
