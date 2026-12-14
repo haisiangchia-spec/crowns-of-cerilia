@@ -174,3 +174,18 @@ assert.equal(E.resolveTacticalFight(fe,fighters,{...fightReq,retreat:{foe:'backe
 assert.equal(E.resolveTacticalFight(fe,fighters.map(m=>m.id==='foe'?{...m,F:4}:m),fightReq).ok,false);
 assert.equal(E.resolveTacticalFight(fe,fighters.map(m=>m.id==='foe'?{...m,F:4}:m),{...fightReq,tieRoll:2}).ok,true);
 assert.equal(E.resolveTacticalFight(fe,fighters,{...fightReq,strikes:fightReq.strikes.map(a=>({...a,targetId:'spear'}))}).ok,false);
+
+const heroicFighters=fighters.map(m=>({...m,Might:1,Fate:2}));
+const boostedFight=E.resolveTacticalFight(fe,heroicFighters,{...fightReq,duelMight:[{modelId:'sword',index:0,amount:1}]});
+assert.equal(boostedFight.ok,true,JSON.stringify(boostedFight));
+assert.equal(E.tacticalHeroicRemaining(boostedFight.encounter,heroicFighters[0],'Might'),0);
+assert.equal(E.resolveTacticalFight(fe,heroicFighters,{...fightReq,duelMight:[{modelId:'sword',index:0,amount:2}]}).ok,false);
+const pendingId=boostedFight.encounter.pendingHeroicWounds[0].id;
+const fateResult=E.resolveTacticalFate(boostedFight.encounter,heroicFighters[2],{approved:true,woundId:pendingId,rolls:[{roll:2},{roll:3,might:1}]});
+assert.equal(fateResult.ok,true,JSON.stringify(fateResult));
+assert.equal(fateResult.saved,true);
+assert.equal(E.tacticalHeroicRemaining(fateResult.encounter,heroicFighters[2],'Fate'),0);
+assert.equal(E.tacticalHeroicRemaining(fateResult.encounter,heroicFighters[2],'Might'),0);
+assert.equal(E.resolveTacticalFate(fateResult.encounter,heroicFighters[2],{approved:true,woundId:pendingId,rolls:[]}).ok,false);
+const unsaved=E.resolveTacticalFate(fateResult.encounter,heroicFighters[2],{approved:true,woundId:fateResult.encounter.pendingHeroicWounds[1].id,rolls:[]});
+assert.deepEqual(unsaved.wound,{modelId:'foe',count:1});
