@@ -247,11 +247,14 @@ function canonicalNPC(record,rules,config={}){
 function resolveSkill(record,rules,name,roll,modifier=0,options={}){
  if(!rules.skills.some(s=>s.name===name))throw Error('Unknown skill: '+name);
  const x=evaluate(record,rules,options);
+ if(record.dead||injuryModifiers(record.injuries||[],'').blocked)throw Error('Inactive character cannot attempt skill check');
  const effective=Math.max(0,x.tacticalSkills?.[name]??x.skills[name]??0);
  const virtueBonus=x.checkBonus?.[name]||0;
  const blood=contextualBloodBonus(x,rules,record,name,options.bloodContext);
- const contextualBonus=Math.max(virtueBonus,blood.bonus)+Math.min(0,virtueBonus);
- return {...resolveD20(effective,roll,modifier+contextualBonus),skill:name,effective,virtueBonus,bloodBonus:blood.bonus,contextualBonus,bloodSources:blood.sources,modifier,validationErrors:x.errors};
+ const positiveBonus=Math.max(0,virtueBonus,blood.bonus),negativeBonus=Math.min(0,virtueBonus);
+ const contextualBonus=positiveBonus+negativeBonus;
+ const fatiguePenalty=record.fatigue?.skills?.includes(name)?-5:0;
+ return {...resolveD20(effective,roll,modifier+contextualBonus+fatiguePenalty),skill:name,effective,positiveBonus,negativeBonus,fatiguePenalty,virtueBonus,bloodBonus:blood.bonus,contextualBonus,bloodSources:blood.sources,modifier,validationErrors:x.errors};
 }
 
 
@@ -265,8 +268,8 @@ function domainTalentBonus(record,rules,skill,action,options={}){
 function resolveDomainSpecialisation(record,rules,skill,action,roll,modifier=0,options={}){
  const x=domainTalentBonus(record,rules,skill,action,options);
  const check=resolveSkill(record,rules,skill,roll,modifier,options);
- const specialisationBonus=Math.max(0,x.bonus-check.contextualBonus);
- return {...check,...resolveD20(check.effective,roll,modifier+check.contextualBonus+specialisationBonus),specialisationBonus,domainTalent:x.talent};
+ const specialisationBonus=Math.max(0,x.bonus-check.positiveBonus);
+ return {...check,...resolveD20(check.effective,roll,modifier+check.contextualBonus+specialisationBonus+check.fatiguePenalty),specialisationBonus,domainTalent:x.talent};
 }
 
 
@@ -674,13 +677,18 @@ function resolveEnvironmentalHazard(record,rules,request,options={}){
  }
  const injury=level?{...mortalWound(request.eventId,h.affected,request.description||h.kind),level}:null;
  if(injury&&(record.injuries||[]).some(i=>i.id===injury.id))return fail('Duplicate injury identifier');
- const next={...record,hazardEvents:[...(record.hazardEvents||[]),request.eventId],injuries:[...(record.injuries||[]),...(injury?[injury]:[])]};
- return {...check,record:next,injury,requiresImmediateCheck:level==='mortal',fatigue: h.kind==='fatigue'&&!check.success?{penalty:-5,skills:h.affected,expires:'adequate rest'}:null,detected:['surprise','trap'].includes(h.kind)?check.success:null};
+ const fatigue=h.kind==='fatigue'&&!check.success?{penalty:-5,skills:h.affected,expires:'adequate rest'}:record.fatigue??null;
+ const next={...record,fatigue,hazardEvents:[...(record.hazardEvents||[]),request.eventId],injuries:[...(record.injuries||[]),...(injury?[injury]:[])]};
+ return {...check,record:next,injury,requiresImmediateCheck:level==='mortal',fatigue,detected:['surprise','trap'].includes(h.kind)?check.success:null};
 }
 
 
 /* One ordinary Will expenditure ledger across personal and tactical modes.
    Temporary inspiration and renewable Will are not ordinary pool points. */
+function clearPersonalFatigue(record,request){
+ if(request?.approved!==true||request.adequateRest!==true||request.inEncounter!==false||record.dead||injuryModifiers(record.injuries||[],'').blocked)throw Error('Approved adequate rest outside encounter required');
+ return {...record,fatigue:null};
+}
 function personalWillState(record,capacity,day){
  if(!Number.isSafeInteger(capacity)||capacity<0||!Number.isSafeInteger(day)||day<1)throw Error('Invalid Will capacity or day');
  const s=record.willState??{version:1,spent:0,day,lastRestDay:0};
@@ -693,7 +701,7 @@ function spendPersonalWill(record,capacity,day,amount){
  return {...record,willState:{version:1,day,spent:s.spent+amount,lastRestDay:s.lastRestDay}};
 }
 function recoverPersonalWill(record,capacity,request){
- if(request.approved!==true||request.fullRest!==true||request.inEncounter===true||record.dead)throw Error('Approved rest outside encounter required');
+ if(request.approved!==true||request.fullRest!==true||request.inEncounter!==false||record.dead||injuryModifiers(record.injuries||[],'').blocked)throw Error('Approved rest outside encounter required');
  const s=personalWillState(record,capacity,request.day);
  if(request.day<=s.lastRestDay||request.day<= (record.willState?.day??0))throw Error('Rest requires a new campaign day');
  return {...record,willState:{version:1,day:request.day,spent:0,lastRestDay:request.day}};
@@ -728,8 +736,10 @@ function castPersonalMagic(record,rules,request,options={}){
  if(typeof request.resistanceRequired!=='boolean')return fail('Declare resistance requirement before casting');
  if(request.resistanceRequired){
  const r=request.resistance;
- if(!r||r.approved!==true||!Number.isInteger(r.rating)||!Number.isInteger(r.roll))return fail('Approved resistance check required');
- resistance=opposedD20({rating:target,roll:request.roll},{rating:r.rating,roll:r.roll,modifier:r.modifier??0});
+ if(!r||r.approved!==true||!r.record||!Number.isInteger(r.roll)||!rules.skills.some(s=>s.name===r.skill))return fail('Approved target record and resistance skill required');
+ const defence=resolveSkill(r.record,rules,r.skill,r.roll,r.modifier??0,options.resistance||{});
+ if(defence.validationErrors.length)return {ok:false,errors:defence.validationErrors};
+ resistance=opposedD20({rating:target,roll:request.roll},{rating:defence.target,roll:r.roll});
  applied=resistance.winner==='left';
  }
  const next=spendPersonalWill(record,x.profile.Will,request.day,cost);
@@ -737,5 +747,5 @@ function castPersonalMagic(record,rules,request,options={}){
  }catch(error){return fail(error.message);}
 }
 
-const engine={personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+const engine={clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);

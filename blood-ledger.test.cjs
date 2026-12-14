@@ -108,7 +108,16 @@ const tired=E.resolveEnvironmentalHazard(explorer,rules,{approved:true,hazard:'f
 const trap=E.resolveEnvironmentalHazard(explorer,rules,{approved:true,hazard:'trap',severity:'lethal',eventId:'trap-1',roll:20});assert.equal(trap.detected,false);assert.equal(trap.injury,null);
 assert.equal(E.resolveEnvironmentalHazard(explorer,rules,{...hazard,roll:5}).injury,null);
 
-const wc={};const w1=E.spendPersonalWill(wc,2,1,1);assert.equal(E.personalWillState(w1,2,1).remaining,1);assert.equal(E.personalWillState(w1,2,2).remaining,1);assert.throws(()=>E.spendPersonalWill(w1,2,1,2));assert.equal(E.personalWillState(E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,day:2}),2,2).remaining,2);assert.throws(()=>E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,day:1}));
+const wc={};const w1=E.spendPersonalWill(wc,2,1,1);assert.equal(E.personalWillState(w1,2,1).remaining,1);assert.equal(E.personalWillState(w1,2,2).remaining,1);assert.throws(()=>E.spendPersonalWill(w1,2,1,2));assert.equal(E.personalWillState(E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,inEncounter:false,day:2}),2,2).remaining,2);assert.throws(()=>E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,inEncounter:false,day:1}));
 const magician={species:'human',age:35,attributes:{STR:6,DEX:6,CON:10,INT:14,APP:6,BLD:0},skills:{'Arcane Magic':10,Discipline:10},tradition:'arcane',arts:{Creo:4,Ignem:4},spells:['spell.kindle'],talents:['Magical Reserves I']};
 const castReq={approved:true,mode:'personal',inCombat:false,combatCarryover:false,kind:'formulaic',spellId:'spell.kindle',day:1,roll:10,resistanceRequired:false};
 const casting=E.castPersonalMagic(magician,rules,castReq);assert.equal(casting.ok,true,JSON.stringify(casting));assert.equal(casting.applied,true);assert.equal(casting.record.willState.spent,1);assert.equal(E.castPersonalMagic(magician,rules,{...castReq,inCombat:true}).ok,false);
+
+const fatigued={...explorer,fatigue:{penalty:-5,skills:['Endurance'],expires:'adequate rest'}};
+assert.equal(E.resolveSkill(fatigued,rules,'Endurance',5).fatiguePenalty,-5);
+assert.equal(E.resolveSkill(E.clearPersonalFatigue(fatigued,{approved:true,adequateRest:true,inEncounter:false}),rules,'Endurance',5).fatiguePenalty,0);
+assert.throws(()=>E.resolveSkill(drowning.record,rules,'Swimming',1));
+assert.equal(tired.record.fatigue.penalty,-5);
+assert.equal(E.castPersonalMagic(magician,rules,{...castReq,resistanceRequired:true,resistance:{approved:true,rating:20,roll:20}}).ok,false);
+assert.equal(E.castPersonalMagic(magician,rules,{...castReq,resistanceRequired:true,resistance:{approved:true,record:explorer,skill:'Endurance',roll:10}}).ok,true);
+assert.throws(()=>E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,day:2}));

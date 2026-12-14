@@ -1,5 +1,5 @@
 {
-  "version": "0.2.76",
+  "version": "0.2.77",
   "rules": [
     {
       "id": "creation.guide",
@@ -254,8 +254,8 @@
       "chapter": "roleplay",
       "category": "Chapter guide",
       "name": "D20 roleplaying resolution",
-      "effect": "Pendragon-inspired roll-under skills, paired Traits and Passions. Define opposed checks, criticals, difficulty, assistance, social and exploration outcomes. Exact procedures pending.",
-      "status": "draft"
+      "effect": "Unified Pendragon D20 checks, opposition, cooperation, extended tasks, social encounters, hazards and personal magic. Use existing skills, Traits and Passions; tactical execution and campaign orchestration are separate.",
+      "status": "working"
     },
     {
       "id": "chapter.armies",
@@ -943,7 +943,7 @@
       "category": "Magic resolution",
       "name": "Spontaneous roleplaying magic",
       "effect": "Personal casting uses learned Technique and Form, both at least 1, with combined score at least complexity. Formulaic target 15 + margin; spontaneous target 10 + margin; apply ordinary difficulty/circumstances, then clamp 0–20. Formulaic costs 1 Will; spontaneous costs 1 Will at complexity 2–8, 2 Will at 12–16. All attempts spend Will, including failure, fumble and successful resistance. No spontaneous direct damage, healing or combat buffs. Divine spontaneous effects require portfolio approval and cannot reproduce prohibited or ungranted effects. No combat carryover or tactical substitution.",
-      "status": "draft"
+      "status": "working"
     },
     {
       "id": "magic.formulaic",
@@ -1772,7 +1772,7 @@
       "chapter": "roleplay",
       "category": "Personality",
       "name": "Trait decisions and Passion inspiration",
-      "effect": "GM-approved meaningful crisis or relevant subject; declare action before test. D20 below rating success, equal critical, above failure, natural 20 fumble when rating below 20. Passion success +5, critical +10 to one relevant skill or Trait for scene/task; critical Trait +5 to one relevant subsequent check. Retain Passion Crisis and fumble loss of 1 Passion. Temporary modifiers do not change permanent skills or derived profile. Divine casters also mirror tactical resource outcomes in Will during current relevant scene, including suppression or lockout; linked combat inherits outcome rather than rolling twice. Roleplay Will expenditure procedure pending. One voluntary inspiration attempt per character per day across modes; GM may require distinct faith dilemma tests.",
+      "effect": "GM-approved meaningful crisis or relevant subject; declare action before test. D20 below rating success, equal critical, above failure, natural 20 fumble when rating below 20. Passion success +5, critical +10 to one relevant skill or Trait for scene/task; critical Trait +5 to one relevant subsequent check. Retain Passion Crisis and fumble loss of 1 Passion. Temporary modifiers do not change permanent skills or derived profile. Divine casters also mirror tactical resource outcomes in Will during current relevant scene, including suppression or lockout; linked combat inherits outcome rather than rolling twice. Ordinary Will uses the shared expenditure ledger; temporary inspiration and suppression require encounter integration. One voluntary inspiration attempt per character per day across modes; GM may require distinct faith dilemma tests.",
       "status": "draft",
       "sourceUrl": "https://pendragonwiki.chaosium.com/rules/traits-and-passions.html"
     },
@@ -18763,6 +18763,20 @@
             }
           ],
           "example": "Creo 6 and Ignem 6 give a margin of 8 for Kindle Flame (complexity 4). Formulaic target 23 becomes 20 after clamping. The spell spends one Will even on failure or resistance."
+        },
+        {
+          "title": "15. Traits, Passions and personal consequences",
+          "paragraphs": [
+            "GM-approved meaningful crisis or relevant subject; declare action before test. D20 below rating success, equal critical, above failure, natural 20 fumble when rating below 20. Passion success +5, critical +10 to one relevant skill or Trait for scene/task; critical Trait +5 to one relevant subsequent check. Retain Passion Crisis and fumble loss of 1 Passion. Temporary modifiers do not change permanent skills or derived profile. Divine casters also mirror tactical resource outcomes in Will during current relevant scene, including suppression or lockout; linked combat inherits outcome rather than rolling twice. Ordinary Will uses the shared expenditure ledger; temporary inspiration and suppression require encounter integration. One voluntary inspiration attempt per character per day across modes; GM may require distinct faith dilemma tests.",
+            "Use the same check result when a personal scene transitions into its linked tactical encounter. Do not roll twice for inspiration. A personality award does not change permanent skill ratings or derived profiles. Record meaningful annual personality checks using the established progression rules."
+          ]
+        },
+        {
+          "title": "16. Applying and recording consequences",
+          "paragraphs": [
+            "Use the character's effective injury-adjusted skill, then apply approved modifiers once. Apply the strongest positive contextual blood/virtue/specialisation bonus and retain negative modifiers. Fatigue is a separate −5 penalty to its listed skills until approved adequate rest outside an encounter. Mortal or dead characters cannot make ordinary skill checks.",
+            "For personal magical resistance use the target's actual effective skill and approved context. Ordinary Will recovery requires explicit full rest outside an encounter on a new campaign day. Persist all returned records, including injury, fatigue, Will and blood expenditure. The GM adjudicates narrative consequences; tactical and campaign state orchestration remain separate."
+          ]
         }
       ]
     }
