@@ -801,7 +801,7 @@ function tacticalProfileAudit(record,rules,options={}){
  const bloodBattlewise=(x.bloodPowers||[]).some(p=>p.id==='blood.battlewise');
  if(mastery||bloodBattlewise)special.push({name:'Master of Battle',rating:mastery?.[1]||'6+',source:mastery?.[0]||'Battlewise',conditional:true});
  const heroic=tacticalHeroicAccess(active,profile,(x.tacticalSpells??x.spells??[]).length>0);
- return {...heroic,shield:x.equipment.shield===true,castingMastery:active.includes('Legendary Caster')?2:active.includes('Master Caster')?1:0,renewableWill:x.specialRules.renewableWill??0,masterOfBattle:mastery?Number(mastery[1][0]):bloodBattlewise?6:null,profile,permanentProfile:x.permanentProfile||profile,dp:x.dp,issues,readyForFootProfile:issues.length===0,specialRules:special,blood:x.specialRules.blood,spells:x.tacticalSpells||x.spells,heroicResources:{Might:profile.Might,Will:profile.Will,Fate:profile.Fate},unverifiedCombatExecution:true};
+ return {...heroic,meleeWeapon:gear.find(g=>g.slot==='melee')?.id??null,rangedWeapon:gear.find(g=>g.slot==='ranged')?.id??null,shield:x.equipment.shield===true,castingMastery:active.includes('Legendary Caster')?2:active.includes('Master Caster')?1:0,renewableWill:x.specialRules.renewableWill??0,masterOfBattle:mastery?Number(mastery[1][0]):bloodBattlewise?6:null,profile,permanentProfile:x.permanentProfile||profile,dp:x.dp,issues,readyForFootProfile:issues.length===0,specialRules:special,blood:x.specialRules.blood,spells:x.tacticalSpells||x.spells,heroicResources:{Might:profile.Might,Will:profile.Will,Fate:profile.Fate},unverifiedCombatExecution:true};
 }
 
 
@@ -1111,7 +1111,12 @@ function tacticalThrownRider(enc,rider,request){
  if((enc.thrownRiders??[]).includes(key))throw Error('Already thrown');
  const forced=request.cause!=='mountSlain';
  if(forced&&request.might)throw Error('Forced result cannot be modified');
- const boosted=tacticalBoostDie(enc,rider,forced?1:request.roll,request.might??0);
+ let fallRoll=forced?1:request.roll;
+ if(request.reroll!==undefined){
+ if(forced||!tacticalHasRule(rider,'Expert Rider')||!Number.isInteger(fallRoll)||fallRoll<1||fallRoll>=6||!Number.isInteger(request.reroll)||request.reroll<1||request.reroll>6)throw Error('Invalid Expert Rider reroll');
+ fallRoll=request.reroll;
+ }
+ const boosted=tacticalBoostDie(enc,rider,fallRoll,request.might??0);
  const roll=boosted.roll, wound=roll===1?tacticalWound(3,rider.D,request.woundRolls??[]):null;
  const {mount,footMove,...rest}=rider;
  const model={...rest,mounted:false,M:footMove,prone:roll===1,activationLost:roll<6,cannotShoot:roll<6,cannotStrike:roll<6,cannotCast:roll<6,thrownRound:enc.round,thrownEncounter:enc.id};
@@ -1139,7 +1144,7 @@ function resolveTacticalFight(enc,models,request){
  const front=groups.map(g=>g.filter(m=>!m.supports));
  if(front.some(g=>!g.length))throw Error('Both sides need combatants');
  const chargeBonus=m=>m.mounted&&m.lastMoveEncounter===enc.id&&m.lastMoveRound===enc.round&&m.engagedTargets?.length>0&&m.engagedTargets.every(id=>front[1-enc.sides.indexOf(m.side)].some(t=>t.id===id&&!t.mounted&&!t.chariot&&!t.warBeast))&&front[1-enc.sides.indexOf(m.side)].every(t=>!t.mounted&&!t.chariot&&!t.warBeast)&&!m.difficultTerrain&&!m.transfixed&&!m.barrierCharge;
- const attacks=m=>tacticalControlState(enc,m).weak?1:m.supports?1:(tacticalWrath(enc,m)?Math.min(3,Math.max(m.A,m.mounted?m.mount.A:0)+1):Math.max(m.A,m.mounted?m.mount.A:0))+Number(!!chargeBonus(m));
+ const attacks=m=>tacticalControlState(enc,m).weak?1:m.supports?1:(request.weaponModes?.[m.id]==='shielding'?2:1)*((tacticalWrath(enc,m)?Math.min(3,Math.max(m.A,m.mounted?m.mount.A:0)+1):Math.max(m.A,m.mounted?m.mount.A:0))+Number(!!chargeBonus(m)));
  const mods=new Map(models.map(m=>[m.id,tacticalFightModifiers(enc,m,request.heroicRolls?.[m.id]??{})]));
  const fightValue=m=>mods.get(m.id).F;
  const strength=m=>mods.get(m.id).S;
@@ -1169,7 +1174,13 @@ function resolveTacticalFight(enc,models,request){
  const boosted=tacticalBoostDie(heroicEncounter,m,rolls[m.id][b.index],b.amount);
  heroicEncounter=boosted.encounter;rolls[m.id][b.index]=boosted.roll;
  }
- const scores=groups.map(g=>({roll:Math.max(...g.flatMap(m=>rolls[m.id])),fight:Math.max(...g.map(fightValue))}));
+ const weaponModes=request.weaponModes??{};
+ for(const [id,mode] of Object.entries(weaponModes)){
+ const m=models.find(x=>x.id===id);
+ if(!m||!['ordinary','twoHanded','shielding'].includes(mode)||mode==='twoHanded'&&m.meleeWeapon!=='gear.greatsword'||mode==='shielding'&&(!m.shield||m.supports))throw Error('Invalid weapon stance');
+ if(mode==='shielding'&&groups[enc.sides.indexOf(m.side)].some(x=>x.supports===m.id))throw Error('Shielding model cannot receive spear support');
+ }
+ const scores=groups.map(g=>({roll:Math.max(...g.flatMap(m=>rolls[m.id].map(r=>Math.max(1,r-Number(weaponModes[m.id]==='twoHanded'&&!tacticalHasRule(m,'Burly')))))),fight:Math.max(...g.map(fightValue))}));
  let winner=scores[0].roll>scores[1].roll?0:scores[0].roll<scores[1].roll?1:scores[0].fight>scores[1].fight?0:scores[0].fight<scores[1].fight?1:null;
  if(winner===null){if(!die(request.tieRoll))throw Error('Tie roll required');winner=request.tieRoll<=3?0:1;}
  const losers=front[1-winner], attackers=groups[winner], retreat=request.retreat??{};
@@ -1180,7 +1191,7 @@ function resolveTacticalFight(enc,models,request){
  const wounds=new Map(), results=[],woundRerolled=new Set();
  for(const m of attackers){
  const assigned=strikes.filter(x=>x.attackerId===m.id);
- if(m.prone||m.cannotStrike||tacticalControlState(enc,m).bound){if(assigned.length)throw Error('Prone winner cannot strike');continue;}
+ if(m.prone||m.cannotStrike||tacticalControlState(enc,m).bound||weaponModes[m.id]==='shielding'){if(assigned.length)throw Error('Prone winner cannot strike');continue;}
  const count=attacks(m);
  if(assigned.length!==count)throw Error('Allocate every Strike');
  for(const a of assigned){
@@ -1208,7 +1219,9 @@ function resolveTacticalFight(enc,models,request){
  const boosted=tacticalBoostDie(heroicEncounter,m,adjusted[j],amount);
  heroicEncounter=boosted.encounter;adjusted[j]=boosted.roll;
  }
- let result=tacticalWound(strength(m),defence,adjusted);
+ const woundBonus=Number(weaponModes[m.id]==='twoHanded')+Number(tacticalHasRule(m,'Backstabbers')&&retreat[opponent.id]==='trapped');
+ const modified=adjusted.map((r,j)=>j===0?Math.min(6,r+woundBonus):r);
+ let result=tacticalWound(strength(m),defence,modified);
  if(target===opponent&&mods.get(opponent.id).defence&&result.wounded)result={...result,wounded:natural.slice(0,result.targets.length).every(n=>n===6),heroicDefence:true};
  results.push({attackerId:m.id,targetId:target.id,...result});
  if(result.wounded)wounds.set(target.id,(wounds.get(target.id)??0)+(tacticalHasRule(m,'Mighty Blow')?2:1));
@@ -1745,5 +1758,27 @@ function tacticalDefence(model,neighbours=[]){
  return Math.min(10,model.D+Number(shieldwall));
 }
 
-const engine={tacticalDefence,activateTacticalBlood,tacticalTerror,triggerTacticalWrath,endTacticalWrath,resolveTacticalRegeneration,expandTacticalAreaSpell,resolveTacticalAreaHit,resolveTacticalMovementMagic,tacticalMoraleSpellState,resolveTacticalSupportSpell,tacticalSupportState,resolveTacticalControlSpell,tacticalControlState,resolveTacticalDamageSpell,tacticalWillRemaining,spendTacticalWill,tacticalWillCarryover,resolveTacticalCast,resolveTacticalMagicResistance,tacticalCharacteristicTest,tacticalFearless,tacticalArmyMorale,resolveTacticalMorale,spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+/* Horse Lord spends the rider's own Fate/Might to protect its current mount. */
+function resolveTacticalMountFate(enc,rider,request){
+ try{
+ if(enc.status!=='active'||!rider.mounted||rider.removed||!tacticalHasRule(rider,'Horse Lord')||request.approved!==true)throw Error('Eligible Horse Lord required');
+ const pending=enc.pendingHeroicWounds??[],w=pending.find(x=>x.id===request.woundId&&x.modelId===rider.mount?.id&&!x.resolved);
+ if(!w)throw Error('No pending mount wound');
+ const rolls=request.rolls??[];
+ if(!Array.isArray(rolls))throw Error('Invalid Fate dice');
+ let next=enc,saved=false;
+ for(const r of rolls){
+ if(saved||tacticalHeroicRemaining(next,rider,'Fate')<1)throw Error('Fate unavailable');
+ const boosted=tacticalBoostDie(next,rider,r.roll,r.might??0);
+ next=boosted.encounter;
+ const all=next.heroicSpent??{},prior=all[rider.id]??{};
+ next={...next,heroicSpent:{...all,[rider.id]:{...prior,Fate:(prior.Fate??0)+1}}};
+ saved=boosted.roll>=4;
+ }
+ return {ok:true,saved,wound:saved?null:{modelId:w.modelId,count:1},encounter:{...next,pendingHeroicWounds:pending.map(x=>x.id===w.id?{...x,resolved:true,saved}:x)}};
+ }catch(error){return {ok:false,error:error.message};}
+}
+
+const engine={resolveTacticalMountFate,tacticalDefence,activateTacticalBlood,tacticalTerror,triggerTacticalWrath,endTacticalWrath,resolveTacticalRegeneration,expandTacticalAreaSpell,resolveTacticalAreaHit,resolveTacticalMovementMagic,tacticalMoraleSpellState,resolveTacticalSupportSpell,tacticalSupportState,resolveTacticalControlSpell,tacticalControlState,resolveTacticalDamageSpell,tacticalWillRemaining,spendTacticalWill,tacticalWillCarryover,resolveTacticalCast,resolveTacticalMagicResistance,tacticalCharacteristicTest,tacticalFearless,tacticalArmyMorale,resolveTacticalMorale,spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
