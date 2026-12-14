@@ -565,5 +565,32 @@ function contextualBloodBonus(x,rules,record,skill,context={}){
  return {bonus:Math.max(0,...sources.map(s=>s.value)),sources};
 }
 
-const engine={personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+function startPersonalTask({goal,attempts}){
+ if(!Number.isSafeInteger(goal)||goal<2||goal>12||!Number.isSafeInteger(attempts)||attempts<1||attempts>24)throw Error('Invalid task limits');
+ return {goal,attempts,used:0,progress:0,status:'active'};
+}
+function advancePersonalTask(state,check){
+ if(state.status!=='active')throw Error('Task already ended');
+ if(!Number.isSafeInteger(state.goal)||state.goal<2||state.goal>12||!Number.isSafeInteger(state.attempts)||state.attempts<1||state.attempts>24||!Number.isSafeInteger(state.used)||state.used<0||state.used>=state.attempts||!Number.isSafeInteger(state.progress)||state.progress<0||state.progress>=state.goal)throw Error('Invalid task state');
+ const result=resolveD20(check.rating,check.roll,check.modifier??0);
+ const delta=({critical:2,success:1,failure:0,fumble:-1})[result.outcome];
+ const progress=Math.max(0,Math.min(state.goal,state.progress+delta)),used=state.used+1;
+ return {state:{...state,progress,used,status:progress>=state.goal?'completed':used>=state.attempts?'failed':'active'},result,complication:result.outcome==='fumble'};
+}
+function startPersonalContest({goal=3,rounds=5}={}){
+ if(!Number.isSafeInteger(goal)||goal<2||goal>6||!Number.isSafeInteger(rounds)||rounds<1||rounds>12)throw Error('Invalid contest limits');
+ return {goal,rounds,used:0,left:0,right:0,status:'active',winner:null};
+}
+function advancePersonalContest(state,a,b){
+ if(state.status!=='active')throw Error('Contest already ended');
+ if(!Number.isSafeInteger(state.goal)||state.goal<2||state.goal>6||!Number.isSafeInteger(state.rounds)||state.rounds<1||state.rounds>12||!Number.isSafeInteger(state.used)||state.used<0||state.used>=state.rounds||[state.left,state.right].some(n=>!Number.isSafeInteger(n)||n<0||n>=state.goal))throw Error('Invalid contest state');
+ const result=opposedD20(a,b),used=state.used+1;
+ const left=state.left+Number(result.winner==='left'),right=state.right+Number(result.winner==='right');
+ const ended=left>=state.goal||right>=state.goal||used>=state.rounds;
+ const winner=ended?(left===right?null:left>right?'left':'right'):null;
+ return {state:{...state,left,right,used,status:ended?(winner?'completed':'draw'):'active',winner},result,complications:['left','right'].filter(k=>result[k].outcome==='fumble')};
+}
+
+const engine={startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.72",
+  "version": "0.2.73",
   "rules": [
     {
       "id": "creation.guide",
@@ -7542,6 +7542,22 @@
       "id": "roleplay.blood-context",
       "name": "Contextual supernatural bonuses",
       "effect": "GM approves the relevant context before rolling. Apply the strongest applicable positive blood, virtue or domain specialisation bonus, not their sum. Negative virtue modifiers remain applicable. Heightened Ability applies only to the approved attribute pathway. Courage immunity and other automatic effects remain separate adjudications. Do not add the same bonus manually and through the engine.",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.extended-task",
+      "name": "Extended tasks",
+      "effect": "Use only when a consequential task genuinely requires several distinct intervals. Set progress goal (2 brief, 4 substantial, 6 major; 2–12 supported), interval, deadline in attempts and failure stakes before rolling. Each interval consumes time and allows one lead check with ordinary assistance. Critical +2 progress, success +1, failure 0, fumble −1 (minimum zero) and complication. Reach goal to finish; if deadline expires first, fail with established consequences. Completion on the last interval counts. No retry without changed circumstances, no free DP or extra seasonal actions.",
+      "chapter": "roleplay",
+      "category": "Core resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.extended-contest",
+      "name": "Extended opposed contests",
+      "effect": "For pursuits, negotiations or other sustained opposition, declare stakes, interval, victory threshold (default 3 wins) and maximum rounds (default 5). Each interval use the ordinary opposed D20 procedure. Winner gains one point, ties and mutual failure gain none; individual fumbles cause complications. First to threshold wins; at deadline higher score wins, equal score preserves status quo. Critical superiority already counts in the opposed roll; no extra point. Stop on completion or when circumstances end the contest.",
       "chapter": "roleplay",
       "category": "Core resolution",
       "status": "working"
@@ -18523,6 +18539,18 @@
           "title": "6. Contextual supernatural bonuses",
           "paragraphs": [
             "GM approves the relevant context before rolling. Apply the strongest applicable positive blood, virtue or domain specialisation bonus, not their sum. Negative virtue modifiers remain applicable. Heightened Ability applies only to the approved attribute pathway. Courage immunity and other automatic effects remain separate adjudications. Do not add the same bonus manually and through the engine."
+          ]
+        },
+        {
+          "title": "7. Extended tasks",
+          "paragraphs": [
+            "Use only when a consequential task genuinely requires several distinct intervals. Set progress goal (2 brief, 4 substantial, 6 major; 2–12 supported), interval, deadline in attempts and failure stakes before rolling. Each interval consumes time and allows one lead check with ordinary assistance. Critical +2 progress, success +1, failure 0, fumble −1 (minimum zero) and complication. Reach goal to finish; if deadline expires first, fail with established consequences. Completion on the last interval counts. No retry without changed circumstances, no free DP or extra seasonal actions."
+          ]
+        },
+        {
+          "title": "8. Extended opposed contests",
+          "paragraphs": [
+            "For pursuits, negotiations or other sustained opposition, declare stakes, interval, victory threshold (default 3 wins) and maximum rounds (default 5). Each interval use the ordinary opposed D20 procedure. Winner gains one point, ties and mutual failure gain none; individual fumbles cause complications. First to threshold wins; at deadline higher score wins, equal score preserves status quo. Critical superiority already counts in the opposed roll; no extra point. Stop on completion or when circumstances end the contest."
           ]
         }
       ]

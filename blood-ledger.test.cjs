@@ -73,3 +73,16 @@ assert.equal(E.personalGroupCheck([{id:'a',rating:10,roll:10},{id:'b',rating:10,
 const bx={errors:[],bloodPowers:[{id:'blood.iron-will',tier:'Minor'},{id:'blood.fear',tier:'Major'}]};
 assert.equal(E.contextualBloodBonus(bx,rules,{derivation:'Azrai'},'Discipline',{approved:true,resistance:'fear'}).bonus,5);
 assert.equal(E.contextualBloodBonus(bx,rules,{derivation:'Azrai'},'Discipline',{}).bonus,0);
+
+let task=E.startPersonalTask({goal:3,attempts:3});
+let step=E.advancePersonalTask(task,{rating:10,roll:10});assert.equal(step.state.progress,2);assert.equal(task.progress,0);
+step=E.advancePersonalTask(step.state,{rating:10,roll:20});assert.equal(step.state.progress,1);assert.equal(step.complication,true);
+step=E.advancePersonalTask(step.state,{rating:10,roll:10});assert.equal(step.state.status,'completed');
+assert.throws(()=>E.advancePersonalTask(step.state,{rating:10,roll:1}));
+assert.equal(E.advancePersonalTask(E.startPersonalTask({goal:4,attempts:1}),{rating:10,roll:1}).state.status,'failed');
+let contest=E.startPersonalContest({goal:2,rounds:3});
+contest=E.advancePersonalContest(contest,{rating:10,roll:9},{rating:10,roll:8}).state;
+contest=E.advancePersonalContest(contest,{rating:10,roll:10},{rating:10,roll:10}).state;
+assert.equal(contest.left,1);assert.equal(contest.right,0);
+contest=E.advancePersonalContest(contest,{rating:10,roll:8},{rating:10,roll:9}).state;assert.equal(contest.status,'draw');
+assert.throws(()=>E.advancePersonalContest(contest,{rating:10,roll:1},{rating:10,roll:1}));
