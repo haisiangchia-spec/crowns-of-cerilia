@@ -154,3 +154,11 @@ assert.equal(E.validateTacticalMove(moveEnc,moved.model,path).ok,false);
 assert.equal(E.validateTacticalMove(moveEnc,mover,{...path,enteredZones:[{id:'enemy',first:true}]}).ok,false);
 assert.equal(E.validateTacticalMove(moveEnc,mover,{...path,intent:'charge',targets:[{id:'enemy',side:'b',visibleAtStart:true,baseContact:true}],enteredZones:[{id:'enemy',first:true}]}).ok,true);
 assert.equal(E.validateTacticalMove(moveEnc,{...mover,prone:true},path).ok,false);
+
+assert.deepEqual(E.woundTarget(2,7),[6,4]);assert.deepEqual(E.woundTarget(1,9),[]);assert.deepEqual(E.woundTarget(4,1),[3]);assert.equal(E.tacticalWound(2,7,[6,4]).wounded,true);assert.equal(E.tacticalWound(2,7,[6,3]).wounded,false);
+let se=E.finishTacticalSide(moveEnc,'a',true);se=E.finishTacticalSide(se,'b',true);se=E.advanceTacticalPhase(se,{approved:true,phaseEffectsResolved:true});
+const archer={id:'archer',side:'a',M:6,Sv:'4+',rangedWeapon:'gear.bow'};const enemy={id:'enemy',side:'b',D:4};const shot={approved:true,visible:true,distance:20,hitRoll:4,woundRolls:[5]};
+const sr=E.resolveTacticalShot(se,archer,enemy,shot);assert.equal(sr.ok,true,JSON.stringify(sr));assert.equal(sr.pendingWound.modelId,'enemy');assert.equal(E.resolveTacticalShot(se,sr.shooter,enemy,shot).ok,false);
+assert.equal(E.resolveTacticalShot(se,{...archer,rangedWeapon:'gear.crossbow',lastMoveEncounter:se.id,lastMoveRound:se.round,movementSpent:1},enemy,shot).ok,false);
+assert.equal(E.resolveTacticalShot(se,archer,enemy,{...shot,obstructions:[{kind:'terrain',roll:3}]}).pendingWound,null);
+assert.equal(E.resolveTacticalShot(se,archer,enemy,{...shot,obstructions:[{kind:'model',id:'ally',side:'a',D:3,roll:3}]}).ok,false);

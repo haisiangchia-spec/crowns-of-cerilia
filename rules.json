@@ -1,5 +1,5 @@
 {
-  "version": "0.2.80",
+  "version": "0.2.81",
   "rules": [
     {
       "id": "creation.guide",
@@ -3694,7 +3694,12 @@
       "skill": "Bow",
       "defence": 0,
       "priceSP": 20,
-      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification. Native missile profile adopted; javelin uses throwing spear where applicable.",
+      "missile": {
+        "range": 24,
+        "S": 2,
+        "move": "half"
+      }
     },
     {
       "id": "gear.crossbow",
@@ -3706,7 +3711,12 @@
       "skill": "Crossbow",
       "defence": 0,
       "priceSP": 40,
-      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification. Native missile profile adopted; javelin uses throwing spear where applicable.",
+      "missile": {
+        "range": 24,
+        "S": 4,
+        "move": "none"
+      }
     },
     {
       "id": "gear.javelin",
@@ -3718,7 +3728,12 @@
       "skill": "Throwing",
       "defence": 0,
       "priceSP": 8,
-      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification."
+      "effect": "Experimental personal silver-piece price; native tactical wargear effects and mount profiles pending verification. Native missile profile adopted; javelin uses throwing spear where applicable.",
+      "missile": {
+        "range": 8,
+        "S": 3,
+        "move": "full"
+      }
     },
     {
       "id": "gear.clothes",
@@ -7672,6 +7687,38 @@
       "effect": "Use native D6 tests, not Athletics D20, during tactical movement. Low obstacles up to half model height are crossed normally; taller obstacles up to model height use Jump; climbable surfaces above height use Climb; gaps up to twice model height use Leap if reachable. Jump/Leap horizontal distance counts; climbing vertical distance costs double. Roll 1 fails and stops, with falls for Leap and applicable Climb; 2–5 succeeds but normally ends movement, with native minimum-distance charge exception; 6 permits remaining movement. Climbing may span turns; cavalry cannot climb. Falling damage, terrain special rules and Courage interaction require separate resolution. Outside tactical combat use existing personal exploration rules.",
       "chapter": "combat",
       "category": "Movement",
+      "status": "working"
+    },
+    {
+      "id": "combat.shooting",
+      "name": "Shooting attacks",
+      "effect": "During the Shoot Phase, eligible models shoot once in side order; Expert Shot permits two. Use actual ranged equipment, line of sight and base-to-base range. Engaged, prone, incapacitated or traversal-testing models cannot shoot. Bow allows half Move, crossbow no movement, throwing spear full Move. Movement worsens Shoot by 1; natural 6 always hits. Difficult terrain counts against the movement allowance. Declare weapon and target first.",
+      "chapter": "combat",
+      "category": "Shooting",
+      "status": "working"
+    },
+    {
+      "id": "combat.obstruction",
+      "name": "Obstructions and friendly fire",
+      "effect": "After a hit, test intervening obstructions in order on D6: 4+ passes, otherwise the shot hits the intervening model or stops at terrain. The GM declares whether a side may risk friendly fire as a scenario alignment policy; ordinarily it may not. If allowed to shoot into combat, resolve external obstructions first, then 4+ hits intended enemy, otherwise closest visible friendly combatant. Shooter-contact cover exceptions and exact geometry are GM assessed. Sharpshooter cavalry allocation and Heroic Accuracy rerolls are deferred.",
+      "chapter": "combat",
+      "category": "Shooting",
+      "status": "working"
+    },
+    {
+      "id": "combat.wounds",
+      "name": "Strength versus Defence",
+      "effect": "Use the native Strength/Defence wound table for both shooting and strikes. A high Defence may require two sequential successful dice; impossible entries cannot wound. Successful shooting wounds enter a pending wound record; Fate, casualty removal and RPG injury consequences resolve separately before the next shot. Do not treat a hit as automatic injury.",
+      "chapter": "combat",
+      "category": "Shooting",
+      "status": "working"
+    },
+    {
+      "id": "combat.throwing-charge",
+      "name": "Throwing weapons on a charge",
+      "effect": "Native throwing spear charge attack is allowed once per turn, normally at 1 inch before contact, without movement hit penalty; if target survives the charge must continue against it, if slain movement may continue legally. This interrupt is documented but not executed by the ordinary Shoot Phase resolver. Do not use it to obtain a second ordinary shot.",
+      "chapter": "combat",
+      "category": "Shooting",
       "status": "working"
     }
   ],
@@ -19089,6 +19136,60 @@
           "title": "7. Measured movement validation",
           "paragraphs": [
             "The engine validates measured path costs, posture, basic zone restrictions, eligible charges and one normal activation per model. GM supplies geometry, visibility, first-zone and Courage information and applies engagement to target models. The validator does not calculate board geometry or automatically implement unusual native exceptions, forced movement, multi-turn climbing position or Heroic Move. Use the native rules for these cases."
+          ]
+        },
+        {
+          "title": "8. Shooting attacks",
+          "paragraphs": [
+            "During the Shoot Phase, eligible models shoot once in side order; Expert Shot permits two. Use actual ranged equipment, line of sight and base-to-base range. Engaged, prone, incapacitated or traversal-testing models cannot shoot. Bow allows half Move, crossbow no movement, throwing spear full Move. Movement worsens Shoot by 1; natural 6 always hits. Difficult terrain counts against the movement allowance. Declare weapon and target first."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Weapon",
+                "Range",
+                "Strength",
+                "Movement"
+              ],
+              "rows": [
+                [
+                  "Bow",
+                  "24 inches",
+                  2,
+                  "Half"
+                ],
+                [
+                  "Crossbow",
+                  "24 inches",
+                  4,
+                  "None"
+                ],
+                [
+                  "Javelin",
+                  "8 inches",
+                  3,
+                  "Full"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "9. Obstructions and friendly fire",
+          "paragraphs": [
+            "After a hit, test intervening obstructions in order on D6: 4+ passes, otherwise the shot hits the intervening model or stops at terrain. The GM declares whether a side may risk friendly fire as a scenario alignment policy; ordinarily it may not. If allowed to shoot into combat, resolve external obstructions first, then 4+ hits intended enemy, otherwise closest visible friendly combatant. Shooter-contact cover exceptions and exact geometry are GM assessed. Sharpshooter cavalry allocation and Heroic Accuracy rerolls are deferred."
+          ]
+        },
+        {
+          "title": "10. Strength versus Defence",
+          "paragraphs": [
+            "Use the native Strength/Defence wound table for both shooting and strikes. A high Defence may require two sequential successful dice; impossible entries cannot wound. Successful shooting wounds enter a pending wound record; Fate, casualty removal and RPG injury consequences resolve separately before the next shot. Do not treat a hit as automatic injury."
+          ]
+        },
+        {
+          "title": "11. Throwing weapons on a charge",
+          "paragraphs": [
+            "Native throwing spear charge attack is allowed once per turn, normally at 1 inch before contact, without movement hit penalty; if target survives the charge must continue against it, if slain movement may continue legally. This interrupt is documented but not executed by the ordinary Shoot Phase resolver. Do not use it to obtain a second ordinary shot."
           ]
         }
       ]
