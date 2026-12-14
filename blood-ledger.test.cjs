@@ -142,3 +142,15 @@ enc=E.advanceTacticalPhase(enc,{approved:true,phaseEffectsResolved:true,engageme
 enc=E.advanceTacticalPhase(enc,{approved:true,endEffectsResolved:true,objectivesChecked:true});
 enc=E.tacticalPriorityRoll(enc,[4,4]);assert.equal(enc.chooser,'gm');assert.equal(enc.round,2);
 assert.equal(E.tacticalEncounterClock(enc).battle,'gate');
+
+assert.equal(E.tacticalMovementCost([{distance:2,terrain:'open'},{distance:2,terrain:'difficult'}]),6);
+assert.equal(E.tacticalTraversal({kind:'jump',roll:4,remaining:4,distance:1,modelHeight:2,obstacleHeight:1.5}).chargeException,true);
+assert.equal(E.tacticalTraversal({kind:'climb',roll:6,remaining:4,distance:5,modelHeight:2,obstacleHeight:5}).crossed,false);
+assert.equal(E.tacticalTraversal({kind:'leap',roll:1,remaining:4,distance:3,modelHeight:2,gapWidth:3}).fall,true);
+let moveEnc=E.startTacticalEncounter({id:'move-test',day:1,sides:['a','b']});moveEnc=E.chooseTacticalPriority(E.tacticalPriorityRoll(moveEnc,[6,1]),'a','a');moveEnc=E.advanceTacticalPhase(moveEnc,{approved:true,endPriorityResolved:true});
+const mover={id:'m',side:'a',M:6};const path={approved:true,geometryApproved:true,pathClear:true,intent:'move',segments:[{distance:3,terrain:'difficult'}]};
+const moved=E.validateTacticalMove(moveEnc,mover,path);assert.equal(moved.ok,true);assert.equal(moved.cost,6);
+assert.equal(E.validateTacticalMove(moveEnc,moved.model,path).ok,false);
+assert.equal(E.validateTacticalMove(moveEnc,mover,{...path,enteredZones:[{id:'enemy',first:true}]}).ok,false);
+assert.equal(E.validateTacticalMove(moveEnc,mover,{...path,intent:'charge',targets:[{id:'enemy',side:'b',visibleAtStart:true,baseContact:true}],enteredZones:[{id:'enemy',first:true}]}).ok,true);
+assert.equal(E.validateTacticalMove(moveEnc,{...mover,prone:true},path).ok,false);

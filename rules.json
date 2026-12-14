@@ -1,5 +1,5 @@
 {
-  "version": "0.2.79",
+  "version": "0.2.80",
   "rules": [
     {
       "id": "creation.guide",
@@ -7648,6 +7648,30 @@
       "effect": "Normally combine all cooperating players and retainers into one side and GM opponents into the other. Players agree activation order within their side. Do not roll personal initiative. Independent third factions require a separate scenario ruling. Define victory, retreat and termination conditions before battle; do not automatically import matched-play scoring or army break thresholds into every RPG encounter. No resource refresh on phase change or encounter entry.",
       "chapter": "combat",
       "category": "Turn procedure",
+      "status": "working"
+    },
+    {
+      "id": "combat.movement",
+      "name": "Movement and activation",
+      "effect": "Measure actual path in inches using the same base reference point. An eligible model activates once during its side's Move Phase; an engaged model cannot activate. Open ground uses normal distance, difficult terrain doubles the cost while any part of the base is in it. Bases cannot overlap or pass through other models; agree terrain, clearance and visibility. Ordinary facing is cosmetic. Board exits require explicit scenario permission. Standing up or lying down spends half Move; never both in one activation.",
+      "chapter": "combat",
+      "category": "Movement",
+      "status": "working"
+    },
+    {
+      "id": "combat.control-zones",
+      "name": "Control zones and charges",
+      "effect": "Unengaged standing models project a 1-inch zone from their base, blocked by obstacles and impassable terrain. Ordinary voluntary movement cannot enter hostile zones. Starting inside a zone permits remaining, charging an appropriate enemy, or moving away without approaching an uncharged enemy. A charge requires initial visibility, movement to base contact and any required Courage test. First reachable zone entered determines the target; simultaneous entry permits choice. After committing, other zones may be ignored as native rules allow. Engagement removes control zones and ends activation. Multiple charges require simultaneous legal contact. Native exceptions for inaccessible zone owners, defended barriers and forced movement remain GM adjudicated.",
+      "chapter": "combat",
+      "category": "Movement",
+      "status": "working"
+    },
+    {
+      "id": "combat.terrain-traversal",
+      "name": "Terrain traversal",
+      "effect": "Use native D6 tests, not Athletics D20, during tactical movement. Low obstacles up to half model height are crossed normally; taller obstacles up to model height use Jump; climbable surfaces above height use Climb; gaps up to twice model height use Leap if reachable. Jump/Leap horizontal distance counts; climbing vertical distance costs double. Roll 1 fails and stops, with falls for Leap and applicable Climb; 2–5 succeeds but normally ends movement, with native minimum-distance charge exception; 6 permits remaining movement. Climbing may span turns; cavalry cannot climb. Falling damage, terrain special rules and Courage interaction require separate resolution. Outside tactical combat use existing personal exploration rules.",
+      "chapter": "combat",
+      "category": "Movement",
       "status": "working"
     }
   ],
@@ -19023,6 +19047,48 @@
           "paragraphs": [
             "Normally combine all cooperating players and retainers into one side and GM opponents into the other. Players agree activation order within their side. Do not roll personal initiative. Independent third factions require a separate scenario ruling. Define victory, retreat and termination conditions before battle; do not automatically import matched-play scoring or army break thresholds into every RPG encounter. No resource refresh on phase change or encounter entry.",
             "The encounter identifier and round feed the shared blood ability clock. Character records and spent resources persist across encounters. The phase engine does not yet execute movement, attacks, Heroic interrupts or end-phase effects; the GM confirms these when complete."
+          ]
+        },
+        {
+          "title": "4. Movement and activation",
+          "paragraphs": [
+            "Measure actual path in inches using the same base reference point. An eligible model activates once during its side's Move Phase; an engaged model cannot activate. Open ground uses normal distance, difficult terrain doubles the cost while any part of the base is in it. Bases cannot overlap or pass through other models; agree terrain, clearance and visibility. Ordinary facing is cosmetic. Board exits require explicit scenario permission. Standing up or lying down spends half Move; never both in one activation."
+          ],
+          "links": [
+            [
+              "Personal resolution",
+              "roleplay"
+            ]
+          ]
+        },
+        {
+          "title": "5. Control zones and charges",
+          "paragraphs": [
+            "Unengaged standing models project a 1-inch zone from their base, blocked by obstacles and impassable terrain. Ordinary voluntary movement cannot enter hostile zones. Starting inside a zone permits remaining, charging an appropriate enemy, or moving away without approaching an uncharged enemy. A charge requires initial visibility, movement to base contact and any required Courage test. First reachable zone entered determines the target; simultaneous entry permits choice. After committing, other zones may be ignored as native rules allow. Engagement removes control zones and ends activation. Multiple charges require simultaneous legal contact. Native exceptions for inaccessible zone owners, defended barriers and forced movement remain GM adjudicated."
+          ],
+          "links": [
+            [
+              "Personal resolution",
+              "roleplay"
+            ]
+          ]
+        },
+        {
+          "title": "6. Terrain traversal",
+          "paragraphs": [
+            "Use native D6 tests, not Athletics D20, during tactical movement. Low obstacles up to half model height are crossed normally; taller obstacles up to model height use Jump; climbable surfaces above height use Climb; gaps up to twice model height use Leap if reachable. Jump/Leap horizontal distance counts; climbing vertical distance costs double. Roll 1 fails and stops, with falls for Leap and applicable Climb; 2–5 succeeds but normally ends movement, with native minimum-distance charge exception; 6 permits remaining movement. Climbing may span turns; cavalry cannot climb. Falling damage, terrain special rules and Courage interaction require separate resolution. Outside tactical combat use existing personal exploration rules."
+          ],
+          "links": [
+            [
+              "Personal resolution",
+              "roleplay"
+            ]
+          ]
+        },
+        {
+          "title": "7. Measured movement validation",
+          "paragraphs": [
+            "The engine validates measured path costs, posture, basic zone restrictions, eligible charges and one normal activation per model. GM supplies geometry, visibility, first-zone and Courage information and applies engagement to target models. The validator does not calculate board geometry or automatically implement unusual native exceptions, forced movement, multi-turn climbing position or Heroic Move. Use the native rules for these cases."
           ]
         }
       ]
