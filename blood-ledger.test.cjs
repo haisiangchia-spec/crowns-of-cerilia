@@ -107,3 +107,8 @@ assert.equal(E.resolveEnvironmentalHazard(drowning.record,rules,hazard).ok,false
 const tired=E.resolveEnvironmentalHazard(explorer,rules,{approved:true,hazard:'fatigue',severity:'minor',eventId:'march-1',roll:20});assert.equal(tired.fatigue.penalty,-5);assert.equal(tired.injury,null);
 const trap=E.resolveEnvironmentalHazard(explorer,rules,{approved:true,hazard:'trap',severity:'lethal',eventId:'trap-1',roll:20});assert.equal(trap.detected,false);assert.equal(trap.injury,null);
 assert.equal(E.resolveEnvironmentalHazard(explorer,rules,{...hazard,roll:5}).injury,null);
+
+const wc={};const w1=E.spendPersonalWill(wc,2,1,1);assert.equal(E.personalWillState(w1,2,1).remaining,1);assert.equal(E.personalWillState(w1,2,2).remaining,1);assert.throws(()=>E.spendPersonalWill(w1,2,1,2));assert.equal(E.personalWillState(E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,day:2}),2,2).remaining,2);assert.throws(()=>E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,day:1}));
+const magician={species:'human',age:35,attributes:{STR:6,DEX:6,CON:10,INT:14,APP:6,BLD:0},skills:{'Arcane Magic':10,Discipline:10},tradition:'arcane',arts:{Creo:4,Ignem:4},spells:['spell.kindle'],talents:['Magical Reserves I']};
+const castReq={approved:true,mode:'personal',inCombat:false,combatCarryover:false,kind:'formulaic',spellId:'spell.kindle',day:1,roll:10,resistanceRequired:false};
+const casting=E.castPersonalMagic(magician,rules,castReq);assert.equal(casting.ok,true,JSON.stringify(casting));assert.equal(casting.applied,true);assert.equal(casting.record.willState.spent,1);assert.equal(E.castPersonalMagic(magician,rules,{...castReq,inCombat:true}).ok,false);

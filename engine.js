@@ -678,5 +678,64 @@ function resolveEnvironmentalHazard(record,rules,request,options={}){
  return {...check,record:next,injury,requiresImmediateCheck:level==='mortal',fatigue: h.kind==='fatigue'&&!check.success?{penalty:-5,skills:h.affected,expires:'adequate rest'}:null,detected:['surprise','trap'].includes(h.kind)?check.success:null};
 }
 
-const engine={explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+/* One ordinary Will expenditure ledger across personal and tactical modes.
+   Temporary inspiration and renewable Will are not ordinary pool points. */
+function personalWillState(record,capacity,day){
+ if(!Number.isSafeInteger(capacity)||capacity<0||!Number.isSafeInteger(day)||day<1)throw Error('Invalid Will capacity or day');
+ const s=record.willState??{version:1,spent:0,day,lastRestDay:0};
+ if(s.version!==1||!Number.isSafeInteger(s.spent)||s.spent<0||!Number.isSafeInteger(s.day)||s.day<1||day<s.day||!Number.isSafeInteger(s.lastRestDay)||s.lastRestDay<0||s.lastRestDay>s.day)throw Error('Invalid Will ledger');
+ return {...s,day,capacity,remaining:Math.max(0,capacity-s.spent)};
+}
+function spendPersonalWill(record,capacity,day,amount){
+ const s=personalWillState(record,capacity,day);
+ if(!Number.isSafeInteger(amount)||amount<0||amount>s.remaining)throw Error('Insufficient Will');
+ return {...record,willState:{version:1,day,spent:s.spent+amount,lastRestDay:s.lastRestDay}};
+}
+function recoverPersonalWill(record,capacity,request){
+ if(request.approved!==true||request.fullRest!==true||request.inEncounter===true||record.dead)throw Error('Approved rest outside encounter required');
+ const s=personalWillState(record,capacity,request.day);
+ if(request.day<=s.lastRestDay||request.day<= (record.willState?.day??0))throw Error('Rest requires a new campaign day');
+ return {...record,willState:{version:1,day:request.day,spent:0,lastRestDay:request.day}};
+}
+function castPersonalMagic(record,rules,request,options={}){
+ const fail=message=>({ok:false,errors:[message]});
+ try{
+ if(!request||request.approved!==true||request.mode!=='personal'||request.inCombat!==false||request.combatCarryover!==false||record.dead||injuryModifiers(record.injuries||[],'').blocked)return fail('Approved noncombat personal casting required');
+ const x=evaluate(record,rules,options),access=magicEligibility(record,rules,options);
+ if(x.errors.length||access.errors.length||access.path==='none')return fail('Eligible caster required');
+ let technique,form,complexity,spell=null;
+ if(request.kind==='formulaic'){
+ spell=rules.rules.find(s=>s.id===request.spellId&&s.id.startsWith('spell.'));
+ if(!spell||!x.spells.some(s=>s.id===spell.id))return fail('Eligible known or granted spell required');
+ ({technique,form,complexity}=spell);
+ if(spell.tactical!=='None'&&request.noncombatEffectApproved!==true)return fail('Combat-mapped spell requires approved noncombat application');
+ }else if(request.kind==='spontaneous'){
+ ({technique,form,complexity}=request);
+ if(![2,4,8,12,16].includes(complexity)||request.effectApproved!==true||request.directDamage!==false||request.healing!==false||request.combatBuff!==false)return fail('Approved bounded spontaneous effect required');
+ if(access.path==='priest'&&request.portfolioApproved!==true)return fail('Divine portfolio permission required');
+ if(access.path==='priest'&&request.replicatesProhibitedSpell!==false)return fail('Prohibited spell replication must be excluded');
+ }else return fail('Unknown casting method');
+ if(!rules.rules.some(a=>a.id.startsWith('art.')&&a.category==='Technique'&&a.name===technique)||!rules.rules.some(a=>a.id.startsWith('art.')&&a.category==='Form'&&a.name===form))return fail('Invalid Technique or Form');
+ const margin=(x.arts[technique]||0)+(x.arts[form]||0)-complexity;
+ if(!x.arts[technique]||!x.arts[form]||margin<0)return fail('Insufficient learned Arts');
+ if(request.willLocked===true)return fail('Will locked');
+ const cost=request.kind==='formulaic'||complexity<=8?1:2;
+ const mod=personalModifier(request.difficulty??'standard',request.circumstances??[]);
+ const target=Math.max(0,Math.min(20,(request.kind==='formulaic'?15:10)+margin+mod.total));
+ const check=resolveD20(target,request.roll);
+ let resistance=null,applied=['success','critical'].includes(check.outcome);
+ if(typeof request.resistanceRequired!=='boolean')return fail('Declare resistance requirement before casting');
+ if(request.resistanceRequired){
+ const r=request.resistance;
+ if(!r||r.approved!==true||!Number.isInteger(r.rating)||!Number.isInteger(r.roll))return fail('Approved resistance check required');
+ resistance=opposedD20({rating:target,roll:request.roll},{rating:r.rating,roll:r.roll,modifier:r.modifier??0});
+ applied=resistance.winner==='left';
+ }
+ const next=spendPersonalWill(record,x.profile.Will,request.day,cost);
+ return {ok:true,record:next,check,resistance,applied,cost,margin,spellId:spell?.id??null,complication:check.outcome==='fumble',requiresGMAdjudication:true};
+ }catch(error){return fail(error.message);}
+}
+
+const engine={personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.75",
+  "version": "0.2.76",
   "rules": [
     {
       "id": "creation.guide",
@@ -942,7 +942,7 @@
       "chapter": "roleplay",
       "category": "Magic resolution",
       "name": "Spontaneous roleplaying magic",
-      "effect": "Draft D20 model: margin = Technique + Form − effect complexity. Require margin >=0 and both Arts learned. Spontaneous target = clamp(10 + margin,0,20); learned target = clamp(15 + margin,0,20). Apply relevant ordinary RPG modifiers before clamp. Trivial 2, minor 4, modest 8, demanding 12, major personal 16. No general casting skill. Resource/fatigue costs pending; no spontaneous tactical attack or buff, free healing, or army effect via roleplay loophole. Divine spontaneous effects require explicit deity portfolio permission; they cannot replicate prohibited or ungranted formulaic effects. Arcane spontaneous effects may explore new combinations within personal scale and tradition restrictions.",
+      "effect": "Personal casting uses learned Technique and Form, both at least 1, with combined score at least complexity. Formulaic target 15 + margin; spontaneous target 10 + margin; apply ordinary difficulty/circumstances, then clamp 0–20. Formulaic costs 1 Will; spontaneous costs 1 Will at complexity 2–8, 2 Will at 12–16. All attempts spend Will, including failure, fumble and successful resistance. No spontaneous direct damage, healing or combat buffs. Divine spontaneous effects require portfolio approval and cannot reproduce prohibited or ungranted effects. No combat carryover or tactical substitution.",
       "status": "draft"
     },
     {
@@ -7608,6 +7608,22 @@
       "effect": "Failed fatigue checks impose a temporary −5 on affected physical exertion and vigilance checks until adequate rest. Repeated fatigue does not stack; worsening deprivation may create a distinct hunger or exposure hazard. No new resource pool. Awareness detects traps or surprise; failure does not automatically injure, but exposes the character to the separately established consequence. Alertness guarantees its existing opportunity to check. Apply matching blood protections, equipment and preparation once. Do not make repeated checks against unchanged circumstances.",
       "chapter": "roleplay",
       "category": "Exploration",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.magic-will",
+      "name": "Personal Will and rest",
+      "effect": "Use the existing ordinary profile Will pool, shared with tactical magic and resistance. Record spent points, not a fresh pool on encounter entry. A full GM-approved rest on a new campaign day outside encounters restores ordinary Will; no repeat restoration on the same day. Temporary inspiration, renewable Will and lockouts retain their own rules. Characters with zero ordinary Will cannot attempt meaningful personal spells until they acquire an eligible reserve; routine narrative magical colour requires no mechanical effect. Tactical integration must use the same spend ledger.",
+      "chapter": "roleplay",
+      "category": "Magic resolution",
+      "status": "working"
+    },
+    {
+      "id": "roleplay.magic-resistance",
+      "name": "Personal casting and resistance",
+      "effect": "Before casting, declare scope, targets, resistance and consequences. If a hostile effect permits resistance, use the ordinary opposed D20 procedure against the appropriate effective resistance skill, normally Discipline; ties preserve the status quo. A resisted spell still spends Will. Critical success does not automatically increase damage, duration or targets. A fumble wastes the Will and causes a GM-adjudicated magical complication. No personal casting during tactical combat or carryover of personal effects as tactical buffs. Verified MESBG powers use their own casting and resistance procedure in combat.",
+      "chapter": "roleplay",
+      "category": "Magic resolution",
       "status": "working"
     }
   ],
@@ -18712,6 +18728,41 @@
           "paragraphs": [
             "Failed fatigue checks impose a temporary −5 on affected physical exertion and vigilance checks until adequate rest. Repeated fatigue does not stack; worsening deprivation may create a distinct hunger or exposure hazard. No new resource pool. Awareness detects traps or surprise; failure does not automatically injure, but exposes the character to the separately established consequence. Alertness guarantees its existing opportunity to check. Apply matching blood protections, equipment and preparation once. Do not make repeated checks against unchanged circumstances."
           ]
+        },
+        {
+          "title": "14. Personal magic",
+          "paragraphs": [
+            "Personal casting uses learned Technique and Form, both at least 1, with combined score at least complexity. Formulaic target 15 + margin; spontaneous target 10 + margin; apply ordinary difficulty/circumstances, then clamp 0–20. Formulaic costs 1 Will; spontaneous costs 1 Will at complexity 2–8, 2 Will at 12–16. All attempts spend Will, including failure, fumble and successful resistance. No spontaneous direct damage, healing or combat buffs. Divine spontaneous effects require portfolio approval and cannot reproduce prohibited or ungranted effects. No combat carryover or tactical substitution.",
+            "Use the existing ordinary profile Will pool, shared with tactical magic and resistance. Record spent points, not a fresh pool on encounter entry. A full GM-approved rest on a new campaign day outside encounters restores ordinary Will; no repeat restoration on the same day. Temporary inspiration, renewable Will and lockouts retain their own rules. Characters with zero ordinary Will cannot attempt meaningful personal spells until they acquire an eligible reserve; routine narrative magical colour requires no mechanical effect. Tactical integration must use the same spend ledger.",
+            "Before casting, declare scope, targets, resistance and consequences. If a hostile effect permits resistance, use the ordinary opposed D20 procedure against the appropriate effective resistance skill, normally Discipline; ties preserve the status quo. A resisted spell still spends Will. Critical success does not automatically increase damage, duration or targets. A fumble wastes the Will and causes a GM-adjudicated magical complication. No personal casting during tactical combat or carryover of personal effects as tactical buffs. Verified MESBG powers use their own casting and resistance procedure in combat."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Method",
+                "Target before modifiers",
+                "Will"
+              ],
+              "rows": [
+                [
+                  "Formulaic",
+                  "15 + Art margin",
+                  "1"
+                ],
+                [
+                  "Spontaneous (2–8)",
+                  "10 + Art margin",
+                  "1"
+                ],
+                [
+                  "Spontaneous (12–16)",
+                  "10 + Art margin",
+                  "2"
+                ]
+              ]
+            }
+          ],
+          "example": "Creo 6 and Ignem 6 give a margin of 8 for Kindle Flame (complexity 4). Formulaic target 23 becomes 20 after clamping. The spell spends one Will even on failure or resistance."
         }
       ]
     }
