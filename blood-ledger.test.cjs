@@ -189,3 +189,20 @@ assert.equal(E.tacticalHeroicRemaining(fateResult.encounter,heroicFighters[2],'M
 assert.equal(E.resolveTacticalFate(fateResult.encounter,heroicFighters[2],{approved:true,woundId:pendingId,rolls:[]}).ok,false);
 const unsaved=E.resolveTacticalFate(fateResult.encounter,heroicFighters[2],{approved:true,woundId:fateResult.encounter.pendingHeroicWounds[1].id,rolls:[]});
 assert.deepEqual(unsaved.wound,{modelId:'foe',count:1});
+
+const rangedHero={...archer,Might:2,Fate:1};
+const rangedBoost=E.resolveTacticalShot(se,rangedHero,enemy,{...shot,hitRoll:3,hitMight:1,woundRolls:[4],woundMight:[1]});
+assert.equal(rangedBoost.ok,true,JSON.stringify(rangedBoost));
+assert.equal(E.tacticalHeroicRemaining(rangedBoost.encounter,rangedHero,'Might'),0);
+assert.equal(rangedBoost.pendingWound.modelId,'enemy');
+assert.equal(E.resolveTacticalShot(rangedBoost.encounter,rangedBoost.shooter,enemy,shot).ok,false);
+const rangedSave=E.resolveTacticalFate(rangedBoost.encounter,{...enemy,Fate:1},{approved:true,woundId:rangedBoost.encounter.pendingHeroicWounds[0].id,rolls:[{roll:4}]});
+assert.equal(rangedSave.saved,true);
+const thrower={...archer,rangedWeapon:'gear.javelin'};
+const throwReq={...shot,chargeThrow:true,chargeApproved:true,chargePath:true,distance:1,woundRolls:[5]};
+const chargeShot=E.resolveTacticalShot(moveEnc,thrower,enemy,throwReq);
+assert.equal(chargeShot.ok,true,JSON.stringify(chargeShot));
+assert.equal(chargeShot.chargeContinuation.requiredIfAlive,true);
+assert.equal(E.resolveTacticalShot(moveEnc,chargeShot.shooter,enemy,throwReq).ok,false);
+assert.equal(E.resolveTacticalShot(moveEnc,thrower,enemy,{...throwReq,distance:2}).ok,false);
+assert.equal(E.resolveTacticalShot(se,chargeShot.shooter,enemy,shot).ok,false);
