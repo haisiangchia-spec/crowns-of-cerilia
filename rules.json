@@ -1,5 +1,5 @@
 {
-  "version": "0.2.77",
+  "version": "0.2.78",
   "rules": [
     {
       "id": "creation.guide",
@@ -165,7 +165,7 @@
       "id": "rule.8",
       "category": "Combat",
       "name": "Tactical baseline",
-      "effect": "MESBG 2024 edition plus current official errata; reskin existing profiles, wargear and rules first. Points for comparison only. Fight and Shoot derive from skills; Strength from Athletics; Defence from species and gear; heroic characteristics from talents. Courage and Intelligence conversion remain unresolved.",
+      "effect": "MESBG 2024 edition and applicable official errata. Derived on-foot profile uses effective skills, talents and equipment. Courage uses Valorous; Intelligence uses highest effective Awareness, Battle or Discipline. Conditional abilities, mounts and tactical spell execution require separate rules.",
       "status": "working",
       "chapter": "combat"
     },
@@ -559,7 +559,7 @@
       "category": "Calibration finding",
       "name": "Attacks independent of Fight",
       "status": "draft",
-      "effect": "Captain of Rohan has Fight 4 and Attacks 2. Current Martial Mastery prerequisite Weapon 16 forces Fight 5. Candidate: Martial Mastery requires Weapon 16 OR (Weapon 10 AND Battle 16); applies to Rohan captain package, pending approval. Do not silently change existing talent."
+      "effect": "Adopted: Martial Mastery requires Weapon 16 OR (Weapon 10 AND Battle 16). Attacks are independent of Fight."
     },
     {
       "id": "calibration.athletics",
@@ -583,7 +583,7 @@
       "category": "Calibration finding",
       "name": "Exceptional heroic resources",
       "status": "draft",
-      "effect": "Boromir benchmark has 6 Might; Aragorn has recurring free Might. Ordinary Might chain stops at 3. Treat exceptional resources as distinct candidate talents, not automatic extensions of skill or bloodline."
+      "effect": "Ordinary Might up to 3, exceptional milestone-gated Initiative IV–VI up to 6; Mighty Hero provides conditional renewable Might. No automatic extensions by skill or bloodline."
     },
     {
       "id": "calibration.guard",
@@ -958,7 +958,7 @@
       "chapter": "personal-magic",
       "category": "Tactical resolution",
       "name": "Tactical spell manifestations",
-      "effect": "Only explicitly learned arcane or granted divine eligible spells with verified MESBG mapping enter the tactical profile. Native casting, range, resistance, duration and effects. Draft casting value: 5+ at margin 0–3, 4+ at 4–7, 3+ at 8+, always limited by the verified source power/profile range of casting values; no automatic effect or range improvement. Personal Will is shared across spells and resistance. One attempt per activation subject to native rules. No free reset on mode switch.",
+      "effect": "Only explicitly learned arcane or granted divine eligible spells with verified MESBG mapping enter the tactical profile. Native casting, range, resistance, duration and effects. Draft casting value: 5+ at margin 0–3, 4+ at 4–7, 3+ at 8+, always limited by the verified source power/profile range of casting values; no automatic effect or range improvement. Personal Will is shared across spells and resistance. One attempt per activation subject to native rules. No free reset on mode switch. Candidate calculation uses Arts margin only; 3+ minimum before individual spell floor. Arcane/Divine Magic skills may remain reserve prerequisites, not a second casting roll. No candidate is a verified combat spell.",
       "status": "draft"
     },
     {
@@ -3485,8 +3485,8 @@
       "chapter": "profiles",
       "category": "Conversion draft",
       "name": "Courage from Valorous",
-      "effect": "Valorous 0–5:10+, 6–8:9+, 9–11:8+, 12–14:7+, 15–17:6+, 18–19:5+, 20:4+. Candidate Steadfast talent provides alternative Discipline pathway; not priced or adopted. No temporary inspiration changes base Courage.",
-      "status": "draft"
+      "effect": "Valorous 0–5:10+, 6–8:9+, 9–11:8+, 12–14:7+, 15–17:6+, 18–19:5+, 20:4+. Use current Valorous Trait, legacy field only as fallback. No temporary inspiration changes base Courage. Steadfast alternative not adopted.",
+      "status": "working"
     },
     {
       "id": "conversion.intelligence",
@@ -3494,7 +3494,7 @@
       "category": "Conversion draft",
       "name": "Intelligence from learned skills",
       "effect": "Highest effective Awareness, Battle or Discipline: 0–5:9+, 6–9:8+, 10–14:7+, 15–18:6+, 19–23:5+, 24+:4+. Candidate for profile calibration; no temporary inspiration changes base Intelligence.",
-      "status": "draft"
+      "status": "working"
     },
     {
       "id": "lab.budget",
@@ -18776,6 +18776,174 @@
           "paragraphs": [
             "Use the character's effective injury-adjusted skill, then apply approved modifiers once. Apply the strongest positive contextual blood/virtue/specialisation bonus and retain negative modifiers. Fatigue is a separate −5 penalty to its listed skills until approved adequate rest outside an encounter. Mortal or dead characters cannot make ordinary skill checks.",
             "For personal magical resistance use the target's actual effective skill and approved context. Ordinary Will recovery requires explicit full rest outside an encounter on a new campaign day. Persist all returned records, including injury, fatigue, Will and blood expenditure. The GM adjudicates narrative consequences; tactical and campaign state orchestration remain separate."
+          ]
+        }
+      ]
+    },
+    "profiles": {
+      "intro": "Derive on-foot tactical characteristics from the character record. Use MESBG 2024 characteristics and resolve conditional effects separately. These are Crowns conversion rules, not official MESBG profiles.",
+      "sections": [
+        {
+          "title": "1. Base profile",
+          "paragraphs": [
+            "Use effective skill ratings after age and injury. Movement 6 inches is the current common on-foot placeholder for all playable species. No racial movement or Defence change is adopted in this audit. Mounts require a separate profile.",
+            "Actual equipped weapon determines Fight and actual ranged weapon determines Shoot. An explicitly equipped character without a melee weapon uses Brawling; without ranged weapon has no Shoot value. Legacy best-weapon previews are not deployable profiles."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Characteristic",
+                "Conversion"
+              ],
+              "rows": [
+                [
+                  "Fight",
+                  "Skill 0–5: 2; 6–9: 3; 10–14: 4; 15–18: 5; 19–23: 6; 24+: 7. Milestone caps apply."
+                ],
+                [
+                  "Shoot",
+                  "Skill 0–5: 6+; 6–9: 5+; 10–16: 4+; 17–23: 3+; 24+: 2+. Milestone caps apply."
+                ],
+                [
+                  "Strength",
+                  "Athletics 0–5: 2; 6–18: 3; 19+: 4."
+                ],
+                [
+                  "Defence",
+                  "3 + armour contribution (0–3) + shield (1)."
+                ],
+                [
+                  "Attacks",
+                  "1; Martial Mastery 2; Supreme Martial Mastery 3."
+                ],
+                [
+                  "Wounds",
+                  "1; Heroic Resilience 2; Greater Resilience 3."
+                ],
+                [
+                  "Courage",
+                  "Current Valorous Trait; 10+ to 4+."
+                ],
+                [
+                  "Intelligence",
+                  "Highest effective Awareness, Battle or Discipline; 9+ to 4+."
+                ],
+                [
+                  "Might / Will / Fate",
+                  "Active resource talents; Will is highest eligible ordinary pool, not sum."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "2. Access and conditional effects",
+          "paragraphs": [
+            "Starting Fight capped at 5; Fight 6 requires Exceptional Fight, Fight 7 also Legendary Fight. Shoot 2+ requires Exceptional Shoot. Canonical NPC exceptions require documented equivalent achievement. Base profile never includes temporary inspiration, a conditional aura or a second resource pool.",
+            "Keep Shieldwall, Bodyguard, Expert Rider, Expert Shot, Sharpshooter and Resistant to Magic as conditional rule references. Master of Battle uses best available rating, including Battlewise. These descriptors are not automatic combat execution."
+          ]
+        },
+        {
+          "title": "3. Courage and Intelligence",
+          "tables": [
+            {
+              "headers": [
+                "Valorous",
+                "Courage"
+              ],
+              "rows": [
+                [
+                  "0–5",
+                  "10+"
+                ],
+                [
+                  "6–8",
+                  "9+"
+                ],
+                [
+                  "9–11",
+                  "8+"
+                ],
+                [
+                  "12–14",
+                  "7+"
+                ],
+                [
+                  "15–17",
+                  "6+"
+                ],
+                [
+                  "18–19",
+                  "5+"
+                ],
+                [
+                  "20",
+                  "4+"
+                ]
+              ]
+            },
+            {
+              "headers": [
+                "Highest relevant skill",
+                "Intelligence"
+              ],
+              "rows": [
+                [
+                  "0–5",
+                  "9+"
+                ],
+                [
+                  "6–9",
+                  "8+"
+                ],
+                [
+                  "10–14",
+                  "7+"
+                ],
+                [
+                  "15–18",
+                  "6+"
+                ],
+                [
+                  "19–23",
+                  "5+"
+                ],
+                [
+                  "24+",
+                  "4+"
+                ]
+              ]
+            }
+          ],
+          "paragraphs": [
+            "Both are MESBG-style 2D6 target numbers, not D20 ratings. Lower is better."
+          ]
+        },
+        {
+          "title": "4. Spell and injury boundaries",
+          "paragraphs": [
+            "Tactical spell candidates use Art margin 0–3: 5+, 4–7: 4+, 8+: 3+, limited by spell-specific floor. Candidates are not verified spells. Ordinary Will is shared with personal magic; a profile is capacity, not a refreshed pool.",
+            "Recompute injury-adjusted characteristics without altering DP purchases. Do not deploy mortal or dead characters. Mounts, species differentiation, current Wounds, equipment damage, Heroic Actions and full combat execution remain separate implementation tasks."
+          ]
+        },
+        {
+          "title": "5. Calibration policy",
+          "paragraphs": [
+            "Compare equivalent total DP builds and published MESBG reference profiles. Do not infer a new special rule merely because a source model is elite. Reference profiles and points are provisional unless individually verified."
+          ],
+          "links": [
+            [
+              "Character creation",
+              "creation"
+            ],
+            [
+              "Talents",
+              "talents"
+            ],
+            [
+              "Blood powers",
+              "blood"
+            ]
           ]
         }
       ]

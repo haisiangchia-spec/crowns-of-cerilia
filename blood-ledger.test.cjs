@@ -121,3 +121,9 @@ assert.equal(tired.record.fatigue.penalty,-5);
 assert.equal(E.castPersonalMagic(magician,rules,{...castReq,resistanceRequired:true,resistance:{approved:true,rating:20,roll:20}}).ok,false);
 assert.equal(E.castPersonalMagic(magician,rules,{...castReq,resistanceRequired:true,resistance:{approved:true,record:explorer,skill:'Endurance',roll:10}}).ok,true);
 assert.throws(()=>E.recoverPersonalWill(w1,2,{approved:true,fullRest:true,day:2}));
+
+const audited={...explorer,equipment:['gear.sword','gear.mail','gear.shield'],traits:{Valorous:18},valorous:10};
+const ap=E.tacticalProfileAudit(audited,rules);assert.equal(ap.profile.C,'5+');assert.equal(ap.profile.D,6);assert.equal(ap.profile.Sv,'—');assert.equal(ap.readyForFootProfile,true,JSON.stringify(ap.issues));
+assert.equal(E.tacticalProfileAudit(explorer,rules).readyForFootProfile,false);
+assert.equal(E.tacticalProfileAudit(drowning.record,rules).readyForFootProfile,false);
+assert.equal(E.evaluate(magician,rules).spells.find(s=>s.id==='spell.kindle').castingCandidate,4);
