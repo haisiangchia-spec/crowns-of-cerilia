@@ -547,3 +547,37 @@ assert.equal(marchMove.remaining,0);
  const court=E.resolveRealmAction(q.world,entries,rules,{...req,id:'court',slot:'court',actorId:'l',delegationApproved:true,bids:[]});
  assert.equal(court.event.actorId,'l');assert.throws(()=>E.resolveRealmAction(court.world,entries,rules,{...req,id:'court2',slot:'court'}));
 }
+
+
+// Domain growth and commercial transactions.
+{
+ const o={phase:'npc',canonical:true},c={id:'r',age:35,attributes:{STR:10,DEX:10,CON:10,INT:10,APP:10,BLD:10},derivation:'Anduiras',cashSP:1000,skills:{Stewardship:10,Commerce:10,Administration:10,Diplomacy:10}};
+ const entries=[{record:c,options:o},{record:{...c,id:'s'},options:o}];
+ const w={domains:[{id:'d',regentId:'r',RP:10,GB:10,courtLevel:1},{id:'e',regentId:'s',RP:5,GB:5,courtLevel:1}],assets:[{id:'p',kind:'province',provinceId:'p',domainId:'d',level:3,maxLevel:5,sourceCapacity:2},{id:'p2',kind:'province',provinceId:'p2',domainId:'e',level:3,maxLevel:5,sourceCapacity:2},{id:'g',kind:'guild',provinceId:'p',domainId:'d',level:1},{id:'g2',kind:'guild',provinceId:'p',domainId:'e',level:1},{id:'g3',kind:'guild',provinceId:'p2',domainId:'e',level:2}]};
+ const req={approved:true,id:'x',domainId:'d',actorId:'r',month:1,slot:'standard',roll:3,skill:'Commerce',actionId:'action.rule-guild',targetId:'g'};
+ const q=E.resolveDomainGrowth(w,entries,rules,req);
+ assert.equal(q.world.assets.find(a=>a.id==='g').level,2);assert.equal(q.world.domains[0].GB,9);assert.equal(q.event.effectsPending,false);
+ assert.equal(E.domainHoldingCapacity(q.world,'p','guild').available,0);
+ assert.throws(()=>E.resolveDomainGrowth(q.world,entries,rules,{...req,id:'x2',month:2}));
+ const failed=E.resolveDomainGrowth(w,entries,rules,{...req,roll:20});
+ assert.equal(failed.world.assets.find(a=>a.id==='g').level,1);assert.equal(failed.world.domains[0].GB,9);
+ const p=E.resolveDomainGrowth(w,entries,rules,{...req,actionId:'action.rule-province',skill:'Stewardship',targetId:'p'});
+ assert.equal(p.world.assets[0].level,4);assert.equal(p.world.domains[0].GB,7);
+ assert.throws(()=>E.resolveDomainGrowth(p.world,entries,rules,{...req,id:'p3',month:2,actionId:'action.rule-province',skill:'Stewardship',targetId:'p'}));
+ const create=E.resolveDomainGrowth(w,entries,rules,{...req,actionId:'action.create-holding',skill:'Administration',targetId:'p',holdingKind:'law',newAssetId:'law'});
+ assert.equal(create.world.assets.find(a=>a.id==='law').level,0);
+ const contest=E.resolveDomainGrowth(w,entries,rules,{...req,actionId:'action.contest-holding',targetId:'g2',attackerId:'g',lossRoll:2});
+ assert.equal(contest.world.assets.some(a=>a.id==='g2'),false);
+ const trade={...req,actionId:'action.create-or-contest-trade-route',operation:'create',originId:'g',destinationId:'g3',routeId:'route',pathApproved:true,agreementApproved:true};
+ const tr=E.resolveDomainCommerce(w,entries,rules,trade);
+ assert.equal(tr.world.assets.filter(a=>a.routeId==='route').length,2);
+ assert.equal(E.tradeRouteCapacity(tr.world,'g').available,0);assert.equal(E.tradeRouteCapacity(tr.world,'g3').available,0);
+ assert.throws(()=>E.resolveDomainCommerce(w,entries,rules,{...trade,agreementApproved:false}));
+ assert.throws(()=>E.resolveDomainCommerce(tr.world,entries,rules,{...trade,id:'tr2',month:2,routeId:'route2'}));
+ const fin={...req,actionId:'action.finance',slot:'court',direction:'deposit',amountGB:1,SPPerGB:100};
+ const f=E.resolveDomainCommerce(w,entries,rules,fin);
+ assert.equal(f.record.cashSP,900);assert.equal(f.world.domains[0].GB,11);
+ assert.equal(E.resolveDomainCommerce(w,entries,rules,{...fin,direction:'withdraw'}).record.cashSP,1100);
+ assert.throws(()=>E.resolveDomainCommerce(w,entries,rules,{...fin,amountGB:7}));
+ assert.throws(()=>E.resolveDomainCommerce(w,entries,rules,{...fin,SPPerGB:2000}));
+}
