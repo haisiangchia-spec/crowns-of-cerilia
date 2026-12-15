@@ -528,3 +528,22 @@ assert.equal(marchMove.remaining,0);
  const contested=make([3],0);contested.assets[0].contested=true;
  const suspended=E.settleDomainEconomy(contested,c,rules,req,o);assert.equal(suspended.event.gross,0);assert.equal(suspended.event.collected,0);
 }
+
+
+// Realm action slot and resource transaction regression.
+{
+ const o={phase:'npc',canonical:true};
+ const c={id:'r',age:35,attributes:{STR:10,DEX:10,CON:10,INT:10,APP:10,BLD:10},derivation:'Anduiras',skills:{Stewardship:10,Diplomacy:10,Strategy:10}};
+ const entries=[{record:c,options:o},{record:{...c,id:'l'},options:o}];
+ const w={domains:[{id:'d',regentId:'r',lieutenantIds:['l'],RP:10,GB:5,courtLevel:1},{id:'enemy',regentId:'l',RP:5,GB:1}],assets:[{id:'p',kind:'province',provinceId:'p',domainId:'d',level:3}]};
+ const req={approved:true,id:'a',actionId:'action.rule-province',domainId:'d',month:1,slot:'standard',actorId:'r',GB:1,RP:1,costApproved:true,skill:'Stewardship',roll:5,bids:[{domainId:'enemy',RP:2,side:'oppose',approved:true}]};
+ const q=E.resolveRealmAction(w,entries,rules,req);
+ assert.equal(q.event.netBid,-2);assert.equal(q.world.domains[0].GB,4);assert.equal(q.world.domains[0].RP,9);assert.equal(q.world.domains[1].RP,3);assert.equal(q.event.effectsPending,true);assert.equal(w.domains[0].GB,5);
+ assert.throws(()=>E.resolveRealmAction(q.world,entries,rules,{...req,id:'a2'}));
+ assert.throws(()=>E.resolveRealmAction(w,entries,rules,{...req,id:'a3',actorId:'l'}));
+ assert.throws(()=>E.resolveRealmAction(w,entries,rules,{...req,GB:99}));
+ assert.throws(()=>E.resolveRealmAction(w,entries,rules,{...req,bids:[{domainId:'enemy',RP:6,side:'oppose',approved:true}]}));
+ assert.throws(()=>E.resolveRealmAction(w,entries,rules,{...req,skill:'Sword'}));
+ const court=E.resolveRealmAction(q.world,entries,rules,{...req,id:'court',slot:'court',actorId:'l',delegationApproved:true,bids:[]});
+ assert.equal(court.event.actorId,'l');assert.throws(()=>E.resolveRealmAction(court.world,entries,rules,{...req,id:'court2',slot:'court'}));
+}
