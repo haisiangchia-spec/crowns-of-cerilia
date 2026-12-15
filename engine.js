@@ -2281,5 +2281,72 @@ function resolveAzraiCorruption(record,rules,request,options={}){
  const event={id:request.id,bld,outcome:check.outcome,mark,consequenceRequired:check.outcome==='fumble'};
  return {record:{...record,corruptionHistory:[...(record.corruptionHistory??[]),event],corruptionMarks:(record.corruptionMarks??0)+Number(mark)},check:event};
 }
-const engine={resolveBloodlineDomination,resolveAzraiCorruption,calculateBloodlineTransfer,settleBloodlineTransfer,awardCampaignVirtue,recordBloodlineEvent,purchaseCampaignAdvancement,settleCampaignSeason,settleCampaignYear,administerMedicine,resolveCharacterInjury,resolveMonthlyRecovery,replenishAdventureResources,prepareTacticalDeployment,administerFirstAid,injuryTypes,injurySeverity,injuryAttributePenalty,recoverTacticalWounds,settleTacticalInjury,activateTacticalForm,syncTacticalForms,revertTacticalForm,activateTacticalSummon,registerTacticalSummon,expireTacticalSummons,dismissTacticalSummon,resolveTacticalDecay,tacticalForesight,registerTacticalWoundRoster,tacticalWoundModel,tacticalPendingDamage,resolveTacticalMountFate,tacticalDefence,activateTacticalBlood,tacticalTerror,triggerTacticalWrath,endTacticalWrath,resolveTacticalRegeneration,expandTacticalAreaSpell,resolveTacticalAreaHit,resolveTacticalMovementMagic,tacticalMoraleSpellState,resolveTacticalSupportSpell,tacticalSupportState,resolveTacticalControlSpell,tacticalControlState,resolveTacticalDamageSpell,tacticalWillRemaining,spendTacticalWill,tacticalWillCarryover,resolveTacticalCast,resolveTacticalMagicResistance,tacticalCharacteristicTest,tacticalFearless,tacticalArmyMorale,resolveTacticalMorale,spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
+
+// Campaign domain ledger. Financial balances belong to the domain, not to
+// personal equipment; ownership of individual assets is explicit.
+function validateDomainLedger(world){
+ if(!world||!Array.isArray(world.domains)||!Array.isArray(world.assets))throw Error('Domain and asset arrays required');
+ const ids=new Set(),assets=new Set();
+ for(const d of world.domains){
+ if(typeof d.id!=='string'||!d.id.trim()||ids.has(d.id)||typeof d.regentId!=='string'||!d.regentId.trim()||!Number.isSafeInteger(d.RP)||d.RP<0||!Number.isFinite(d.GB)||d.GB<0)throw Error('Invalid domain ledger entry');
+ ids.add(d.id);
+ }
+ for(const a of world.assets){
+ if(typeof a.id!=='string'||!a.id.trim()||assets.has(a.id)||!ids.has(a.domainId)||!['province','law','guild','temple','source','tradeRoute','facility','estate','title','army','artefact'].includes(a.kind))throw Error('Invalid or duplicate domain asset');
+ assets.add(a.id);
+ if(['province','law','guild','temple','source'].includes(a.kind)&&(!Number.isSafeInteger(a.level)||a.level<0||!a.provinceId))throw Error('Holding requires province and nonnegative level');
+ }
+ const provinceIds=new Set();
+ for(const a of world.assets.filter(a=>a.kind==='province')){if(provinceIds.has(a.provinceId))throw Error('Province ownership must be unique');provinceIds.add(a.provinceId);}
+ return true;
+}
+function settleDomainSuccession(world,characters,request){
+ validateDomainLedger(world);
+ if(request.approved!==true||typeof request.id!=='string'||!request.id.trim()||!['death','abdication','politicalSettlement'].includes(request.kind)||!Array.isArray(characters))throw Error('Approved succession event required');
+ if((world.successionHistory??[]).some(e=>e.id===request.id))throw Error('Succession already settled');
+ const source=world.domains.find(d=>d.id===request.domainId),outgoing=characters.find(c=>c.id===source?.regentId);
+ if(!source||!outgoing)throw Error('Outgoing regent required');
+ if(request.kind==='death'&&!outgoing.dead||request.kind==='abdication'&&(outgoing.dead||request.consentApproved!==true)||request.kind==='politicalSettlement'&&request.claimApproved!==true)throw Error('Succession trigger not established');
+ const incoming=characters.find(c=>c.id===request.successorId);
+ if(!incoming||incoming.dead||incoming.id===outgoing.id)throw Error('Living successor required');
+ if(request.claimApproved!==true)throw Error('GM must approve political claim');
+ // Assets and funds remain with the institution by default; separate
+ // inheritance is explicit, transfers to another existing domain.
+ const moves=request.assetMoves??[],funds=request.fundMoves??[];
+ if(!Array.isArray(moves)||!Array.isArray(funds))throw Error('Invalid succession allocations');
+ const moved=new Set();const nextAssets=world.assets.map(a=>({...a}));
+ const nextDomains=world.domains.map(d=>({...d}));
+ const nextSource=nextDomains.find(d=>d.id===source.id);
+ nextSource.regentId=incoming.id;
+ for(const move of moves){
+ const a=nextAssets.find(x=>x.id===move.assetId&&x.domainId===source.id),target=nextDomains.find(d=>d.id===move.toDomainId);
+ if(!a||!target||target.id===source.id||moved.has(a.id)||!characters.some(c=>c.id===target.regentId&&!c.dead))throw Error('Invalid or duplicate asset allocation');
+ moved.add(a.id);a.domainId=target.id;
+ }
+ for(const move of funds){
+ const target=nextDomains.find(d=>d.id===move.toDomainId);
+ const rp=move.RP??0,gb=move.GB??0;
+ if(!target||target.id===source.id||!characters.some(c=>c.id===target.regentId&&!c.dead)||!Number.isSafeInteger(rp)||rp<0||!Number.isFinite(gb)||gb<0||rp>nextSource.RP||gb>nextSource.GB)throw Error('Invalid inheritance allocation or insufficient reserve');
+ nextSource.RP-=rp;nextSource.GB-=gb;target.RP+=rp;target.GB+=gb;
+ }
+ const event={id:request.id,kind:request.kind,domainId:source.id,outgoingId:outgoing.id,successorId:incoming.id,assetMoves:moves.map(m=>({...m})),fundMoves:funds.map(m=>({...m})),reason:request.reason??''};
+ const next={...world,domains:nextDomains,assets:nextAssets,successionHistory:[...(world.successionHistory??[]),event]};
+ validateDomainLedger(next);return {world:next,event};
+}
+function collectDomainRegency(world,characters,request){
+ validateDomainLedger(world);
+ if(request.approved!==true||!Number.isSafeInteger(request.month)||request.month<1)throw Error('Approved campaign month required');
+ const domain=world.domains.find(d=>d.id===request.domainId),regent=characters.find(c=>c.id===domain?.regentId);
+ if(!domain||!regent||regent.dead||injuryModifiers(regent.injuries??[],'').blocked)throw Error('Eligible living regent required');
+ if(request.month<=(domain.lastRegencyMonth??0))throw Error('Month already collected or out of order');
+ // Eligible income is an approved assessment until domain economics
+ // is fully implemented. No automatic holding eligibility is inferred.
+ const income=request.eligibleIncome,bld=regent.attributes?.BLD??0;
+ if(!Number.isSafeInteger(income)||income<0||!Number.isSafeInteger(bld)||bld<0)throw Error('Nonnegative eligible RP income and BLD required');
+ const collected=Math.min(bld,income),cap=5*bld,retained=Math.min(cap,domain.RP+collected),overflow=domain.RP+collected-retained;
+ const event={domainId:domain.id,month:request.month,regentId:regent.id,bld,income,collected,cap,overflow};
+ const next={...world,domains:world.domains.map(d=>d.id===domain.id?{...d,RP:retained,lastRegencyMonth:request.month}:d),regencyHistory:[...(world.regencyHistory??[]),event]};
+ return {world:next,event};
+}
+const engine={validateDomainLedger,settleDomainSuccession,collectDomainRegency,resolveBloodlineDomination,resolveAzraiCorruption,calculateBloodlineTransfer,settleBloodlineTransfer,awardCampaignVirtue,recordBloodlineEvent,purchaseCampaignAdvancement,settleCampaignSeason,settleCampaignYear,administerMedicine,resolveCharacterInjury,resolveMonthlyRecovery,replenishAdventureResources,prepareTacticalDeployment,administerFirstAid,injuryTypes,injurySeverity,injuryAttributePenalty,recoverTacticalWounds,settleTacticalInjury,activateTacticalForm,syncTacticalForms,revertTacticalForm,activateTacticalSummon,registerTacticalSummon,expireTacticalSummons,dismissTacticalSummon,resolveTacticalDecay,tacticalForesight,registerTacticalWoundRoster,tacticalWoundModel,tacticalPendingDamage,resolveTacticalMountFate,tacticalDefence,activateTacticalBlood,tacticalTerror,triggerTacticalWrath,endTacticalWrath,resolveTacticalRegeneration,expandTacticalAreaSpell,resolveTacticalAreaHit,resolveTacticalMovementMagic,tacticalMoraleSpellState,resolveTacticalSupportSpell,tacticalSupportState,resolveTacticalControlSpell,tacticalControlState,resolveTacticalDamageSpell,tacticalWillRemaining,spendTacticalWill,tacticalWillCarryover,resolveTacticalCast,resolveTacticalMagicResistance,tacticalCharacteristicTest,tacticalFearless,tacticalArmyMorale,resolveTacticalMorale,spendTacticalMight,tacticalMightExtras,tacticalHeroicAccess,tacticalInspiration,tacticalInspirationState,applyTacticalSpecialistGroup,tacticalMagicHeroicOptions,consumeTacticalChannel,establishTacticalChallenge,tacticalFightModifiers,tacticalHeroicCombatFinish,tacticalHeroicCombatMove,beginTacticalHeroicGroup,completeTacticalHeroicMember,finishTacticalHeroicGroup,applyTacticalMarch,openTacticalHeroics,declareTacticalHeroic,closeTacticalHeroics,tacticalRoundModel,tacticalDismount,tacticalMount,tacticalThrownRider,tacticalHeroicRemaining,tacticalBoostDie,resolveTacticalFate,resolveTacticalFight,woundTarget,tacticalWound,resolveTacticalShot,tacticalMovementCost,tacticalTraversal,validateTacticalMove,startTacticalEncounter,tacticalPriorityRoll,chooseTacticalPriority,advanceTacticalPhase,finishTacticalSide,tacticalEncounterClock,tacticalProfileAudit,clearPersonalFatigue,personalWillState,spendPersonalWill,recoverPersonalWill,castPersonalMagic,explorationCheck,resolveEnvironmentalHazard,socialEncounter,updateSocialTie,startPersonalTask,advancePersonalTask,startPersonalContest,advancePersonalContest,personalAssistance,personalGroupCheck,contextualBloodBonus,upgradeBloodPower,personalModifier,opposedD20,decayTarget,applyEquipmentDecay,summonedBloodCreature,expiredSummonIds,bloodFormProfile,animalAffinityAction,validateBloodTravel,bloodClock,advanceBloodState,bloodUsageAvailable,activateBloodPower,endBloodEffect,bloodCommandModifier,bloodTacticalRules,bloodRecoveryCare,resolvePersonalBloodPower,bloodDerivationEligible,magicSpecialisationEligible,resolveDomainSpecialisation,domainTalentBonus,resolveSkill,canonicalNPC,finalizeCreation,magicEligibility,startingBloodline,startingPossessions,startingPersonality,personalityPairs,faithIdeals,troupeRates,troupeRate,renewElf,maturityAge,resolveD20,ageingBrackets,appliedAgeModifiers,recordMortalityWounds,naturalMortality,ageingOnset,constitutionCheck,resolveInjury,mortalWound,injuryModifiers,speciesAgeModifiers,biologicalAge,facilityProject,allocateFacilitySeats,seasonalDevelopment,annualPersonality,promotedNPCBudget,generateNPC,startingBudget,backgroundBudget,exceptionalTalents:['Supreme Martial Mastery','Greater Resilience','Heroic Initiative III','Determination III','Heroic Fortune II','Heroic Fortune III','Crushing Strikes','Master Tactician','Legendary Tactician','Master Infiltrator','Rapid Shot','Precision Shot','Legendary Caster','Master Caster'],cost,increase:(a,b)=>Math.max(0,cost(b)-cost(a)),attributeCost,cap,fight,shoot,courage,intelligence,ageModifiers,budget,evaluate,inspiration,regency:(b,i)=>Math.max(0,Math.min(b,i))};if(typeof module!=='undefined')module.exports=engine;else root.Engine=engine;
 })(globalThis);
