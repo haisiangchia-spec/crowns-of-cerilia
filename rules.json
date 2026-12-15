@@ -7458,7 +7458,7 @@
       "category": "Injury",
       "name": "Injury-adjusted tactical profile",
       "status": "working",
-      "effect": "Recalculate tactical characteristics, casting values and active talent prerequisites from temporarily reduced effective skills. Permanent skill ratings, learned Arts and DP costs unchanged. Mortal/dead not combat eligible. Temporary and lasting penalties use strongest applicable penalty. Tactical combat integration and campaign persistence pending."
+      "effect": "Injury (-5) or Serious Injury (-10) modifies affected attributes and skills once, using the worst applicable penalty. Types: upper limb STR/DEX; lower limb DEX; torso STR/CON; head INT/DEX; systemic CON/STR; sensory relevant skills; psychological CON and relevant skills; spiritual BLD and relevant skills. Recalculate tactical characteristics using existing formulas. For every injury type, maximum Wounds = ceil(uninjured Wounds × (3 − worst injury level)/3), with levels 0/1/2. Keep uninjured CON, Endurance and resilience prerequisites for base Wounds. Permanent purchases and DP unchanged. Mortal/dead cannot deploy. Current Wounds persist between encounters; ordinary tactical damage does not itself create lasting Injury unless reduced to zero. Weekly recuperation: CON success restores one Wound, critical two, otherwise none, capped at injury-adjusted maximum. Resolve actual recovery weeks between monthly actions. No overnight automatic healing."
     },
     {
       "id": "recovery.natural-mortality",
@@ -19087,7 +19087,7 @@
         {
           "title": "1. Base profile",
           "paragraphs": [
-            "Use effective skill ratings after age and injury. Movement 6 inches is the current common on-foot placeholder for all playable species. No racial movement or Defence change is adopted in this audit. Mounts require a separate profile.",
+            "Use effective skill ratings after age and injury. Movement 6 inches is the current common on-foot placeholder for all playable species. No racial movement or Defence change is adopted in this audit. Mounts require a separate profile. Wounds use the uninjured resilience profile multiplied by the proportional injury factor.",
             "Actual equipped weapon determines Fight and actual ranged weapon determines Shoot. An explicitly equipped character without a melee weapon uses Brawling; without ranged weapon has no Shoot value. Legacy best-weapon previews are not deployable profiles."
           ],
           "tables": [
@@ -19224,7 +19224,7 @@
           "title": "4. Spell and injury boundaries",
           "paragraphs": [
             "Tactical spell candidates use Art margin 0–3: 5+, 4–7: 4+, 8+: 3+, limited by spell-specific floor. Candidates are not verified spells. Ordinary Will is shared with personal magic; a profile is capacity, not a refreshed pool.",
-            "Recompute injury-adjusted characteristics without altering DP purchases. Do not deploy mortal or dead characters. Mounts, species differentiation, current Wounds, equipment damage, Heroic Actions and full combat execution remain separate implementation tasks."
+            "Injury (-5) or Serious Injury (-10) modifies affected attributes and skills once, using the worst applicable penalty. Types: upper limb STR/DEX; lower limb DEX; torso STR/CON; head INT/DEX; systemic CON/STR; sensory relevant skills; psychological CON and relevant skills; spiritual BLD and relevant skills. Recalculate tactical characteristics using existing formulas. For every injury type, maximum Wounds = ceil(uninjured Wounds × (3 − worst injury level)/3), with levels 0/1/2. Keep uninjured CON, Endurance and resilience prerequisites for base Wounds. Permanent purchases and DP unchanged. Mortal/dead cannot deploy. Current Wounds persist between encounters; ordinary tactical damage does not itself create lasting Injury unless reduced to zero. Weekly recuperation: CON success restores one Wound, critical two, otherwise none, capped at injury-adjusted maximum. Resolve actual recovery weeks between monthly actions. No overnight automatic healing."
           ]
         },
         {
