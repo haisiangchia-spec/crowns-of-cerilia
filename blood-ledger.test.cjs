@@ -437,3 +437,27 @@ assert.equal(marchMove.remaining,0);
  assert.throws(()=>E.recordBloodlineEvent(b.record,rules,{...req,id:'b2',rating:44},b.options));
  assert.ok(E.evaluate({...b.record,attributes:{...b.record.attributes,BLD:46}},rules,b.options).errors.length>0);
 }
+
+
+// Paired bloodline transfer and conservation of historical DP.
+{
+ const base={age:25,troupeRole:'main',attributes:{STR:10,DEX:10,CON:10,INT:10,APP:10,BLD:0},skills:{Sword:10}};
+ const donor={...base,id:'donor',attributes:{...base.attributes,BLD:10},derivation:'Anduiras',bloodPowers:[]};
+ const recipient={...base,id:'heir'};
+ const o={phase:'developedPlayer',startAge:25,troupeRole:'main',earnedDP:5};
+ assert.equal(E.calculateBloodlineTransfer(10,10,'bloodtheft').rating,14);
+ assert.equal(E.calculateBloodlineTransfer(20,10,'inheritance').rating,22);
+ assert.equal(E.calculateBloodlineTransfer(0,10,'investiture').rating,10);
+ const q={approved:true,id:'transfer1',kind:'investiture',ceremonyApproved:true,consentApproved:true};
+ const result=E.settleBloodlineTransfer(donor,recipient,rules,q,{donor:o,recipient:o});
+ assert.equal(result.donor.attributes.BLD,0);assert.equal(result.recipient.attributes.BLD,10);
+ assert.equal(result.recipient.derivation,'Anduiras');
+ assert.equal(E.evaluate(result.donor,rules,result.donorOptions).dp.total,E.evaluate(donor,rules,o).dp.total);
+ assert.equal(E.evaluate(result.recipient,rules,result.recipientOptions).dp.total,E.evaluate(recipient,rules,o).dp.total);
+ assert.equal(E.evaluate(result.donor,rules,result.donorOptions).errors.length,0);
+ assert.throws(()=>E.settleBloodlineTransfer(result.donor,result.recipient,rules,q,{donor:result.donorOptions,recipient:result.recipientOptions}));
+ const dead={...donor,dead:true};
+ const inherit=E.settleBloodlineTransfer(dead,recipient,rules,{approved:true,id:'inherit1',kind:'inheritance',heirApproved:true},{donor:o,recipient:o});
+ assert.equal(inherit.recipient.attributes.BLD,10);assert.equal(inherit.donor.bloodlineTransferred,true);
+ assert.throws(()=>E.settleBloodlineTransfer(donor,recipient,rules,{approved:true,id:'invalid',kind:'bloodtheft',qualifyingDeath:true,manifestationApproved:true},{donor:o,recipient:o}));
+}
