@@ -394,3 +394,23 @@ assert.equal(marchMove.remaining,0);
  assert.throws(()=>E.settleCampaignYear(y.record,rules,{approved:true,year:1,roll:10},o));
  assert.throws(()=>E.settleCampaignYear({...c,injuries:[{id:'late',level:'serious',skills:['Sword']}]},rules,{approved:true,year:1,roll:10},o));
 }
+
+
+// Campaign advancement budget, injury and prerequisite regression.
+{
+ const c={age:25,troupeRole:'grog',attributes:{STR:12,DEX:12,CON:12,INT:10,APP:9,BLD:0},skills:{Sword:12,Shield:10,Drill:12,Athletics:8,Endurance:10,Awareness:8,Profession:8},talents:['Shieldwall Training']};
+ const o={phase:'developedPlayer',startAge:25,troupeRole:'grog',earnedDP:5};
+ const req={approved:true,kind:'skill',name:'Sword',rating:13};
+ const p=E.purchaseCampaignAdvancement(c,rules,req,o);
+ assert.equal(p.cost,3);assert.equal(p.remaining,3);assert.equal(p.record.skills.Sword,13);assert.equal(c.skills.Sword,12);
+ assert.equal(p.record.advancementHistory.length,1);
+ assert.throws(()=>E.purchaseCampaignAdvancement(c,rules,req,{...o,earnedDP:0}));
+ assert.throws(()=>E.purchaseCampaignAdvancement(c,rules,{...req,rating:18},{...o,earnedDP:100}));
+ assert.throws(()=>E.purchaseCampaignAdvancement(c,rules,{approved:true,kind:'talent',name:'Greater Resilience'},{...o,earnedDP:100}));
+ assert.throws(()=>E.purchaseCampaignAdvancement(c,rules,{...req,rating:11},o));
+ assert.throws(()=>E.purchaseCampaignAdvancement(c,rules,req,{phase:'npc'}));
+ const injured={...c,injuries:[{id:'arm',type:'upperLimb',level:'moderate',skills:['Sword']}]};
+ const q=E.purchaseCampaignAdvancement(injured,rules,req,o);
+ assert.equal(q.cost,p.cost);assert.equal(E.evaluate(q.record,rules,o).tacticalSkills.Sword,8);
+ assert.equal(E.evaluate({...p.record,age:26},rules,o).dp.budget,E.evaluate(p.record,rules,o).dp.budget);
+}
