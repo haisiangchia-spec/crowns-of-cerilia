@@ -7924,6 +7924,324 @@
       "chapter": "combat",
       "category": "Shooting",
       "status": "working"
+    },
+    {
+      "id": "unit.anuire.levy",
+      "name": "Levies",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": null,
+      "tradition": null,
+      "equipment": [
+        "gear.spear"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 2,
+        "Sv": "5+",
+        "S": 3,
+        "D": 3,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "9+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Emergency local levy; special muster cost not yet defined. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.irregular",
+      "name": "Irregulars",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 2,
+      "tradition": null,
+      "equipment": [
+        "gear.sword",
+        "gear.light"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 3,
+        "Sv": "4+",
+        "S": 3,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "8+",
+        "I": "8+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Local irregular infantry. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.infantry",
+      "name": "Infantry",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 2,
+      "tradition": null,
+      "equipment": [
+        "gear.sword",
+        "gear.mail",
+        "gear.shield"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "4+",
+        "S": 3,
+        "D": 6,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Shieldwall Training subject to existing conditions. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.archer",
+      "name": "Archers",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 2,
+      "tradition": null,
+      "equipment": [
+        "gear.sword",
+        "gear.bow",
+        "gear.light"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 3,
+        "Sv": "4+",
+        "S": 3,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Standard ranged attacks. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.pike",
+      "name": "Pikemen",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 2,
+      "tradition": "tradition.pike",
+      "equipment": [
+        "gear.polearm",
+        "gear.mail"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "4+",
+        "S": 3,
+        "D": 5,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Pike support; polearm is a provisional equipment reference. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.scout",
+      "name": "Scouts",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 3,
+      "tradition": "tradition.foresters",
+      "equipment": [
+        "gear.sword",
+        "gear.bow",
+        "gear.light"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "3+",
+        "S": 3,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "6+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Woodland movement; tactical effect pending. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.cavalry",
+      "name": "Cavalry",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 4,
+      "tradition": null,
+      "equipment": [
+        "gear.sword",
+        "gear.light",
+        "gear.shield",
+        "gear.riding-horse"
+      ],
+      "profile": {
+        "M": 10,
+        "F": 3,
+        "Sv": "4+",
+        "S": 3,
+        "D": 5,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Standard cavalry. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.elite",
+      "name": "Elite infantry",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 4,
+      "tradition": "tradition.household-guard",
+      "equipment": [
+        "gear.sword",
+        "gear.heavy",
+        "gear.shield"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 4,
+        "Sv": "4+",
+        "S": 3,
+        "D": 7,
+        "A": 1,
+        "W": 1,
+        "C": "6+",
+        "I": "6+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Shieldwall or Sworn Guard, not automatic stacking. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.engineer",
+      "name": "Engineers",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 4,
+      "tradition": "tradition.siege",
+      "equipment": [
+        "gear.sword",
+        "gear.light",
+        "gear.tools"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 3,
+        "Sv": "5+",
+        "S": 3,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "6+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Engineering; specialist strategic effects pending. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.artillerist",
+      "name": "Artillerists",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 4,
+      "tradition": "tradition.siege",
+      "equipment": [
+        "gear.sword",
+        "gear.light",
+        "gear.tools"
+      ],
+      "profile": {
+        "M": 6,
+        "F": 3,
+        "Sv": "4+",
+        "S": 3,
+        "D": 4,
+        "A": 1,
+        "W": 1,
+        "C": "7+",
+        "I": "6+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Siege crew; weapon profile separate and pending. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+    },
+    {
+      "id": "unit.anuire.knight",
+      "name": "Knights",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "status": "draft",
+      "musterGB": 6,
+      "tradition": "tradition.knightly-order",
+      "equipment": [
+        "gear.sword",
+        "gear.lance",
+        "gear.heavy",
+        "gear.shield",
+        "gear.warhorse"
+      ],
+      "profile": {
+        "M": 10,
+        "F": 4,
+        "Sv": "4+",
+        "S": 3,
+        "D": 7,
+        "A": 1,
+        "W": 1,
+        "C": "6+",
+        "I": "7+",
+        "Might": 0,
+        "Will": 0,
+        "Fate": 0
+      },
+      "effect": "Standard cavalry and lance rules. Defence 7 includes heavy armour and shield. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
     }
   ],
   "skills": [
