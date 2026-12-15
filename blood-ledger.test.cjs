@@ -414,3 +414,26 @@ assert.equal(marchMove.remaining,0);
  assert.equal(q.cost,p.cost);assert.equal(E.evaluate(q.record,rules,o).tacticalSkills.Sword,8);
  assert.equal(E.evaluate({...p.record,age:26},rules,o).dp.budget,E.evaluate(p.record,rules,o).dp.budget);
 }
+
+
+// Narrative awards and bloodline event ledger.
+{
+ const c={age:25,troupeRole:'main',attributes:{STR:12,DEX:12,CON:12,INT:10,APP:9,BLD:0},skills:{Sword:12}};
+ const o={phase:'developedPlayer',startAge:25,troupeRole:'main',earnedDP:5};
+ const base=E.evaluate(c,rules,o);
+ const v=E.awardCampaignVirtue(c,rules,{approved:true,name:'Great Attribute',target:'STR',reason:'Campaign award'},o);
+ assert.equal(E.evaluate(v.record,rules,v.options).attributes.STR,13);
+ assert.equal(E.evaluate(v.record,rules,v.options).dp.total,base.dp.total);
+ assert.throws(()=>E.awardCampaignVirtue(v.record,rules,{approved:true,name:'Great Attribute',target:'STR',reason:'Duplicate'},v.options));
+ const f=E.awardCampaignVirtue(v.record,rules,{approved:true,name:'Weak Attribute',target:'CON',reason:'Lasting consequence'},v.options);
+ assert.equal(E.evaluate(f.record,rules,f.options).attributes.CON,11);
+ assert.equal(E.evaluate(f.record,rules,f.options).dp.remaining,base.dp.remaining);
+ const req={approved:true,id:'b1',kind:'bloodtheft',rating:45,derivation:'Anduiras',reason:'Resolved event'};
+ const b=E.recordBloodlineEvent(f.record,rules,req,f.options);
+ assert.equal(b.record.attributes.BLD,45);
+ assert.equal(E.evaluate(b.record,rules,b.options).dp.total,base.dp.total);
+ assert.equal(E.evaluate(b.record,rules,b.options).dp.remaining,base.dp.remaining);
+ assert.throws(()=>E.recordBloodlineEvent(b.record,rules,{...req,rating:46},b.options));
+ assert.throws(()=>E.recordBloodlineEvent(b.record,rules,{...req,id:'b2',rating:44},b.options));
+ assert.ok(E.evaluate({...b.record,attributes:{...b.record.attributes,BLD:46}},rules,b.options).errors.length>0);
+}
