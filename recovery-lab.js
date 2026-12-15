@@ -69,6 +69,21 @@ root.RecoveryLab=function(container,rules,E){
  button(adv,'Approve and purchase',()=>{confirmGM();const res=E.purchaseCampaignAdvancement(c,rules,req(),o);update(res.record,'Purchased '+name.value+' for '+res.cost+' DP; remaining '+res.remaining)});
  for(const z of c.advancementHistory??[])el('p',z.kind+' · '+z.name+(z.rating!=null?' '+z.rating:'')+' · '+z.cost+' DP',adv);
  }
+ const supernatural=section('Narrative and supernatural advancement');
+ if(o.phase==='developedPlayer'&&!c.renewal){
+ const virtue=select(supernatural,'Virtue or Flaw',rules.talents.filter(z=>['Virtue','Flaw'].includes(z.category)).map(z=>[z.name,z.name]));
+ const target=field(supernatural,'Target attribute or skill, where required','text','');const reason=field(supernatural,'Narrative reason / GM approval','text','');
+ button(supernatural,'Award Virtue or Flaw (0 DP)',()=>{confirmGM();const res=E.awardCampaignVirtue(c,rules,{approved:true,name:virtue.value,target:target.value.trim(),reason:reason.value},o);selected().options=res.options;update(res.record,'Narrative award recorded')});
+ const event=select(supernatural,'Resolved bloodline event',[['bloodtheft','Bloodtheft'],['investiture','Investiture']]);const eid=field(supernatural,'Unique event ID','text','');const bld=field(supernatural,'GM-adjudicated resulting bloodline','number',c.attributes?.BLD??0);
+ const deriv=select(supernatural,'Divine derivation',[['','None'],...['Anduiras','Basaia','Brenna','Masela','Reynir','Vorynn','Azrai'].map(z=>[z,z])]);deriv.value=c.derivation??'';
+ button(supernatural,'Record resolved bloodline event',()=>{confirmGM();const res=E.recordBloodlineEvent(c,rules,{approved:true,kind:event.value,id:eid.value,rating:num(bld),derivation:deriv.value,reason:reason.value},o);selected().options=res.options;update(res.record,'Bloodline event recorded without DP charge')});
+ const power=select(supernatural,'Blood power',rules.blood.map(z=>[z.id,z.name]));const tier=select(supernatural,'Tier',[['Minor','Minor (5 DP)'],['Major','Major (10 DP total)'],['Great','Great (20 DP total)']]);
+ const powerRequest=()=>({approved:true,id:power.value,tier:tier.value});const previewPower=()=>{const res=E.upgradeBloodPower(c,rules,powerRequest(),o);if(!res.ok)throw Error(res.errors.join('; '));return res};
+ button(supernatural,'Preview blood power purchase',()=>{const res=previewPower();status.textContent='Cost '+res.spentDP+' DP; remaining '+res.remainingDP});
+ button(supernatural,'Approve blood power purchase',()=>{confirmGM();const res=previewPower();update({...res.record,advancementHistory:[...(c.advancementHistory??[]),{kind:'blood power',name:power.value,rating:tier.value,cost:res.spentDP}]},'Blood power purchased')});
+ for(const z of c.bloodlineHistory??[])el('p',z.kind+' · '+z.before+' → '+z.after+' · '+z.reason,supernatural);
+ for(const z of c.narrativeAwardHistory??[])el('p',z.name+' '+z.target+' · '+z.reason,supernatural);
+ }else el('p','Requires a locked developed character ledger; renewed characters retain their separate foundation rules.',supernatural);
  const d=section('Tactical deployment');const model=field(d,'Model ID','text',c.id),side=field(d,'Side','text','A');const out=el('pre','',d);button(d,'Generate effective deployment record',()=>{if(state.calendar.phase!=='actions')throw Error('Complete recovery and advance the month before deployment');out.textContent=JSON.stringify(E.prepareTacticalDeployment(c,rules,{id:model.value,side:side.value},o),null,2)});
  }
  draw();
