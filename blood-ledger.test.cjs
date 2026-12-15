@@ -329,3 +329,48 @@ assert.equal(marchMove.remaining,0);
  assert.equal(E.resolveTacticalMagicResistance(again,target,{approved:true,id:'resist',greatResistance:true,matchingHazardApproved:true,freeRolls:[2,5]}).ok,false);
  assert.equal(E.resolveTacticalMagicResistance(magic,target,{approved:true,id:'resist',greatResistance:true,freeRolls:[2,5]}).ok,false);
 }
+
+
+// Injury, deployment and recovery regression.
+{
+ const opt={phase:'npc',canonical:true};
+ const c={id:'injury-p',age:35,attributes:{STR:18,DEX:18,CON:18,INT:6,APP:6},skills:{Sword:18,Endurance:22},talents:['Martial Mastery','Heroic Resilience','Greater Resilience','Heroic Initiative I'],equipment:[]};
+ const make=(id,type,level,skills=[])=>({id,type,level,skills});
+ const base=E.evaluate(c,rules,opt);
+ assert.equal(base.profile.W,3);
+ const multi={...c,injuries:[make('a','upperLimb','moderate',['Sword']),make('b','torso','serious',['Sword'])],currentWounds:1};
+ const x=E.evaluate(multi,rules,opt);
+ assert.equal(x.attributes.STR,8);assert.equal(x.attributes.DEX,13);assert.equal(x.attributes.CON,8);
+ assert.equal(x.tacticalSkills.Sword,8);assert.equal(x.tacticalSkills.Endurance,12);
+ assert.equal(x.profile.W,1);assert.equal(x.profile.A,1);assert.equal(x.profile.Might,0);
+ assert.equal(x.dp.total,base.dp.total);assert.ok(!x.tacticalActive.includes('Martial Mastery'));
+ const psych=E.evaluate({...c,injuries:[make('p','psychological','serious',['Discipline'])]},rules,opt);
+ assert.equal(psych.profile.W,1);assert.equal(psych.attributes.CON,8);assert.equal(psych.profile.A,2);
+ const single={...c,currentWounds:1,injuries:[make('a','upperLimb','moderate',['Sword'])],carriedHeroicSpent:{Might:1,Fate:1}};
+ const dep=E.prepareTacticalDeployment(single,rules,{id:'model',side:'A'},opt);
+ assert.equal(dep.W,2);assert.equal(dep.woundsLost,1);assert.equal(dep.A,1);
+ const rec=E.resolveCharacterInjury(single,rules,{approved:true,injuryId:'a',kind:'seasonal',year:1,season:1,seasonalDP:0,roll:10},opt);
+ const after=E.prepareTacticalDeployment(rec.record,rules,{id:'model',side:'A'},opt);
+ assert.equal(after.A,2);assert.equal(after.W,3);assert.equal(after.woundsLost,2);
+ assert.equal(E.tacticalHeroicRemaining({heroicSpent:{},round:1},after,'Might'),0);
+ assert.equal(rec.record.carriedHeroicSpent.Might,1);
+ const monthly=E.resolveMonthlyRecovery(rec.record,rules,{approved:true,inCombat:false,month:1,weeks:[{week:1,fullWeekRest:true,roll:18}]},opt);
+ assert.equal(monthly.record.currentWounds,3);
+ assert.throws(()=>E.resolveMonthlyRecovery(monthly.record,rules,{approved:true,inCombat:false,month:1,weeks:[]},opt));
+ const healer={id:'healer',age:35,attributes:{INT:16},skills:{Medicine:16,'First Aid':16},equipment:[]};
+ const medReq={approved:true,inCombat:false,timeAvailable:true,injuryId:'a',year:1,season:1,roll:16};
+ const med=E.administerMedicine(healer,single,rules,medReq,{healer:opt});
+ assert.equal(med.bonus,10);
+ assert.throws(()=>E.administerMedicine(healer,med.record,rules,medReq,{healer:opt}));
+ const treated=E.resolveCharacterInjury(med.record,rules,{approved:true,injuryId:'a',kind:'seasonal',year:1,season:1,seasonalDP:0,roll:10,care:{magic:5,approved:true}},opt);
+ assert.equal(treated.check.careBonus,10);assert.equal(treated.record.medicalCare.length,0);
+ const aidReq={approved:true,inCombat:false,timeAvailable:true,woundId:'test-wound',roll:16};
+ const aid=E.administerFirstAid(healer,single,rules,aidReq,{healer:opt,patient:opt});
+ assert.equal(aid.record.currentWounds,2);
+ const mortal={...c,currentWounds:0,injuries:[make('m','torso','mortal',['Endurance'])]};
+ const survived=E.resolveCharacterInjury(mortal,rules,{approved:true,injuryId:'m',kind:'immediate',roll:10},opt);
+ assert.equal(survived.injury.level,'serious');assert.equal(survived.record.currentWounds,1);
+ const failed=E.resolveCharacterInjury(mortal,rules,{approved:true,injuryId:'m',kind:'immediate',roll:20},opt);
+ assert.equal(failed.record.dead,true);assert.equal(failed.record.currentWounds,0);
+ assert.throws(()=>E.prepareTacticalDeployment(failed.record,rules,{id:'dead'},opt));
+}
