@@ -749,8 +749,9 @@ function castPersonalMagic(record,rules,request,options={}){
  if(access.path==='priest'&&request.replicatesProhibitedSpell!==false)return fail('Prohibited spell replication must be excluded');
  }else return fail('Unknown casting method');
  if(!rules.rules.some(a=>a.id.startsWith('art.')&&a.category==='Technique'&&a.name===technique)||!rules.rules.some(a=>a.id.startsWith('art.')&&a.category==='Form'&&a.name===form))return fail('Invalid Technique or Form');
- const margin=(x.arts[technique]||0)+(x.arts[form]||0)-complexity;
- if(!x.arts[technique]||!x.arts[form]||margin<0)return fail('Insufficient learned Arts');
+ const effectiveArts=x.tacticalArts??x.arts;
+ const margin=(effectiveArts[technique]||0)+(effectiveArts[form]||0)-complexity;
+ if(!effectiveArts[technique]||!effectiveArts[form]||margin<0)return fail('Insufficient learned Arts');
  if(request.willLocked===true)return fail('Will locked');
  const cost=request.kind==='formulaic'||complexity<=8?1:2;
  const mod=personalModifier(request.difficulty??'standard',request.circumstances??[]);
@@ -2022,7 +2023,7 @@ function settleTacticalInjury(enc,record,rules,request,options={}){
  next=recordMortalityWounds(next,year,[...existing,{...injury,level}]);
  }
  if(!next.dead){const max=evaluate(next,rules,options).profile.W;next={...next,currentWounds:mortal?1:Math.min(max,Math.max(0,row.maxW-row.lost))};}else next={...next,currentWounds:0};
- const spent=enc.heroicSpent?.[row.id]??{};next={...next,carriedHeroicSpent:{Might:(record.carriedHeroicSpent?.Might??0)+(spent.Might??0),Fate:(record.carriedHeroicSpent?.Fate??0)+(spent.Fate??0)}};
+ const spent=enc.heroicSpent?.[row.id]??{};if(!next.dead&&!(next.tacticalWillSettlements??[]).includes(enc.id)){const prior=personalWillState(next,evaluate(next,rules,options).profile.Will,enc.day);next={...next,willState:{version:1,day:enc.day,spent:prior.spent+(spent.Will??0),lastRestDay:prior.lastRestDay},tacticalWillSettlements:[...(next.tacticalWillSettlements??[]),enc.id]};}next={...next,carriedHeroicSpent:{Might:(record.carriedHeroicSpent?.Might??0)+(spent.Might??0),Fate:(record.carriedHeroicSpent?.Fate??0)+(spent.Fate??0)}};
  const settlement={encounterId:enc.id,modelId:row.id,year,woundsLost:row.lost,newLoss,mortal,level:injury?.level??'none',fled:!!row.fled};
  return {ok:true,record:{...next,tacticalInjurySettlements:[...done,settlement]},settlement,injury,recovery};
  }catch(error){return {ok:false,error:error.message};}
