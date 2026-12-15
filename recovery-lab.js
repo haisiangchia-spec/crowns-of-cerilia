@@ -5,6 +5,7 @@ root.RecoveryLab=function(container,rules,E){
  const example={id:'veteran',name:'Veteran (test record)',age:35,attributes:{STR:18,DEX:18,CON:18,INT:6,APP:6},skills:{Sword:18,Endurance:22},talents:['Martial Mastery','Heroic Resilience','Greater Resilience'],equipment:[],currentWounds:2};
  let state;try{state=JSON.parse(localStorage.getItem(key)||'null');}catch{}if(!state||!Array.isArray(state.characters)||!state.characters.length)state={characters:[{record:example,options:{phase:'npc',canonical:true}}],selected:'veteran'};
  if(!state.calendar||!Number.isSafeInteger(state.calendar.month)||state.calendar.month<1)state.calendar={month:Math.max(1,...state.characters.map(x=>(x.record.lastRecoveryMonth??0)+1)),phase:'actions'};
+ if(!state.world)state.world={domains:[],assets:[],successionHistory:[],regencyHistory:[]};
  const el=(tag,text,parent)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(parent)parent.append(n);return n};
  const field=(p,label,type,value)=>{const l=el('label',label,p),n=el(type==='textarea'?'textarea':'input',null,l);if(type!=='textarea')n.type=type;n.value=value??'';if(type==='textarea'){n.rows=8;n.style.width='100%'}return n};
  const select=(p,label,entries)=>{const l=el('label',label,p),n=el('select',null,l);for(const [v,t] of entries)n.add(new Option(t,v));return n};
@@ -19,11 +20,50 @@ root.RecoveryLab=function(container,rules,E){
  const confirmGM=()=>{if(!window.confirm('Confirm GM approval and applicable time/rest conditions?'))throw Error('Cancelled')};
  function calendarInfo(){const month=state.calendar.month;return {month,year:Math.floor((month-1)/12)+1,season:Math.floor(((month-1)%12)/3)+1,round:(month-1)%3+1,stamp:Math.floor((month-1)/3)+1};}
  function pendingFor(entry){const c=entry.record,t=calendarInfo();if(c.dead)return [];const pending=[];const injuries=c.injuries??[];if(injuries.some(i=>i.level==='mortal'))pending.push('Immediate mortal survival');if((c.lastRecoveryMonth??0)<t.month)pending.push('Monthly recovery');if(t.round===3&&(c.lastDevelopmentSeason??0)<t.stamp)pending.push('Seasonal development');if(t.round===3&&t.season===4&&(c.lastCampaignYear??0)<t.year)pending.push('Annual ageing and personality');if(t.round===3)for(const i of injuries)if(['moderate','serious'].includes(i.level)&&(i.lastSeason??0)<t.stamp)pending.push('Seasonal: '+(i.description||i.id));return pending;}
+ function drawDomains(t){
+ const a=section('Domain management'),world=state.world,characters=state.characters.map(z=>z.record);
+ const commit=(next,msg)=>{E.validateDomainLedger(next);state.world=next;const ok=save();draw();status.textContent=msg+(ok?'':' — local save failed')};
+ const names=id=>characters.find(c=>c.id===id)?.name??id;
+ const decimal=n=>{const v=Number(n.value);if(!n.value.trim()||!Number.isFinite(v)||v<0)throw Error('Nonnegative GB amount required');return v};
+ const domains=()=>world.domains.map(z=>[z.id,z.name||z.id]);
+ el('p','Institutional ownership and treasury are separate from personal character records. Current campaign month: '+t.month,a);
+ for(const d of world.domains){
+ const item=el('div',null,a);item.style.borderTop='1px solid #dcd5c4';item.style.padding='8px 0';
+ el('h4',d.name||d.id,item);el('p','Regent: '+names(d.regentId)+' · '+d.RP+' RP · '+d.GB+' GB',item);
+ const regent=characters.find(c=>c.id===d.regentId);
+ el('p',regent?.dead?'Succession required':!regent?'Missing regent record':(d.lastRegencyMonth??0)>=t.month?'Regency recorded this month':'Regency assessment pending',item);
+ for(const asset of world.assets.filter(z=>z.domainId===d.id))el('p',asset.name||asset.id,item).append(document.createTextNode(' — '+asset.kind+(asset.level!=null?' '+asset.level:'')+(asset.provinceId?' · '+asset.provinceId:'')));
+ }
+ const setup=el('details',null,a);el('summary','GM setup: register a domain',setup);
+ const id=field(setup,'Unique domain ID','text',''),name=field(setup,'Domain name','text',''),regent=select(setup,'Regent',characters.filter(c=>!c.dead).map(c=>[c.id,c.name||c.id])),rp=field(setup,'Opening RP','number',0),gb=field(setup,'Opening GB','number',0);gb.step='0.25';
+ button(setup,'Register domain',()=>{confirmGM();if(!characters.some(c=>c.id===regent.value&&!c.dead)||!id.value.trim()||!name.value.trim())throw Error('Domain ID, name and living regent required');commit({...world,domains:[...world.domains,{id:id.value.trim(),name:name.value.trim(),regentId:regent.value,RP:num(rp),GB:decimal(gb)}]},'Domain registered')});
+ if(!world.domains.length)return;
+ const assetSetup=el('details',null,a);el('summary','GM setup: register existing asset',assetSetup);
+ const aid=field(assetSetup,'Unique asset ID','text',''),aname=field(assetSetup,'Asset name','text',''),owner=select(assetSetup,'Controlling domain',domains()),kind=select(assetSetup,'Asset type',['province','law','guild','temple','source','tradeRoute','facility','estate','title','army','artefact'].map(k=>[k,k])),province=field(assetSetup,'Province ID (required for provinces and holdings)','text',''),level=field(assetSetup,'Level (province or holding)','number',0);
+ button(assetSetup,'Register existing asset',()=>{confirmGM();if(!aname.value.trim())throw Error('Asset name required');const territorial=['province','law','guild','temple','source'].includes(kind.value);commit({...world,assets:[...world.assets,{id:aid.value.trim(),name:aname.value.trim(),domainId:owner.value,kind:kind.value,...(territorial?{provinceId:province.value.trim(),level:num(level)}:{})}]},'Asset registered')});
+ const ledger=el('details',null,a);el('summary','Monthly regency assessment',ledger);
+ const incomeDomain=select(ledger,'Domain',domains()),income=field(ledger,'GM-approved eligible RP income','number',0);
+ const assess=()=>E.collectDomainRegency(world,characters,{approved:true,domainId:incomeDomain.value,month:t.month,eligibleIncome:num(income)});
+ button(ledger,'Preview collection',()=>{const q=assess().event;status.textContent='Collect '+q.collected+' RP; cap '+q.cap+'; overflow '+q.overflow});
+ button(ledger,'Record collection',()=>{confirmGM();if(state.calendar.phase!=='recovery')throw Error('Close monthly actions first');const q=assess();commit(q.world,'Collected '+q.event.collected+' RP; overflow '+q.event.overflow)});
+ const succ=el('details',null,a);el('summary','Political succession',succ);
+ const sid=field(succ,'Unique succession ID','text',''),source=select(succ,'Domain',domains()),trigger=select(succ,'Trigger',[['death','Death'],['abdication','Voluntary abdication'],['politicalSettlement','Political settlement']]),heir=select(succ,'Successor',characters.filter(c=>!c.dead).map(c=>[c.id,c.name||c.id])),reason=field(succ,'Reason / approved claim','text','');
+ const target=select(succ,'Optional inheritance destination',domains());const moveRP=field(succ,'RP to redistribute','number',0),moveGB=field(succ,'GB to redistribute','number',0);moveGB.step='0.25';
+ const choices=el('div',null,succ);const picks=[];const populate=()=>{choices.replaceChildren();picks.length=0;for(const asset of world.assets.filter(z=>z.domainId===source.value)){const label=el('label',null,choices),box=el('input',null,label);box.type='checkbox';label.append(document.createTextNode(' '+(asset.name||asset.id)+' ('+asset.kind+')'));picks.push([asset.id,box]);}};source.onchange=populate;populate();
+ const preview=el('pre','',succ);
+ const settle=()=>{if(!reason.value.trim())throw Error('Record the approved claim or reason');const RP=num(moveRP),GB=decimal(moveGB);return E.settleDomainSuccession(world,characters,{approved:true,id:sid.value.trim(),kind:trigger.value,domainId:source.value,successorId:heir.value,claimApproved:true,consentApproved:true,reason:reason.value,assetMoves:picks.filter(z=>z[1].checked).map(z=>({assetId:z[0],toDomainId:target.value})),fundMoves:RP||GB?[{toDomainId:target.value,RP,GB}]:[]})};
+ button(succ,'Preview succession',()=>{const q=settle();preview.textContent=JSON.stringify({event:q.event,domains:q.world.domains},null,2)});
+ button(succ,'Approve succession',()=>{if(!window.confirm('Confirm the political claim, any required consent, and the selected redistribution. Divine inheritance is separate.'))throw Error('Cancelled');const q=settle();commit(q.world,'Political succession settled')});
+ const history=el('details',null,a);el('summary','Domain transaction history',history);
+ for(const e of world.successionHistory??[])el('p',e.id+' · '+e.domainId+' · '+names(e.outgoingId)+' → '+names(e.successorId),history);
+ for(const e of world.regencyHistory??[])el('p','Month '+e.month+' · '+e.domainId+' · '+e.collected+' RP; overflow '+e.overflow,history);
+ }
  function draw(){
  container.replaceChildren(status);const {record:c,options:o}=selected();const cal=section('Campaign calendar');const t=calendarInfo();el('p','Year '+t.year+' · '+['Spring','Summer','Autumn','Winter'][t.season-1]+' · Month '+t.round+' of 3 (absolute month '+t.month+')',cal);el('p',state.calendar.phase==='actions'?'Monthly actions open. Close actions to begin recovery.':'Recovery phase: complete or explicitly record zero available weeks for each living character.',cal);
  for(const entry of state.characters){const pending=pendingFor(entry);el('p',(entry.record.name||entry.record.id)+': '+(entry.record.dead?'Dead':pending.join(' · ')||'Recovery complete'),cal);}
  if(state.calendar.phase==='actions')button(cal,'Close monthly actions',()=>{confirmGM();state.calendar.phase='recovery';save();draw()});
  else button(cal,'Advance to next month',()=>{const pending=state.characters.flatMap(z=>pendingFor(z).map(p=>(z.record.name||z.record.id)+': '+p));if(pending.length)throw Error('Outstanding checks: '+pending.join('; '));confirmGM();state.calendar={month:t.month+1,phase:'actions'};save();draw();status.textContent='Next monthly action opened'});
+ drawDomains(t);
  const a=section('Character records');
  const picker=select(a,'Character',state.characters.map(x=>[x.record.id,x.record.name||x.record.id]));picker.value=c.id;picker.onchange=()=>{state.selected=picker.value;save();draw()};
  const input=field(a,'Character JSON (import or edit)','textarea',JSON.stringify(c,null,2));const opts=field(a,'Evaluation approvals / options JSON','textarea',JSON.stringify(o,null,2));opts.rows=4;
