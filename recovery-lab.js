@@ -84,6 +84,15 @@ root.RecoveryLab=function(container,rules,E){
  for(const z of c.bloodlineHistory??[])el('p',z.kind+' · '+z.before+' → '+z.after+' · '+z.reason,supernatural);
  for(const z of c.narrativeAwardHistory??[])el('p',z.name+' '+z.target+' · '+z.reason,supernatural);
  }else el('p','Requires a locked developed character ledger; renewed characters retain their separate foundation rules.',supernatural);
+ const transfer=section('Paired divine transfer');
+ el('p','Select a donor and recipient already in the troupe records. Transfer does not convey titles, treasury or regency reserves.',transfer);
+ const donors=select(transfer,'Donor',state.characters.filter(z=>z.record.id!==c.id).map(z=>[z.record.id,z.record.name||z.record.id]));
+ const tk=select(transfer,'Transfer type',[['bloodtheft','Bloodtheft'],['investiture','Complete investiture'],['inheritance','Divine inheritance']]);const tid=field(transfer,'Unique transfer ID','text','');
+ const rr=field(transfer,'Recipient domination D20','number',10),dr=field(transfer,'Donor domination D20','number',10),cr=field(transfer,'Azrai corruption D20','number',10);
+ const tr=field(transfer,'Narrative reason','text','');const preview=el('pre','',transfer);
+ const calculate=()=>{const donor=state.characters.find(z=>z.record.id===donors.value);if(!donor)throw Error('Select donor');return {donor,result:E.settleBloodlineTransfer(donor.record,c,rules,{approved:true,id:tid.value.trim(),kind:tk.value,reason:tr.value,qualifyingDeath:true,heirApproved:true,ceremonyApproved:true,consentApproved:true,manifestationApproved:true,recipientRoll:checkRoll(rr),donorRoll:checkRoll(dr),corruptionRoll:checkRoll(cr)},{donor:donor.options,recipient:o})}};
+ button(transfer,'Preview paired transfer',()=>{const {result}=calculate();preview.textContent=JSON.stringify({calculation:result.calculation,domination:result.domination,corruption:result.corruption},null,2)});
+ button(transfer,'Approve and settle both records',()=>{if(!window.confirm('Confirm qualifying death or lawful divine heir or completed consensual investiture, and any unblooded manifestation. Both character records will change.'))throw Error('Cancelled');const {donor,result}=calculate();donor.record=result.donor;donor.options=result.donorOptions;selected().options=result.recipientOptions;update(result.recipient,'Paired divine transfer settled')});
  const d=section('Tactical deployment');const model=field(d,'Model ID','text',c.id),side=field(d,'Side','text','A');const out=el('pre','',d);button(d,'Generate effective deployment record',()=>{if(state.calendar.phase!=='actions')throw Error('Complete recovery and advance the month before deployment');out.textContent=JSON.stringify(E.prepareTacticalDeployment(c,rules,{id:model.value,side:side.value},o),null,2)});
  }
  draw();
