@@ -489,3 +489,42 @@ assert.equal(marchMove.remaining,0);
  assert.throws(()=>E.collectDomainRegency(inc.world,cs,{approved:true,month:1,domainId:'a',eligibleIncome:12}));
  assert.throws(()=>E.validateDomainLedger({...w,assets:[...w.assets,{...w.assets[0],id:'p2',domainId:'b'}]}));
 }
+
+
+// Monthly domain economy and source-based maintenance.
+{
+ const o={phase:'npc',canonical:true};
+ const c={id:'r',age:35,attributes:{STR:10,DEX:10,CON:10,INT:10,APP:10,BLD:10},derivation:'Anduiras',skills:{Diplomacy:10,Strategy:10}};
+ const req={approved:true,month:1,domainId:'d'};
+ assert.equal(E.domainAssetMaintenance({kind:'army',musterGB:12},rules),6);
+ assert.equal(E.domainAssetMaintenance({kind:'army',musterGB:12,garrisonedAtHome:true},rules),3);
+ assert.equal(E.domainAssetMaintenance({kind:'navy',buildGB:24},rules),2);
+ assert.equal(E.domainAssetMaintenance({kind:'navy',buildGB:24,dockedFriendly:true},rules),1);
+ assert.equal(E.domainAssetMaintenance({kind:'construction',buildGB:12},rules),1);
+ assert.equal(E.domainAssetMaintenance({kind:'province',buildGB:12},rules),0);
+ assert.equal(E.domainAssetMaintenance({kind:'facility',facilityKind:'facility.military-academy',tier:1},rules),0.25);
+ assert.equal(E.domainAssetMaintenance({kind:'army',musterGB:12,maintenanceGBPerSeason:1},rules),1);
+ assert.throws(()=>E.domainAssetMaintenance({kind:'army',musterGB:-2},rules));
+ const make=(levels,court,GB=0,RP=0,extra=[])=>({domains:[{id:'d',regentId:'r',RP,GB,courtLevel:court}],assets:[...levels.map((level,i)=>({id:'p'+i,kind:'province',provinceId:'p'+i,domainId:'d',level})),...extra]});
+ const small=make([1],1);
+ let w=small;
+ for(let month=1;month<=3;month++)w=E.settleDomainEconomy(w,c,rules,{...req,month},o).world;
+ assert.equal(w.domains[0].RP,1);
+ assert.equal(w.domains[0].GB,0);
+ assert.equal(w.domains[0].arrearsGB,0);
+ assert.equal(w.economyHistory.length,3);
+ const medium=make([4,3,2],3,0,0,[{id:'army',kind:'army',domainId:'d',musterGB:12}]);
+ const m=E.settleDomainEconomy(medium,c,rules,req,o);
+ assert.equal(m.event.gross,3);assert.equal(m.event.upkeep,3);assert.equal(m.event.closingGB,0);assert.equal(m.event.collected,3);
+ assert.throws(()=>E.settleDomainEconomy(m.world,c,rules,req,o));
+ const large=make(Array(6).fill(6),3,2,48);
+ const l=E.settleDomainEconomy(large,c,rules,req,o);
+ assert.equal(l.event.eligibleIncome,12);assert.equal(l.event.collected,10);assert.equal(l.event.closingRP,50);assert.equal(l.event.overflow,8);assert.equal(l.event.closingGB,13);
+ const deficit=E.settleDomainEconomy(make([1],4),c,rules,req,o);
+ assert.equal(deficit.event.arrearsGB,1);assert.equal(deficit.event.closingGB,0);
+ const reduced={...deficit.world,domains:deficit.world.domains.map(d=>({...d,courtLevel:0})),assets:deficit.world.assets.map(a=>({...a,level:6}))};
+ const recovered=E.settleDomainEconomy(reduced,c,rules,{...req,month:2},o);
+ assert.equal(recovered.event.arrearsGB,0);assert.equal(recovered.event.closingGB,1);
+ const contested=make([3],0);contested.assets[0].contested=true;
+ const suspended=E.settleDomainEconomy(contested,c,rules,req,o);assert.equal(suspended.event.gross,0);assert.equal(suspended.event.collected,0);
+}
