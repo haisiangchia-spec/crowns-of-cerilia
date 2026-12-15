@@ -581,3 +581,43 @@ assert.equal(marchMove.remaining,0);
  assert.throws(()=>E.resolveDomainCommerce(w,entries,rules,{...fin,amountGB:7}));
  assert.throws(()=>E.resolveDomainCommerce(w,entries,rules,{...fin,SPPerGB:2000}));
 }
+
+
+// Political domain actions.
+{
+ const o={phase:'npc',canonical:true},c={id:'r',age:35,attributes:{STR:10,DEX:10,CON:10,INT:10,APP:10,BLD:10},derivation:'Anduiras',skills:{Diplomacy:10,Orate:10,Intrigue:10,Espionage:10,Law:10,Statecraft:10,Stewardship:10}};
+ const entries=[{record:c,options:o},{record:{...c,id:'s'},options:o},{record:{...c,id:'l'},options:o}];
+ const w={domains:[{id:'d',regentId:'r',RP:10,GB:10,courtLevel:2},{id:'e',regentId:'s',RP:5,GB:5,courtLevel:1}],assets:[{id:'p',kind:'province',provinceId:'p',domainId:'d',level:3,loyalty:'average'},{id:'p2',kind:'province',provinceId:'p2',domainId:'e',level:3},{id:'g',kind:'guild',provinceId:'p2',domainId:'d',level:1}]};
+ const req={approved:true,id:'pol',domainId:'d',actorId:'r',month:1,slot:'standard',roll:3,terms:'Approved terms',skill:'Diplomacy',actionId:'action.diplomacy',operation:'alliance',targetDomainId:'e'};
+ const dip=E.resolveDomainPolitics(w,entries,rules,req);
+ assert.equal(dip.world.diplomaticAgreements[0].status,'proposed');assert.equal(dip.world.domains[0].GB,9);
+ assert.equal(E.resolveDomainPolitics(w,entries,rules,{...req,accepted:true}).world.diplomaticAgreements[0].status,'active');
+ assert.throws(()=>E.resolveDomainPolitics(w,entries,rules,{...req,targetDomainId:'d'}));
+ assert.throws(()=>E.resolveDomainPolitics(w,entries,rules,{...req,slot:'court'}));
+ const failed=E.resolveDomainPolitics(w,entries,rules,{...req,roll:20});
+ assert.equal(failed.world.diplomaticAgreements,undefined);assert.equal(failed.world.domains[0].GB,9);
+ const ag={...req,actionId:'action.agitate',operation:'lower',provinceAssetId:'p2',skill:'Orate'};
+ const agit=E.resolveDomainPolitics(w,entries,rules,ag);
+ assert.equal(agit.world.assets[1].loyalty,'poor');
+ assert.throws(()=>E.resolveDomainPolitics(w,entries,rules,{...ag,slot:'court'}));
+ const ext=E.resolveDomainPolitics(agit.world,entries,rules,{...ag,id:'ext',slot:'court',provinceAssetId:'p',operation:'raise'});
+ assert.equal(ext.world.assets[0].loyalty,'high');
+ const dec={...req,actionId:'action.decree',operation:'taxation',slot:'court',skill:'Law',authorityApproved:true,provinceAssetId:'p',policy:'light'};
+ const tax=E.resolveDomainPolitics(w,entries,rules,dec);
+ assert.equal(tax.world.assets[0].taxPolicy,'light');assert.equal(tax.world.domains[0].GB,10);
+ assert.throws(()=>E.resolveDomainPolitics(w,entries,rules,{...dec,provinceAssetId:'p2'}));
+ assert.throws(()=>E.resolveDomainPolitics(w,entries,rules,{...dec,authorityApproved:false}));
+ const app=E.resolveDomainPolitics(tax.world,entries,rules,{...dec,id:'app',operation:'appointment',appointeeId:'l'});
+ assert.ok(app.world.domains[0].lieutenantIds.includes('l'));
+ assert.throws(()=>E.resolveDomainPolitics(app.world,entries,rules,{...dec,id:'app2',operation:'edict'}));
+ const spy={...req,actionId:'action.espionage',operation:'network',skill:'Espionage',provinceAssetId:'p2',networkId:'spy'};
+ const net=E.resolveDomainPolitics(w,entries,rules,spy);
+ assert.equal(net.world.assets.find(a=>a.id==='spy').kind,'spyNetwork');
+ assert.equal(E.domainAssetMaintenance(net.world.assets.find(a=>a.id==='spy'),rules),1);
+ assert.throws(()=>E.resolveDomainPolitics(w,entries,rules,{...spy,operation:'investigate',slot:'court'}));
+ const inv=E.resolveDomainPolitics(net.world,entries,rules,{...spy,id:'inv',operation:'investigate',slot:'court'});
+ assert.equal(inv.world.intelligenceHistory[1].disclosurePending,true);
+ const bad=E.resolveDomainPolitics(net.world,entries,rules,{...spy,id:'bad',operation:'investigate',slot:'court',roll:20});
+ assert.equal(bad.world.intelligenceHistory[1].exposureReview,true);
+ assert.throws(()=>E.resolveDomainPolitics(net.world,entries,rules,{...spy,id:'duplicate',month:2,networkId:'spy2'}));
+}
