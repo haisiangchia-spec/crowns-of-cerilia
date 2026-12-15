@@ -7441,8 +7441,8 @@
       "chapter": "recovery",
       "category": "Treatment",
       "name": "Medical and magical recovery support",
-      "status": "draft",
-      "effect": "Provisional care +5 or +10, highest medical/magic nonstacking, GM approved. Uncapped modified CON uses shared Pendragon D20 resolver, including critical bonus above 20. Actual treatment procedures pending. Negative modified CON cannot succeed but fumbles only on natural 20."
+      "status": "working",
+      "effect": "Medicine: one approved treatment per injury per upcoming recovery check. Success grants +5, critical +10; failure or fumble grants no bonus. Apply only the higher of medical or magical care; consume treatment at recovery. First Aid between encounters: critical restores one Wound, success stabilises, failure no effect, fumble loses one Wound and triggers mortal survival at zero. One attempt per wound; self-treatment -10."
     },
     {
       "id": "recovery.persistent-flaws",
@@ -7458,7 +7458,7 @@
       "category": "Injury",
       "name": "Injury-adjusted tactical profile",
       "status": "working",
-      "effect": "Injury (-5) or Serious Injury (-10) modifies affected attributes and skills once, using the worst applicable penalty. Types: upper limb STR/DEX; lower limb DEX; torso STR/CON; head INT/DEX; systemic CON/STR; sensory relevant skills; psychological CON and relevant skills; spiritual BLD and relevant skills. Recalculate tactical characteristics using existing formulas. For every injury type, maximum Wounds = ceil(uninjured Wounds × (3 − worst injury level)/3), with levels 0/1/2. Keep uninjured CON, Endurance and resilience prerequisites for base Wounds. Permanent purchases and DP unchanged. Mortal/dead cannot deploy. Current Wounds persist between encounters; ordinary tactical damage does not itself create lasting Injury unless reduced to zero. Weekly recuperation: CON success restores one Wound, critical two, otherwise none, capped at injury-adjusted maximum. Resolve actual recovery weeks between monthly actions. No overnight automatic healing."
+      "effect": "Injury (-5) or Serious Injury (-10) modifies affected attributes and skills once, using the worst applicable penalty. Types: upper limb STR/DEX; lower limb DEX; torso STR/CON; head INT/DEX; systemic CON/STR; sensory relevant skills; psychological CON and relevant skills; spiritual BLD and relevant skills. Recalculate tactical characteristics using existing formulas. For every injury type, maximum Wounds = ceil(uninjured Wounds × (3 − worst injury level)/3), with levels 0/1/2. Keep uninjured CON, Endurance and resilience prerequisites for base Wounds. Permanent purchases and DP unchanged. Mortal/dead cannot deploy. Current Wounds persist between encounters; ordinary tactical damage does not itself create lasting Injury unless reduced to zero. Weekly recuperation: CON success restores one Wound, critical two, otherwise none, capped at injury-adjusted maximum. Resolve actual recovery weeks between monthly actions. No overnight automatic healing. Conditional talents, Heroic Actions and spells cease to be available when recalculated prerequisites are not met. Purchased talents are retained. Might and Fate carry across battles and replenish after approved full rest at the end of an adventure; Will follows existing full-rest rules. Recovery of an Injury increases maximum Wounds but does not fill them."
     },
     {
       "id": "recovery.natural-mortality",
