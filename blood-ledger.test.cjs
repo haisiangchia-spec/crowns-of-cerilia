@@ -461,3 +461,31 @@ assert.equal(marchMove.remaining,0);
  assert.equal(inherit.recipient.attributes.BLD,10);assert.equal(inherit.donor.bloodlineTransferred,true);
  assert.throws(()=>E.settleBloodlineTransfer(donor,recipient,rules,{approved:true,id:'invalid',kind:'bloodtheft',qualifyingDeath:true,manifestationApproved:true},{donor:o,recipient:o}));
 }
+
+
+// Divine domination, corruption and institutional succession.
+{
+ const recipient={attributes:{BLD:10},derivation:'Anduiras'};
+ assert.equal(E.resolveBloodlineDomination(recipient,{attributes:{BLD:20},derivation:'Anduiras'},{}).required,false);
+ assert.equal(E.resolveBloodlineDomination(recipient,{attributes:{BLD:5},derivation:'Azrai'},{}).required,false);
+ const d=E.resolveBloodlineDomination(recipient,{attributes:{BLD:20},derivation:'Azrai'},{recipientRoll:20,donorRoll:20});
+ assert.equal(d.changed,true);assert.equal(d.derivation,'Azrai');assert.equal(d.result.left.target,10);
+ const d2=E.resolveBloodlineDomination(recipient,{attributes:{BLD:20},derivation:'Basaia'},{recipientRoll:20,donorRoll:1});
+ assert.equal(d2.changed,false);assert.equal(d2.result.left.target,20);
+ const c={age:25,troupeRole:'main',attributes:{STR:10,DEX:10,CON:10,INT:10,APP:10,BLD:20},derivation:'Azrai',skills:{Discipline:10}};
+ const o={phase:'developedPlayer',startAge:25,troupeRole:'main',earnedDP:30};
+ const corruption=E.resolveAzraiCorruption(c,rules,{id:'z',previousBLD:19,roll:20},o);
+ assert.equal(corruption.record.corruptionMarks,1);assert.equal(corruption.check.consequenceRequired,true);
+ const w={domains:[{id:'a',regentId:'dead',RP:20,GB:10},{id:'b',regentId:'other',RP:0,GB:0}],assets:[{id:'p',kind:'province',provinceId:'p',domainId:'a',level:3},{id:'g',kind:'guild',provinceId:'p',domainId:'a',level:1}]};
+ const cs=[{id:'dead',dead:true},{id:'heir',attributes:{BLD:10}},{id:'other',attributes:{BLD:5}}];
+ const q={approved:true,id:'s1',kind:'death',domainId:'a',successorId:'heir',claimApproved:true,fundMoves:[{toDomainId:'b',RP:5,GB:2}],assetMoves:[{assetId:'g',toDomainId:'b'}]};
+ const s=E.settleDomainSuccession(w,cs,q);
+ assert.equal(s.world.domains[0].regentId,'heir');assert.equal(s.world.domains[0].RP,15);assert.equal(s.world.domains[1].RP,5);
+ assert.equal(s.world.domains[0].GB,8);assert.equal(s.world.domains[1].GB,2);assert.equal(s.world.assets[1].domainId,'b');assert.equal(w.assets[1].domainId,'a');
+ assert.throws(()=>E.settleDomainSuccession(s.world,cs,q));
+ assert.throws(()=>E.settleDomainSuccession(w,cs,{...q,fundMoves:[{toDomainId:'b',RP:21}]}));
+ const inc=E.collectDomainRegency(s.world,cs,{approved:true,month:1,domainId:'a',eligibleIncome:12});
+ assert.equal(inc.event.collected,10);assert.equal(inc.world.domains[0].RP,25);assert.equal(inc.event.cap,50);
+ assert.throws(()=>E.collectDomainRegency(inc.world,cs,{approved:true,month:1,domainId:'a',eligibleIncome:12}));
+ assert.throws(()=>E.validateDomainLedger({...w,assets:[...w.assets,{...w.assets[0],id:'p2',domainId:'b'}]}));
+}
