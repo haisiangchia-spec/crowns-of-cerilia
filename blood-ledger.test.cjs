@@ -374,3 +374,23 @@ assert.equal(marchMove.remaining,0);
  assert.equal(failed.record.dead,true);assert.equal(failed.record.currentWounds,0);
  assert.throws(()=>E.prepareTacticalDeployment(failed.record,rules,{id:'dead'},opt));
 }
+
+
+// Calendar settlement regression.
+{
+ const o={phase:'npc',canonical:true};
+ let c={id:'calendar',age:35,attributes:{STR:18,DEX:18,CON:18,INT:6,APP:6},skills:{Sword:18,Endurance:22},talents:['Martial Mastery','Heroic Resilience','Greater Resilience'],equipment:[],lastRecoveryMonth:3};
+ const spring=E.settleCampaignSeason(c,rules,{approved:true,year:1,season:1,activity:'adventure'},o);
+ assert.equal(spring.award.dp,2);assert.equal(spring.record.earnedCampaignDP,2);
+ assert.throws(()=>E.settleCampaignSeason(spring.record,rules,{approved:true,year:1,season:1,activity:'adventure'},o));
+ assert.throws(()=>E.settleCampaignSeason(spring.record,rules,{approved:true,year:1,season:2,activity:'study',accessApproved:true},o));
+ c={...spring.record,lastRecoveryMonth:6};
+ c=E.settleCampaignSeason(c,rules,{approved:true,year:1,season:2,activity:'study',accessApproved:true},o).record;
+ c=E.settleCampaignSeason({...c,lastRecoveryMonth:9},rules,{approved:true,year:1,season:3,activity:'service'},o).record;
+ c=E.settleCampaignSeason({...c,lastRecoveryMonth:12},rules,{approved:true,year:1,season:4,activity:'recovery'},o).record;
+ assert.equal(c.earnedCampaignDP,5);assert.equal(c.developmentHistory.length,4);
+ const y=E.settleCampaignYear(c,rules,{approved:true,year:1,roll:10,personalityChecks:[]},o);
+ assert.equal(y.record.age,36);assert.equal(y.mortality.required,false);
+ assert.throws(()=>E.settleCampaignYear(y.record,rules,{approved:true,year:1,roll:10},o));
+ assert.throws(()=>E.settleCampaignYear({...c,injuries:[{id:'late',level:'serious',skills:['Sword']}]},rules,{approved:true,year:1,roll:10},o));
+}
