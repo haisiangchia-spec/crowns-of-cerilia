@@ -621,3 +621,45 @@ assert.equal(marchMove.remaining,0);
  assert.equal(bad.world.intelligenceHistory[1].exposureReview,true);
  assert.throws(()=>E.resolveDomainPolitics(net.world,entries,rules,{...spy,id:'duplicate',month:2,networkId:'spy2'}));
 }
+
+
+// Infrastructure construction, operations and enrollment.
+{
+ const o={phase:'npc',canonical:true},c={id:'r',age:35,attributes:{STR:10,DEX:10,CON:10,INT:10,APP:10,BLD:10},derivation:'Anduiras',skills:{Engineering:10,Stewardship:10}};
+ const entries=[{record:c,options:o},...['staff','s1','s2','s3'].map(id=>({record:{...c,id,lastRecoveryMonth:3},options:o}))];
+ const w={domains:[{id:'d',regentId:'r',RP:20,GB:40,courtLevel:1},{id:'e',regentId:'s1',RP:5,GB:5}],assets:[{id:'p',kind:'province',provinceId:'p',domainId:'d',level:3},{id:'l',kind:'law',provinceId:'p',domainId:'d',level:1}]};
+ const req={approved:true,id:'build',domainId:'d',actorId:'r',month:1,slot:'standard',skill:'Engineering',actionId:'action.build',provinceAssetId:'p',assetId:'academy',facilityKind:'facility.military-academy',prerequisiteApproved:true};
+ const b=E.resolveInfrastructureProject(w,entries,rules,req);
+ assert.equal(b.world.domains[0].GB,37);assert.equal(b.project.completionMonth,3);assert.equal(b.world.assets.some(z=>z.id==='academy'),false);
+ assert.throws(()=>E.resolveInfrastructureProject(b.world,entries,rules,{...req,id:'dup',month:2}));
+ assert.throws(()=>E.completeInfrastructureProject(b.world,{id:'build',month:2,approved:true,siteAvailable:true}));
+ assert.throws(()=>E.completeInfrastructureProject(b.world,{id:'build',month:3,approved:true,siteAvailable:false}));
+ const done=E.completeInfrastructureProject(b.world,{id:'build',month:3,approved:true,siteAvailable:true}).world;
+ assert.equal(done.assets.find(z=>z.id==='academy').tier,1);assert.equal(done.assets.find(z=>z.id==='academy').staffed,false);
+ assert.throws(()=>E.completeInfrastructureProject(done,{id:'build',month:3,approved:true,siteAvailable:true}));
+ const up=E.resolveInfrastructureProject(done,entries,rules,{...req,id:'upgrade',month:4});
+ assert.equal(up.project.asset.tier,2);assert.equal(up.project.completionMonth,9);assert.equal(up.world.domains[0].RP,17);assert.equal(up.world.domains[0].GB,32);
+ assert.equal(up.world.assets.find(z=>z.id==='academy').tier,1);
+ const fort=E.resolveInfrastructureProject(w,entries,rules,{...req,id:'fort',assetId:'fort',actionId:'action.fortify',facilityKind:undefined});
+ assert.equal(fort.project.asset.level,1);assert.equal(fort.world.domains[0].GB,32);
+ assert.throws(()=>E.resolveInfrastructureProject(w,entries,rules,{...req,facilityKind:'facility.guild-school'}));
+ const operating=E.configureFacility(done,entries,rules,{facilityId:'academy',approved:true,staffId:'staff',staffed:true,funded:true,qualificationApproved:true});
+ const en={approved:true,month:4,facilityId:'academy',characterId:'s1',payerId:'e',activity:'training',focus:'Sword'};
+ const q=E.enrollFacilityStudent(operating,entries,rules,en);
+ assert.equal(q.grant.bonus,0);assert.equal(q.grant.feeGB,0.5);assert.equal(q.world.domains[0].GB,37.5);assert.equal(q.world.domains[1].GB,4.5);
+ assert.throws(()=>E.enrollFacilityStudent(q.world,entries,rules,en));
+ const q2=E.enrollFacilityStudent(q.world,entries,rules,{...en,characterId:'s2',payerId:'d',householdApproved:true});
+ assert.equal(q2.grant.feeGB,0.25);assert.equal(q2.world.domains[0].GB,37.5);
+ assert.throws(()=>E.enrollFacilityStudent(q2.world,entries,rules,{...en,characterId:'s3'}));
+ assert.throws(()=>E.enrollFacilityStudent(done,entries,rules,en));
+ assert.equal(E.eligibleFacilityEnhancements(q.world,entries,entries[2].record,1,2).length,1);
+ const unfunded=E.configureFacility(q.world,entries,rules,{facilityId:'academy',approved:true,staffId:'staff',staffed:true,funded:false,qualificationApproved:true});
+ assert.equal(E.eligibleFacilityEnhancements(unfunded,entries,entries[2].record,1,2).length,0);
+ const upgraded=E.completeInfrastructureProject(up.world,{id:'upgrade',month:9,approved:true,siteAvailable:true}).world;
+ const advanced=E.configureFacility(upgraded,entries,rules,{facilityId:'academy',approved:true,staffId:'staff',staffed:true,funded:true,qualificationApproved:true});
+ const adv=E.enrollFacilityStudent(advanced,entries,rules,{...en,month:10});
+ assert.equal(adv.grant.bonus,1);assert.equal(adv.grant.feeGB,1);
+ const grants=E.eligibleFacilityEnhancements(adv.world,entries,entries[2].record,1,4);
+ const settled=E.settleCampaignSeason({...entries[2].record,lastRecoveryMonth:12},rules,{approved:true,year:1,season:4,activity:'training',focus:'Sword',accessApproved:true,enhancementId:grants[0].id},{...o,enhancements:grants});
+ assert.equal(settled.award.dp,3);
+}
