@@ -1,0 +1,34 @@
+// Crowns v0.2.87 — diagnostic only, not the tactical or War Card engine.
+// Run from the repository: node scripts/anuirean-combat-benchmark.mjs
+// Profiles read directly from rules.json. Birthright d20 reference: https://birthright.net/wiki/index.php/Military_unit
+// 24 tactical combatants per side; fixed frontage, no flanking, no repeated charges or mount casualties.
+// Tactical score: first side to reduce the other to half strength; ties count 1/2.
+// War Card score: isolated one-company engagement, first destruction or optional initial rout; no rally or maneuver.
+// These scores have different sample sizes and loss conditions; compare direction, not absolute percentages.
+// Three tactical bow volleys are contrasted with one abstract War Card opening missile attack.
+// Siege equipment is omitted in melee comparisons. Pikes and lance are sensitivity assumptions, not final rules.
+import {readFileSync} from 'node:fs';
+const rules=JSON.parse(readFileSync(new URL('../rules.json',import.meta.url),'utf8'));
+const profiles=Object.fromEntries(rules.rules.filter(x=>x.id?.startsWith('unit.anuire.')).map(x=>[x.id.split('.').pop(),{...x.profile,bow:x.equipment.includes('gear.bow'),mounted:x.equipment.some(e=>e==='gear.riding-horse'||e==='gear.warhorse')}]));
+function run(profiles,N=10000,seed=20261216,config={}){
+const br={levy:[2,null,10,2,0,0],irregular:[4,2,12,2,2,0],infantry:[4,null,14,2,4,0],archer:[2,4,12,2,4,0],pike:[4,null,14,2,4,0],scout:[2,4,12,1,4,0],cavalry:[4,null,14,2,4,2],elite:[6,null,16,3,6,0],engineer:[0,6,10,2,4,0],artillerist:[0,6,10,2,4,0],knight:[6,null,16,3,6,4]};
+const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};const d=n=>1+Math.floor(rnd()*n);
+const wound=(s,def,bonus=0)=>{const table={2:[0,4,4,5,5,6,6,7,8,9],3:[0,3,4,4,5,5,6,6,7,8],4:[0,3,3,4,4,5,5,6,6,7]};let t=table[s][def];return t<=6?d(6)>=Math.max(2,t-bonus):d(6)===6&&d(6)>=t-3;};
+const maxdie=n=>{let a=0;for(let i=0;i<n;i++)a=Math.max(a,d(6));return a};
+const shoot=(p,q,n)=>{if(!p.bow)return 0;let x=0;for(let i=0;i<n;i++)if(d(6)>=parseInt(p.Sv)&&wound(2,q.D))x++;return x};
+function tactical(a,b,opt){let p=profiles[a],q=profiles[b],n=24,m=24;let width=config.width||opt.width||8;for(let r=0;r<(opt.volley||0)&&n>12&&m>12;r++){let x=shoot(p,q,n),y=shoot(q,p,m);n-=y;m-=x;} for(let r=0;r<100&&n>12&&m>12;r++){let pairs=Math.min(n,m,width),x=0,y=0;for(let i=0;i<pairs;i++){let sa=opt.pikes&&a==="pike"?Math.min(2,Math.floor((n-pairs)/pairs)+((n-pairs)%pairs>i?1:0)):0;let sb=opt.pikes&&b==="pike"?Math.min(2,Math.floor((m-pairs)/pairs)+((m-pairs)%pairs>i?1:0)):0;let ca=opt.charge&&r===0&&p.mounted&&!q.mounted,cb=opt.charge&&r===0&&q.mounted&&!p.mounted;let aa=maxdie(1+sa+(ca?1:0)),bb=maxdie(1+sb+(cb?1:0));let aw=aa>bb||(aa===bb&&(p.F>q.F||(p.F===q.F&&d(2)===1)));let winner=aw?p:q,loser=aw?q:p,charge=aw?ca:cb;let strikes=(1+(aw?sa:sb)+(charge?1:0))*(charge?2:1);let killed=false;for(let k=0;k<strikes;k++)if(wound(winner.S,loser.D,config.lance&&charge&&(aw?a:b)==='knight'?1:0)){killed=true;break}
+if(killed){if(aw)x++;else y++;}}
+n-=y;m-=x;}return n>12&&m<=12?1:m>12&&n<=12?0:.5;}
+function hit(atk,def,mult=1){let roll=d(20),success=x=>x===20||(x!==1&&x+atk>=def);if(!success(roll))return 0;return mult+(roll>=19&&success(d(20))?1:0)}
+function strategic(a,b,opt){let p=br[a],q=br[b],n=p[3],m=q[3],ra=false,rb=false;const mounted=k=>["cavalry","knight"].includes(k);const melee=(k,t)=>br[k][0]+((["infantry","elite"].includes(k)&&["levy","irregular","scout","pike"].includes(t))?2:0)+(k==="pike"&&mounted(t)?2:0);const missile=(k,t)=>br[k][1]+(k==="archer"&&mounted(t)?2:0);
+function step(atkA,atkB,multA=1,multB=1){let x=atkA==null||n<=0||ra?0:hit(atkA,q[2],multA),y=atkB==null||m<=0||rb?0:hit(atkB,p[2],multB);n-=y;m-=x;if(opt.morale){if(y&&n>0&&d(20)+p[4]<10)ra=true;if(x&&m>0&&d(20)+q[4]<10)rb=true;}}
+for(let r=0;r<100&&n>0&&m>0&&!ra&&!rb;r++){let ma=r===0&&opt.volley&&p[1]!=null,mb=r===0&&opt.volley&&q[1]!=null;let ca=r===0&&opt.charge&&(p[5]>0||a==="pike")&&!ma,cb=r===0&&opt.charge&&(q[5]>0||b==="pike")&&!mb;if(ma||mb)step(ma?missile(a,b):null,mb?missile(b,a):null);if(n<=0||m<=0||ra||rb)break;if(ca||cb)step(ca?melee(a,b)+p[5]:null,cb?melee(b,a)+q[5]:null,a==="pike"&&cb&&mounted(b)?2:1,b==="pike"&&ca&&mounted(a)?2:1);if(n<=0||m<=0||ra||rb)break;step(ma||ca?null:melee(a,b),mb||cb?null:melee(b,a));}return (n>0&&!ra)&&(m<=0||rb)?1:(m>0&&!rb)&&(n<=0||ra)?0:.5;}
+const cases=Object.keys(profiles).map(a=>[a,"infantry","melee",{width:8}]).concat([["archer","infantry","3 volleys",{volley:3}],["scout","infantry","3 volleys",{volley:3}],["pike","infantry","pike ranks",{pikes:true}],["cavalry","infantry","charge",{charge:true}],["knight","infantry","charge",{charge:true}],["cavalry","pike","charge vs pikes",{charge:true,pikes:true}],["knight","pike","charge vs pikes",{charge:true,pikes:true}],["knight","cavalry","mounted melee",{}],["archer","cavalry","1 volley then charge",{volley:1,charge:true}]]);
+let output=[];for(const [a,b,label,opt] of cases){let t=0,s=0,r=0;for(let i=0;i<N;i++){t+=tactical(a,b,opt);s+=strategic(a,b,opt);r+=strategic(a,b,{...opt,morale:true})}output.push({a,b,label,t:+(100*t/N).toFixed(1),s:+(100*s/N).toFixed(1),r:+(100*r/N).toFixed(1)})}return output
+}
+function mixed(profiles,N=6000,seed=20261220){
+const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};const d=n=>1+Math.floor(rand()*n);const w=(S,D,bonus=0)=>{let t=({3:{3:4,4:5,5:5,6:6,7:6}})[S][D];return d(6)>=Math.max(2,t-bonus)};
+const compose=(counts,sort)=>{let a=Object.entries(counts).flatMap(([k,n])=>Array(n).fill(k));if(sort)return a;for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cases=[["knights only",{knight:24},false],["mixed knight company",{knight:7,cavalry:12,infantry:5},false],["mixed knights, specialist front",{knight:7,cavalry:12,infantry:5},true],["elite company",{elite:14,infantry:10},false]];
+let out=[];for(const [name,counts,front] of cases)for(const charge of [false,true]){let score=0;for(let k=0;k<N;k++){let a=compose(counts,front),b=Array(24).fill("infantry");for(let r=0;r<100&&a.length>12&&b.length>12;r++){let deadA=new Set(),deadB=new Set();for(let i=0;i<Math.min(8,a.length,b.length);i++){let p=profiles[a[i]],q=profiles[b[i]],c=charge&&r===0&&p.mounted,aa=c?Math.max(d(6),d(6)):d(6),bb=d(6),aw=aa>bb||(aa===bb&&(p.F>q.F||(p.F===q.F&&d(2)===1)));if(aw){for(let z=0;z<(c?4:1);z++)if(w(p.S,q.D,c&&a[i]==="knight"?1:0)){deadB.add(i);break}}else if(w(q.S,p.D))deadA.add(i)}a=a.filter((_,i)=>!deadA.has(i));b=b.filter((_,i)=>!deadB.has(i));}score+=a.length>12&&b.length<=12?1:a.length<=12&&b.length>12?0:.5;}out.push({name,charge,score:+(100*score/N).toFixed(1)});}return out}
+console.log(JSON.stringify({version:rules.version,baseline:run(profiles),lance:run(profiles,4000,20261218,{lance:true}),wide:run(profiles,4000,20261219,{width:12}),mixed:mixed(profiles)},null,2));
