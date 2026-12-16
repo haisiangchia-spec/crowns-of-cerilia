@@ -1,5 +1,5 @@
 {
-  "version": "0.2.87",
+  "version": "0.2.88",
   "rules": [
     {
       "id": "creation.guide",
@@ -262,7 +262,7 @@
       "chapter": "armies",
       "category": "Chapter guide",
       "name": "Strategic warfare",
-      "effect": "Army units and campaign movement are distinct from individual MESBG models. Use Birthright strategic warfare as reference; resolve large battles abstractly, with optional tactical flashpoints. Unit conversion and resolution pending.",
+      "effect": "Birthright army battle structure with Crowns roll-under D20 resolution. Provisional Anuirean War Cards and executable land battle core; campaign orchestration, naval battles, magic, characters and battle interface pending.",
       "status": "draft"
     },
     {
@@ -7950,7 +7950,18 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Emergency local levy; special muster cost not yet defined. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Emergency local levy; special muster cost not yet defined. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 0,
+        "missile": null,
+        "defence": 10,
+        "hits": 2,
+        "move": 1,
+        "morale": 0,
+        "charge": 0,
+        "irregular": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.irregular",
@@ -7978,7 +7989,19 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Local irregular infantry. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Local irregular infantry. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending. Missile 2 is conditional on equipping ranged detachments; otherwise no missile attack.",
+      "strategic": {
+        "melee": 2,
+        "missile": 2,
+        "defence": 12,
+        "hits": 2,
+        "move": 2,
+        "morale": 2,
+        "charge": 0,
+        "irregular": true,
+        "missileConditional": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.infantry",
@@ -8007,7 +8030,28 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Shieldwall Training subject to existing conditions. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Shieldwall Training subject to existing conditions. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 4,
+        "missile": null,
+        "defence": 14,
+        "hits": 2,
+        "move": 1,
+        "morale": 4,
+        "charge": 0,
+        "infantry": true
+      },
+      "strategicStatus": "provisional",
+      "composition": [
+        {
+          "type": "infantry",
+          "share": 90
+        },
+        {
+          "type": "veterans/officers",
+          "share": 10
+        }
+      ]
     },
     {
       "id": "unit.anuire.archer",
@@ -8036,7 +8080,18 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Standard ranged attacks. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Standard ranged attacks. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 2,
+        "missile": 4,
+        "defence": 12,
+        "hits": 2,
+        "move": 2,
+        "morale": 4,
+        "charge": 0,
+        "archer": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.pike",
@@ -8064,7 +8119,18 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Pike support; polearm is a provisional equipment reference. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Pike support; polearm is a provisional equipment reference. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 4,
+        "missile": null,
+        "defence": 14,
+        "hits": 2,
+        "move": 1,
+        "morale": 4,
+        "charge": 0,
+        "pike": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.scout",
@@ -8093,7 +8159,19 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Woodland movement; tactical effect pending. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Woodland movement; tactical effect pending. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 3,
+        "missile": 5,
+        "defence": 12,
+        "hits": 1,
+        "move": 3,
+        "morale": 4,
+        "charge": 0,
+        "irregular": true,
+        "freeTerrain": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.cavalry",
@@ -8123,7 +8201,18 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Standard cavalry. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Standard cavalry. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 2,
+        "missile": null,
+        "defence": 14,
+        "hits": 2,
+        "move": 3,
+        "morale": 4,
+        "charge": 4,
+        "mounted": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.elite",
@@ -8152,7 +8241,32 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Shieldwall or Sworn Guard, not automatic stacking. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Shieldwall or Sworn Guard, not automatic stacking. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 6,
+        "missile": null,
+        "defence": 16,
+        "hits": 3,
+        "move": 1,
+        "morale": 6,
+        "charge": 0,
+        "infantry": true
+      },
+      "strategicStatus": "provisional",
+      "composition": [
+        {
+          "type": "elite",
+          "share": 50
+        },
+        {
+          "type": "infantry",
+          "share": 40
+        },
+        {
+          "type": "veterans/officers",
+          "share": 10
+        }
+      ]
     },
     {
       "id": "unit.anuire.engineer",
@@ -8181,7 +8295,18 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Engineering; specialist strategic effects pending. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Engineering; specialist strategic effects pending. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending. Both labels represent the same Birthright artillery company type; crew weapons and siege equipment still require tactical calibration.",
+      "strategic": {
+        "melee": 0,
+        "missile": 6,
+        "defence": 10,
+        "hits": 2,
+        "move": 1,
+        "morale": 4,
+        "charge": 0,
+        "artillery": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.artillerist",
@@ -8210,7 +8335,18 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Siege crew; weapon profile separate and pending. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Siege crew; weapon profile separate and pending. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending. Both labels represent the same Birthright artillery company type; crew weapons and siege equipment still require tactical calibration.",
+      "strategic": {
+        "melee": 0,
+        "missile": 6,
+        "defence": 10,
+        "hits": 2,
+        "move": 1,
+        "morale": 4,
+        "charge": 0,
+        "artillery": true
+      },
+      "strategicStatus": "provisional"
     },
     {
       "id": "unit.anuire.knight",
@@ -8241,7 +8377,71 @@
         "Will": 0,
         "Fate": 0
       },
-      "effect": "Standard cavalry and lance rules. Defence 7 includes heavy armour and shield. Proposed Crowns conversion; strategic combat statistics and recruitment capacity pending."
+      "effect": "Standard cavalry and lance rules. Defence 7 includes heavy armour and shield. Provisional War Card ratings adopted; tactical profile and GB cost unchanged. Recruitment capacity and cost calibration pending.",
+      "strategic": {
+        "melee": 4,
+        "missile": null,
+        "defence": 16,
+        "hits": 3,
+        "move": 3,
+        "morale": 6,
+        "charge": 6,
+        "mounted": true
+      },
+      "strategicStatus": "provisional",
+      "composition": [
+        {
+          "type": "knight",
+          "share": 30
+        },
+        {
+          "type": "cavalry",
+          "share": 50
+        },
+        {
+          "type": "infantry",
+          "share": 20
+        }
+      ]
+    },
+    {
+      "id": "unit.anuire.marine",
+      "chapter": "armies",
+      "category": "Anuirean unit template",
+      "name": "Marines",
+      "status": "draft",
+      "strategic": {
+        "melee": 2,
+        "missile": 2,
+        "defence": 12,
+        "hits": 2,
+        "move": 2,
+        "morale": 2,
+        "charge": 0,
+        "irregular": true,
+        "marine": true,
+        "missileConditional": true
+      },
+      "strategicStatus": "provisional",
+      "musterGB": 3,
+      "tradition": null,
+      "effect": "Strategic reference only; tactical profile and maritime prerequisites pending. Missile 2 requires actual ranged detachments. Not yet available for recruitment."
+    },
+    {
+      "id": "army.d20.attack",
+      "chapter": "armies",
+      "category": "Battle procedure",
+      "name": "Army attack and morale checks",
+      "status": "working",
+      "effect": "Attack target = 21 + modified Attack − modified Defence. Roll using unified Crowns D20. Success inflicts one unit Hit; critical inflicts two. Pikes double damage against charging units; critical then inflicts three. Failure or fumble inflicts none. Morale target = 21 + modified Morale − original DC. No separate confirmation roll or added fumble consequence."
+    },
+    {
+      "id": "army.d20.command",
+      "chapter": "armies",
+      "category": "Battle procedure",
+      "name": "Command tests",
+      "status": "working",
+      "effect": "Use the existing opposed D20 resolver with effective Battle for army battle initiative, deployment, terrain selection and storming walls. Strategy governs campaign movement decisions. No d20 roll-over check or D&D skill modifier remains."
     }
   ],
   "skills": [
@@ -19714,6 +19914,226 @@
           "title": "11. Throwing weapons on a charge",
           "paragraphs": [
             "Native throwing spear charge attack is allowed once per turn, normally at 1 inch before contact, without movement hit penalty; if target survives the charge must continue against it, if slain movement may continue legally. This interrupt is documented but not executed by the ordinary Shoot Phase resolver. Do not use it to obtain a second ordinary shot."
+          ]
+        }
+      ]
+    },
+    "armies": {
+      "intro": "Army-level battles use Birthright's War Card framework with the unified Crowns Pendragon D20 resolver. Values below are the approved provisional calibration inputs, not final recruitment cost or balance conclusions.",
+      "sections": [
+        {
+          "title": "1. War Moves and character adventures",
+          "paragraphs": [
+            "Each monthly domain action round has four weekly War Moves. Resolve movement and confrontations using Birthright procedures. A character adventuring action may provide up to four weekly roleplaying or tactical scenarios; outcomes affect the relevant forces and circumstances. Off-screen confrontations use the same army battle rules. Campaign orchestration and character integration are not yet implemented."
+          ]
+        },
+        {
+          "title": "2. Anuirean War Cards",
+          "paragraphs": [
+            "Military units represent companies, not identical characters. Tactical records remain authoritative for individual combat. Composition percentages are provisional examples, not established headcounts. Infantry: 90% regular, 10% veterans/officers; elite: 50% elite, 40% regular, 10% veterans/officers; knights: 30% knights, 50% mounted retainers, 20% supporting infantry. GB costs remain unchanged pending military DP/equipment calibration. Marines are a reference only until their tactical template is defined. Irregular and marine missile ratings require appropriate equipment; no missile attack otherwise."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Unit",
+                "Melee",
+                "Missile",
+                "Defence",
+                "Hits",
+                "Move",
+                "Morale",
+                "Charge bonus"
+              ],
+              "rows": [
+                [
+                  "levy",
+                  0,
+                  "—",
+                  10,
+                  2,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  "irregular",
+                  2,
+                  2,
+                  12,
+                  2,
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  "marine",
+                  2,
+                  2,
+                  12,
+                  2,
+                  2,
+                  2,
+                  0
+                ],
+                [
+                  "archer",
+                  2,
+                  4,
+                  12,
+                  2,
+                  2,
+                  4,
+                  0
+                ],
+                [
+                  "infantry",
+                  4,
+                  "—",
+                  14,
+                  2,
+                  1,
+                  4,
+                  0
+                ],
+                [
+                  "pike",
+                  4,
+                  "—",
+                  14,
+                  2,
+                  1,
+                  4,
+                  0
+                ],
+                [
+                  "scout",
+                  3,
+                  5,
+                  12,
+                  1,
+                  3,
+                  4,
+                  0
+                ],
+                [
+                  "cavalry",
+                  2,
+                  "—",
+                  14,
+                  2,
+                  3,
+                  4,
+                  4
+                ],
+                [
+                  "elite",
+                  6,
+                  "—",
+                  16,
+                  3,
+                  1,
+                  6,
+                  0
+                ],
+                [
+                  "knight",
+                  4,
+                  "—",
+                  16,
+                  3,
+                  3,
+                  6,
+                  6
+                ],
+                [
+                  "engineer",
+                  0,
+                  6,
+                  10,
+                  2,
+                  1,
+                  4,
+                  0
+                ],
+                [
+                  "artillerist",
+                  0,
+                  6,
+                  10,
+                  2,
+                  1,
+                  4,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "3. Pendragon combat rolls",
+          "paragraphs": [
+            "A unit attack is a single roll-under check, with modified target equal to 21 plus its attack rating minus opposing defence. Success inflicts one Hit; critical two. Pike double damage against charges adds one extra Hit, so a critical against a charge inflicts three. Failed or fumbled attacks inflict no damage. Use the standard resolver for targets above 20 or below 1; the maximum fumble chance is 5%. Morale uses target 21 + morale − original difficulty class (DC 10 after damage, DC 15 to rally). Command uses opposed effective Battle checks, ties preserve the previous initiative or favour the status quo."
+          ],
+          "example": "Infantry Melee +4 attacks Defence 14. Target 11: rolls 1–10 succeed, 11 is critical, 12–19 fail and 20 fumbles."
+        },
+        {
+          "title": "4. Battlefield and deployment",
+          "paragraphs": [
+            "Three rows with five areas each form the battlefield; each side also has a reserve connected to all five home-row areas. Deploy at most one friendly company per area. Opposing companies sharing an area are engaged. Only orthogonal movement is permitted. Use opposed Battle to choose battlefield terrain, deployment order and round initiative. Home realm gives +4 to terrain contest, open ground gives +2 and minor terrain −4. Tie defaults to open terrain."
+          ]
+        },
+        {
+          "title": "5. Terrain and weather",
+          "paragraphs": [
+            "Forest, jungle, swamp, hills and mountains impose Birthright movement and attack restrictions. Open ground has no modifier. Weather can restrict movement and reduce attack effectiveness; major storm prevents battle. Limited visibility prohibits ranged attacks between areas and imposes −1 on attacks unless the unit has suitable senses. Scout free terrain movement does not remove combat or weather penalties."
+          ],
+          "tables": [
+            {
+              "headers": [
+                "Terrain",
+                "Combat"
+              ],
+              "rows": [
+                [
+                  "Forest",
+                  "No charge; missile −4"
+                ],
+                [
+                  "Jungle",
+                  "No charge or missile"
+                ],
+                [
+                  "Swamp",
+                  "No charge; mounted melee and defence −2"
+                ],
+                [
+                  "Hills",
+                  "No charge into occupied position; first-round defender +2 attack/defence"
+                ],
+                [
+                  "Mountain",
+                  "No charge; no missiles between areas; defender +2 attack/defence"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "6. Army battle round",
+          "paragraphs": [
+            "Resolve opposed Battle initiative; move unengaged units in side order; declare battle magic when available; rally routed units; resolve evasion, retreat and surrender. Execute stationary missile, charge (including fresh pike engagement), melee, then moving missile attacks. Damage is simultaneous within each phase. Each unit attacks at most once per round. Stationary missile fire into an adjacent engagement attacks both units at −2. Charging requires a fresh engagement and unused movement, and must be allowed by terrain. Pike damage doubles against charging enemies. Optional shield formation training adds +4 defence against missile fire; do not apply it automatically."
+          ]
+        },
+        {
+          "title": "7. Retreat, rout and fortifications",
+          "paragraphs": [
+            "Resolve morale when damage is received; rout imposes −4 attack and compulsory retreat where legal. Rally at DC 15, +2 in reserve. Retreat costs movement and exposes a unit to an enemy attack, except fresh engagements where a faster unit can evade one area without retaliation. A unit at zero Hits is destroyed. Subdual damage can stagger a unit. Limited fortification prevents charge, adds +1 defence (not against artillery) and +4 morale. Full fortification bars mounted attackers, adds its level to defender defence (not against artillery), provides wall fire, and requires opposed Battle to storm. Reserve troops can withdraw; if no company holds the field the battle is lost. Provincial retreat, prisoners and recovery belong to campaign integration."
+          ]
+        },
+        {
+          "title": "8. Engine status",
+          "paragraphs": [
+            "The standalone land battle engine supports manual movement orders and a seeded off-screen policy with battle trace. The policy is deliberately basic, not a fully validated tactical AI. Commander deployment choice, naval battles, battle-magic and Heroes unit effects, detailed capture/retreat integration, and a live battle interface are further work. Do not use the earlier diagnostic simulations to finalise unit values until the battle engine is comprehensive."
           ]
         }
       ]
